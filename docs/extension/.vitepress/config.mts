@@ -8,6 +8,7 @@ import { ADVANCED_SIDEBAR } from './sidebars/advanced.sidebar';
 import { CODE_COMMENTS_SIDEBAR } from './sidebars/code-comments.sidebar';
 import { NOTEBOOK_SIDEBAR } from './sidebars/notebook.sidebar';
 import { GITHUB_COPILOT_SIDEBAR } from './sidebars/github-copilot.sidebar';
+import { TESTING_SIDEBAR } from './sidebars/testing.sidebar';
 import { GETTING_STARTED_SIDEBAR } from './sidebars/getting-started.sidebar';
 import { PROBLEMS_SIDEBAR } from './sidebars/problems.sidebar';
 import { VERSION } from '../../../libs/shared/extension/src/lib/version.interface';
@@ -83,6 +84,7 @@ export default defineConfig({
     nav: [
       { text: 'Getting Started', link: '/getting-started/' },
       { text: 'IDL and ENVI Agent', link: '/github-copilot/' },
+      { text: 'Testing', link: '/testing/' },
       { text: 'Notebooks', link: '/notebooks/' },
       { text: 'Types', link: '/types/' },
       {
@@ -101,6 +103,11 @@ export default defineConfig({
         text: 'IDL and ENVI Agent',
         items: GITHUB_COPILOT_SIDEBAR,
         // link: '/getting-started/',
+      },
+      {
+        text: 'Testing',
+        items: TESTING_SIDEBAR,
+        collapsed: true,
       },
       {
         text: 'Notebooks',

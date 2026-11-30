@@ -8,6 +8,10 @@ We curated the default formatting rules for IDL to help present a fresh, modern 
 If you are like us, and have been using IDL for a long time, we challenge you to try it out and see how your code can look with our default and modern styles.
 :::
 
+::: tip
+You can also control formatting per folder with an `idlformat.json` file (the older `idl.json` still works, but is deprecated). It has a JSON schema for hover help and auto-complete, and you can create it with the `IDL: Initialize Formatting Config` command. If both files exist, `idlformat.json` is used. See [Testing Setup](../../testing/setup) for the related `idlpackage.json` and `idltest.json` files.
+:::
+
 ## Settings
 
 ::: tip
