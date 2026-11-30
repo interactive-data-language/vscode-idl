@@ -26,7 +26,7 @@ l = luna()
       ; create a dummy expectation
       e = it.expects()
 
-        ; get original value for pass/fai
+        ; get original value for pass/fail
         flag = l.passed
 
         ; set failure and then passing

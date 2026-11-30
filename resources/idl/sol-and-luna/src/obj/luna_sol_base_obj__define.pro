@@ -444,6 +444,86 @@ end
 ; :Private:
 ;
 ; :Description:
+;   Builds the lines of code around a failing line, with a
+;   marker on the line that failed. Up to two lines before
+;   and after are included, fewer near the start or end of the file.
+;
+; :Returns: Array<String>
+;
+; :Arguments:
+;   file: in, required, String
+;     Specify the file that contains the failing line.
+;   line: in, required, Number
+;     Specify the 1-based line number that failed.
+;   indent: in, required, String
+;     Specify the indentation to add before each line.
+;
+;-
+function luna_sol_base_obj::_CodeSnippet, file, line, indent
+  compile_opt idl2, hidden
+  if ~self.debug then on_error, 2
+
+  ; nothing to show if we can't read the line
+  if (file eq '') then return, ''
+  if ~file_test(file) then return, ''
+  nLines = file_lines(file)
+  if (line lt 1) or (line gt nLines) then return, ''
+
+  ; read the file
+  code = strarr(nLines)
+  openr, lun, file, /get_lun
+  readf, lun, code
+  free_lun, lun
+
+  ; get the range that we are showing
+  first = (line - 2) > 1
+  last = (line + 2) < nLines
+  width = strlen(strtrim(last, 2))
+
+  ; build each line
+  snippet = strarr(last - first + 1)
+  for i = first, last do begin
+    marker = (i eq line) ? '> ' : '  '
+    num = string(i, format = '(I' + strtrim(width, 2) + ')')
+    snippet[i - first] = indent + marker + num + ' | ' + strtrim(code[i - 1], 0)
+  endfor
+
+  return, snippet
+end
+
+;+
+; :Private:
+;
+; :Description:
+;   Builds the lines that show where something happened: the code
+;   around the line followed by `at file:line`.
+;
+; :Returns: Array<String>
+;
+; :Arguments:
+;   file: in, required, String
+;     File that contains the line.
+;   line: in, required, Number
+;     1-based line number.
+;   indent: in, required, String
+;     Indentation to add before each line.
+;
+;-
+function luna_sol_base_obj::_LocationLines, file, line, indent
+  compile_opt idl2, hidden
+  if ~self.debug then on_error, 2
+
+  lines = list()
+  snippet = self._codeSnippet(file, line, indent)
+  if (snippet[0] ne '') then lines.add, [snippet, ''], /extract
+  lines.add, indent + 'at ' + file + ':' + strtrim(line, 2)
+  return, lines.toArray()
+end
+
+;+
+; :Private:
+;
+; :Description:
 ;   Cleanup method.
 ;
 ;-

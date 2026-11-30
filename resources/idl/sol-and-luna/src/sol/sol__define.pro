@@ -472,8 +472,22 @@ function sol::RunTests, no_restart = no_restart, filter = filter
   counts = strtrim(nTests, 2) + ' total'
   if (nTests - nFailed gt 0) then counts = strtrim(nTests - nFailed, 2) + ' passed, ' + counts
   if (nFailed gt 0) then counts = strtrim(nFailed, 2) + ' failed, ' + counts
+
+  ; count files too, since a file that errors does not report any tests
+  nFilesRun = self.results.count()
+  nFilesBad = 0l
+  nFilesErr = 0l
+  foreach item, self.results do begin
+    if ~item.passed then nFilesBad++
+    if (item.status eq 'error') then nFilesErr++
+  endforeach
+  fileCounts = strtrim(nFilesRun, 2) + ' total'
+  if (nFilesRun - nFilesBad gt 0) then fileCounts = strtrim(nFilesRun - nFilesBad, 2) + ' passed, ' + fileCounts
+  if (nFilesErr gt 0) then fileCounts = strtrim(nFilesErr, 2) + ' errored, ' + fileCounts
+  if (nFilesBad - nFilesErr gt 0) then fileCounts = strtrim(nFilesBad - nFilesErr, 2) + ' failed, ' + fileCounts
+
   elapsed = string(systime(/seconds) - tStart, format = '(F0.1)')
-  self._print, ['', self.passed ? 'PASS' : 'FAIL', 'Tests:   ' + counts, 'Time:    ' + strtrim(elapsed, 2) + ' s', ''], /implied_print
+  self._print, ['', self.passed ? 'PASS' : 'FAIL', 'Files:   ' + fileCounts, 'Tests:   ' + counts, 'Time:    ' + strtrim(elapsed, 2) + ' s', ''], /implied_print
 
   ; return our status
   return, self.passed
@@ -511,6 +525,43 @@ end
 ; :Private:
 ;
 ; :Description:
+;   Gets where the last error happened in a child process from the
+;   traceback of the error.
+;
+; :Returns: String
+;   `file:line`, or an empty string if it is not known.
+;
+; :Arguments:
+;   obd: in, required, IDL_IDLBridge
+;     Child process that had the error.
+;
+;-
+function sol::_ErrorLocation, obd
+  compile_opt idl2, hidden
+
+  catch, err
+  if (err ne 0) then begin
+    catch, /cancel
+    return, ''
+  endif
+
+  ; the output is wrapped, so join continuation lines back onto their frame
+  obd.execute, 'help, /traceback, output = sol_last'
+  frames = list()
+  foreach line, obd.getVar('sol_last') do begin
+    if line.startsWith('%') or (frames.length eq 0) then frames.add, line else frames[-1] += strmid(line, 2)
+  endforeach
+  foreach frame, frames do begin
+    match = stregex(frame, '([0-9]+)[ ]+([^ ].*\.pro)[ ]*$', /extract, /subexpr, /fold_case)
+    if (match[0] ne '') then return, strtrim(match[2], 2) + ':' + match[1]
+  endforeach
+  return, ''
+end
+
+;+
+; :Private:
+;
+; :Description:
 ;   Prints the result of one test file. A file that passes gets a single
 ;   line, other files also get the error and where it happened.
 ;
@@ -541,7 +592,16 @@ pro sol::_PrintFileResult, result, index, total
     endforeach
     if (result.failures.length eq 0) then lines = [lines, '    Error:', '      ' + strtrim(result.nFailed, 2) + ' of ' + strtrim(result.nTests, 2) + ' tests failed']
   endif else begin
-    lines = [lines, '    Error:', '      ' + strsplit(result.message, string(10b), /extract, /regex), '    Location:', '      ' + result.file]
+    ; message lines first, then where it happened with the code around it
+    msgLines = strsplit(result.message, string(10b), /extract, /regex)
+    lines = [lines, '    Error:', '      ' + msgLines, '']
+    location = result.location
+    parts = stregex(location, '^(.*):([0-9]+)$', /extract, /subexpr)
+    if (location eq '') or (parts[0] eq '') then begin
+      lines = [lines, '    Location:', '      ' + result.file]
+    endif else begin
+      lines = [lines, self._locationLines(parts[1], long(parts[2]), '      ')]
+    endelse
   endelse
   self._print, strjoin(lines, string(10b))
 end
@@ -681,8 +741,9 @@ pro sol::_ExecuteFile, file, obd, result, no_restart = no_restart
     catch, /cancel
     msg = !error_state.msg
     if ~self._isIgnorableError(msg) then begin
-      obd.getProperty, output = log
-      message, 'Error while running tests: ' + msg + string(10b) + 'See "' + log + '" for more details.', /noname
+      result.setProperty, location = self._errorLocation(obd)
+      ; the error comes from the test code, not from the bridge
+      message, msg.replace('IDL_IDLBRIDGE Error: ', ''), /noname
     endif
   endif else begin
     obd.execute, '.go'

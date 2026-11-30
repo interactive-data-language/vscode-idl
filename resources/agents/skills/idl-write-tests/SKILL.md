@@ -77,8 +77,8 @@ Assign `it.expects(x)._not_` to a variable before using it as an argument.
 ```
 
 - `toThrow*`, `toRunWithin` and `toPrint` default to a procedure. Add `/is_function` for functions. Don't name a keyword `function`, it is an IDL reserved word.
-- Pass arguments straight after the matcher inputs (`arg1` to `arg8`). Extra keywords pass through to the routine.
-- Create objects with `obj_new` here (the one exception to preferring `myclass()`), because the routine is passed by name: `(it.expects('obj_new')).toRunFunction, 'my_class', arg`.
+- Pass arguments straight after the matcher inputs (`arg1` to `arg9`). Extra keywords pass through to the routine.
+- Create objects with `obj_new`, not by calling the class function directly: `(it.expects('obj_new')).toRunFunction, 'my_class', arg`.
 - If your code uses `scope_level()`, call it directly in the test instead. Routines run from inside the expectation code, which has a different scope.
 - If your code handles an error and moves on, it must call `message, /reset` in its catch block. Otherwise errors bubble up through the IDL-IDLBridge.
 
@@ -123,6 +123,7 @@ toBeA
       at C:\repo\src\example.spec.pro:5
 
 FAIL
+Files:   1 failed, 1 total
 Tests:   1 failed, 1 passed, 2 total
 Time:    0.2 s
 ```
@@ -130,6 +131,7 @@ Time:    0.2 s
 - The `Test file:` header shows a path relative to the `idltest.json` folder, or the full path if there is none.
 - Passing lines show `(time, line N)`. The time runs from the previous expectation (or the start of the test), so it includes any setup. `, overridden` is added for `/_expect_failure`.
 - A failure shows `%FAILED%`, optional `Expected:` and `Received:` lines, up to two lines of code on each side with `>` on the failing line, and `at file:line`.
+- `Files:` (Sol only) counts test files, including ones that error before reporting any tests.
 - `Tests:` counts one per `it` block. A test fails if any of its expectations fail.
 - The log (`<name>.spec.pro.log`) has the same output, then the code coverage analysis at the bottom.
 

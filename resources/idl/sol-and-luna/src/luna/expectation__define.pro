@@ -569,57 +569,6 @@ end
 ; :Private:
 ;
 ; :Description:
-;   Builds the lines of code around a failing line, with a
-;   marker on the line that failed. Up to two lines before
-;   and after are included, fewer near the start or end of the file.
-;
-; :Returns: Array<String>
-;
-; :Arguments:
-;   file: in, required, String
-;     Specify the file that contains the failing line.
-;   line: in, required, Number
-;     Specify the 1-based line number that failed.
-;   indent: in, required, String
-;     Specify the indentation to add before each line.
-;
-;-
-function expectation::_codeSnippet, file, line, indent
-  compile_opt idl2, hidden
-  if ~self.debug then on_error, 2
-
-  ; nothing to show if we can't read the line
-  if (file eq '') then return, ''
-  if ~file_test(file) then return, ''
-  nLines = file_lines(file)
-  if (line lt 1) or (line gt nLines) then return, ''
-
-  ; read the file
-  code = strarr(nLines)
-  openr, lun, file, /get_lun
-  readf, lun, code
-  free_lun, lun
-
-  ; get the range that we are showing
-  first = (line - 2) > 1
-  last = (line + 2) < nLines
-  width = strlen(strtrim(last, 2))
-
-  ; build each line
-  snippet = strarr(last - first + 1)
-  for i = first, last do begin
-    marker = (i eq line) ? '> ' : '  '
-    num = string(i, format = '(I' + strtrim(width, 2) + ')')
-    snippet[i - first] = indent + marker + num + ' | ' + strtrim(code[i - 1], 0)
-  endfor
-
-  return, snippet
-end
-
-;+
-; :Private:
-;
-; :Description:
 ;   Method that wraps the underlying print method so that
 ;   we can have the proper amount of indentation based on
 ;   how many levels deep we are.
@@ -687,15 +636,12 @@ pro expectation::_processExpectation, str, errorFlag, _expect_failure = _expect_
     self.luna_test.luna_suite.luna.failureMessages.add, 'expected ' + str
     timing = '(' + timing + (keyword_set(_expect_failure) ? ', overridden' : '') + ')'
     self.messages.add, indent + 'expected ' + str + ' ' + timing
-    snippet = self._codeSnippet(self.file, line, indent + '  ')
     failure = ['', indent + '%FAILED% expected ' + str + ' ' + timing, '']
     if (n_elements(received) gt 0) then begin
       shown = (n_elements(expected) gt 0) ? (keyword_set(is_not) ? 'not ' : '') + expected : str
       failure = [failure, indent + '  Expected: ' + shown, indent + '  Received: ' + received, '']
     endif
-    str = failure
-    if (snippet[0] ne '') then str = [str, snippet, '']
-    str = [str, indent + '  at ' + add, '']
+    str = [failure, self._locationLines(self.file, line, indent + '  '), '']
   endelse
 
   ; print our string

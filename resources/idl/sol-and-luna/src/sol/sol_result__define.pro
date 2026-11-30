@@ -47,6 +47,7 @@ function sol_result::ToHash
     'nPassed', self.nTests - self.nFailed, $
     'duration', self.duration, $
     'message', self.message, $
+    'location', self.location, $
     'failures', self.failures)
 end
 
@@ -59,6 +60,8 @@ end
 ;     location (the file and line number).
 ;   file: String
 ;     Fully-qualified path of the test file.
+;   location: String
+;     File and line number (`file:line`) where a runtime error happened, if known.
 ;   message: String
 ;     Description of the problem when the status is `error`.
 ;   nFailed: Long
@@ -83,6 +86,7 @@ pro sol_result__define
     nFailed: 0l, $
     duration: 0d, $
     failures: list(), $
-    message: '' $
+    message: '', $
+    location: '' $
     }
 end
