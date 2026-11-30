@@ -10,11 +10,10 @@ export async function RunMCPTool_GetIDLState(
   backend: IIDLMCPExecutionBackend,
   params: MCPToolParams<MCPTool_GetIDLState>,
 ): Promise<MCPToolResponse<MCPTool_GetIDLState>> {
-  if (!backend.isStarted()) {
-    return {
-      success: false,
-      result: { err: 'IDL is not running. Start an IDL session first.' },
-    };
+  const started = await backend.start();
+
+  if (!started.started) {
+    return { success: false, result: { err: started.reason || '' } };
   }
 
   switch (params.action) {
