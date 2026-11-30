@@ -22,7 +22,15 @@ export function CreateDocsRoutes(): Router {
    * Returns the raw OpenAPI document
    */
   router.get('/openapi.json', (_req, res) => {
-    res.json(API_ROUTES_CONFIG);
+    try {
+      res.json(API_ROUTES_CONFIG);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({
+        error:
+          error instanceof Error ? error.message : 'Failed to get OpenAPI doc',
+      });
+    }
   });
 
   /**

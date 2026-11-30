@@ -55,7 +55,15 @@ export function CreateConfigRoutes(
    * Returns the current server configuration.
    */
   router.get('/', (_req, res) => {
-    res.json(config);
+    try {
+      res.json(config);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({
+        error:
+          error instanceof Error ? error.message : 'Failed to get config',
+      });
+    }
   });
 
   /**
@@ -67,57 +75,66 @@ export function CreateConfigRoutes(
    * reported in `restartReasons` and `requiresRestart` is true.
    */
   router.put('/', (req, res) => {
-    const body = req.body;
-    if (typeof body !== 'object' || body === null || Array.isArray(body)) {
-      res.status(400).json({ error: 'Request body must be a JSON object' });
-      return;
-    }
-
-    // arrays replace instead of concatenate, and version can't change
-    const merged = merge(copy(config), body, {
-      arrayMerge: (_target, source) => source,
-    });
-    merged.version = config.version;
-
-    const parsed = AGENT_SERVER_CONFIG_SCHEMA.safeParse(merged);
-    if (!parsed.success) {
-      res
-        .status(400)
-        .json({ error: 'Invalid configuration', issues: parsed.error.issues });
-      return;
-    }
-    const next = parsed.data as IAgentServerConfig;
-
-    const problems = ValidateConfig(next);
-    if (problems.length > 0) {
-      res.status(400).json({ error: 'Invalid configuration', problems });
-      return;
-    }
-
     try {
-      SaveConfig(next, configFile);
-    } catch (err) {
-      res.status(500).json({
-        error: err instanceof Error ? err.message : 'Failed to save config',
+      const body = req.body;
+      if (typeof body !== 'object' || body === null || Array.isArray(body)) {
+        res.status(400).json({ error: 'Request body must be a JSON object' });
+        return;
+      }
+
+      // arrays replace instead of concatenate, and version can't change
+      const merged = merge(copy(config), body, {
+        arrayMerge: (_target, source) => source,
       });
-      return;
+      merged.version = config.version;
+
+      const parsed = AGENT_SERVER_CONFIG_SCHEMA.safeParse(merged);
+      if (!parsed.success) {
+        res.status(400).json({
+          error: 'Invalid configuration',
+          issues: parsed.error.issues,
+        });
+        return;
+      }
+      const next = parsed.data as IAgentServerConfig;
+
+      const problems = ValidateConfig(next);
+      if (problems.length > 0) {
+        res.status(400).json({ error: 'Invalid configuration', problems });
+        return;
+      }
+
+      try {
+        SaveConfig(next, configFile);
+      } catch (err) {
+        res.status(500).json({
+          error: err instanceof Error ? err.message : 'Failed to save config',
+        });
+        return;
+      }
+
+      // update in place so everything holding the reference sees the change
+      for (const key of Object.keys(config)) {
+        delete (config as any)[key];
+      }
+      Object.assign(config, next);
+
+      // apply what can change while running
+      UpdateServerConfig(config);
+
+      const restartReasons = GetRestartReasons(runningConfig, config);
+      res.json({
+        config,
+        requiresRestart: restartReasons.length > 0,
+        restartReasons,
+      });
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({
+        error:
+          error instanceof Error ? error.message : 'Failed to update config',
+      });
     }
-
-    // update in place so everything holding the reference sees the change
-    for (const key of Object.keys(config)) {
-      delete (config as any)[key];
-    }
-    Object.assign(config, next);
-
-    // apply what can change while running
-    UpdateServerConfig(config);
-
-    const restartReasons = GetRestartReasons(runningConfig, config);
-    res.json({
-      config,
-      requiresRestart: restartReasons.length > 0,
-      restartReasons,
-    });
   });
 
   /**
