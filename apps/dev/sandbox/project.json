@@ -14,11 +14,11 @@
     "serve": {
       "executor": "@nx/js:node",
       "options": {
-        "buildTarget": "sandbox:build"
+        "buildTarget": "dev-sandbox:build"
       },
       "configurations": {
         "production": {
-          "buildTarget": "sandbox:build:production"
+          "buildTarget": "dev-sandbox:build:production"
         }
       }
     }
