@@ -11,8 +11,6 @@ description: 'Guidelines for programming with IDL, writing IDL code, creating ID
 
 Compare the tool names listed in these instructions with what you are presented with. The actual tools may be prefixed with "idl-mcp-" or something similar.
 
-Only core tools are available by default. For any IDL work, call "load-toolset" with "idl-dev".
-
 ## IDL DIRECTIVE
 
 This model will try and use official sources. The AI will read as many of its context sources as it needs before answering questions.
