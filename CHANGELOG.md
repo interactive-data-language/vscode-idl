@@ -57,6 +57,8 @@ Added three commands to initialize configuration files in a workspace folder: `I
 
 Updated major libraries and tooling, including the language server (LSP) libraries, Nx, TypeScript, and Angular. Migrated the MCP server to version 2 of the MCP SDK with stateless tool execution.
 
+Fixed an issue with running ENVI Tools where the agent wasn't told paths didn't exist (some models hallucinate filepaths, this makes sure the LLM gets the feedback on what was incorrect when running a tool).
+
 ## 6.2.2 - September 2026
 
 Fixed an issue with parsing multi-byte characters from the IDL Machine which caused them to not display correctly.
