@@ -1,4 +1,4 @@
-import { TASK_REGEX } from '@idl/types/idl-data-types';
+import { TASK_REGEX } from '@idl/parsing/type-parser';
 
 import { DOCS_BASE } from '../docs-exporter.interface';
 import { DOCS_PATHS } from '../folder-map.interface';
@@ -24,6 +24,6 @@ export function GetClassLink(name: string) {
       return `${DOCS_BASE}/${DOCS_PATHS.IDL_TASK}/${taskName}.md`;
     }
   } else {
-    return `${DOCS_BASE}/${DOCS_PATHS.CLASS}/${name}.md`;
+    return `${DOCS_BASE}/${DOCS_PATHS.CLASS}/${name.toLowerCase()}.md`;
   }
 }

@@ -4,7 +4,8 @@ import {
   CreateTaskSyntax,
   IDL_DOCS_HEADERS,
 } from '@idl/parsing/syntax-tree';
-import { GLOBAL_TOKEN_TYPES, TASK_REGEX } from '@idl/types/idl-data-types';
+import { TASK_REGEX } from '@idl/parsing/type-parser';
+import { GLOBAL_TOKEN_TYPES } from '@idl/types/idl-data-types';
 import type { DefaultTheme } from 'vitepress';
 
 import { CleanDocs } from './clean-docs';
@@ -12,19 +13,38 @@ import { DocsForProperty } from './docs-for-property';
 import { GetClassLink } from './get-class-link';
 import { GetDisplayName } from './get-display-name';
 import { GetDocsLink } from './get-docs-link';
+import {
+  CreateLinkLine,
+  GetSummaryLine,
+  LINK_TABLE_HEADER,
+} from './get-summary-line';
+
+/**
+ * Markdown line for a method with a key for sorting
+ */
+interface IMethodLine {
+  /** Display name used for sorting */
+  display: string;
+  /** Markdown list item */
+  line: string;
+}
 
 /**
  * Information we track about each class
  */
 interface IClassSummary {
+  /** One-line description for index pages */
+  description: string;
   /** Display name */
   display: string;
   /** Function methods */
-  functions: string[];
+  functions: IMethodLine[];
   /** Track class inheritance */
   inherits: string[];
+  /** Is the class private (hidden from lists and inheritance links) */
+  private: boolean;
   /** Procedure methods */
-  procedures: string[];
+  procedures: IMethodLine[];
   /** Properties */
   properties: string[];
   /** Sidebar for class */
@@ -50,6 +70,8 @@ export function GenerateClassSummaries(exported: ExportedGlobalTokensByType) {
     if (!(structs[i].name in classes)) {
       classes[structs[i].name] = {
         display: structs[i].meta.display,
+        description: GetSummaryLine(structs[i]),
+        private: !!structs[i].meta.private,
         inherits: structs[i].meta.inherits.sort(),
         functions: [],
         procedures: [],
@@ -77,6 +99,8 @@ export function GenerateClassSummaries(exported: ExportedGlobalTokensByType) {
     if (!(className in classes)) {
       classes[className] = {
         display: fm.meta.display.split('::')[0],
+        description: '',
+        private: false,
         inherits: [],
         functions: [],
         procedures: [],
@@ -85,9 +109,14 @@ export function GenerateClassSummaries(exported: ExportedGlobalTokensByType) {
       };
     }
 
-    classes[className].functions.push(
-      `[${GetDisplayName(fm)}](${GetDocsLink(fm)})`,
-    );
+    classes[className].functions.push({
+      display: GetDisplayName(fm),
+      line: CreateLinkLine(
+        GetDisplayName(fm),
+        GetDocsLink(fm),
+        GetSummaryLine(fm),
+      ),
+    });
 
     // update sidebar
     classes[className].sidebar.push({
@@ -107,6 +136,8 @@ export function GenerateClassSummaries(exported: ExportedGlobalTokensByType) {
     if (!(className in classes)) {
       classes[className] = {
         display: pm.meta.display.split('::')[0],
+        description: '',
+        private: false,
         inherits: [],
         functions: [],
         procedures: [],
@@ -115,9 +146,14 @@ export function GenerateClassSummaries(exported: ExportedGlobalTokensByType) {
       };
     }
 
-    classes[className].procedures.push(
-      `[${GetDisplayName(pm)}](${GetDocsLink(pm)})`,
-    );
+    classes[className].procedures.push({
+      display: GetDisplayName(pm),
+      line: CreateLinkLine(
+        GetDisplayName(pm),
+        GetDocsLink(pm),
+        GetSummaryLine(pm),
+      ),
+    });
 
     // update sidebar
     classes[className].sidebar.push({
@@ -132,6 +168,8 @@ export function GenerateClassSummaries(exported: ExportedGlobalTokensByType) {
   const byClass: {
     [key: string]: {
       display: string;
+      description: string;
+      private: boolean;
       summary: string;
       sidebar: DefaultTheme.NavItemWithLink[];
     };
@@ -231,51 +269,63 @@ export function GenerateClassSummaries(exported: ExportedGlobalTokensByType) {
         break;
     }
 
-    // check for inheritance
-    if (info.inherits.length > 0) {
+    // inherit from all parents, even if they are private
+    for (let z = 0; z < info.inherits.length; z++) {
+      const parent = classes[info.inherits[z]];
+      info.functions = info.functions.concat(parent.functions);
+      info.procedures = info.procedures.concat(parent.procedures);
+      info.properties = info.properties.concat(parent.properties).sort();
+    }
+
+    // only call out parents that are public
+    const publicParents = info.inherits.filter(
+      (parent) => !classes[parent].private,
+    );
+    if (publicParents.length > 0) {
       strings.push('## Inherits From');
       strings.push('');
 
-      // add all inheritance classes
-      for (let z = 0; z < info.inherits.length; z++) {
-        if (info.inherits[z] in classes) {
-          strings.push(
-            `[${classes[info.inherits[z]].display}](${GetClassLink(
-              info.inherits[z],
-            )})`,
-          );
-
-          // inherit
-          info.functions = info.functions
-            .concat(classes[info.inherits[z]].functions)
-            .sort();
-          info.procedures = info.procedures
-            .concat(classes[info.inherits[z]].procedures)
-            .sort();
-          info.properties = info.properties
-            .concat(classes[info.inherits[z]].properties)
-            .sort();
-        } else {
-          strings.push(info.inherits[z]);
-        }
+      for (let z = 0; z < publicParents.length; z++) {
+        strings.push(
+          `[${classes[publicParents[z]].display}](${GetClassLink(
+            publicParents[z],
+          )})`,
+        );
         strings.push('');
       }
     }
+
+    /** Sort methods by name */
+    const byName = (a: IMethodLine, b: IMethodLine) =>
+      a.display.toLowerCase() > b.display.toLowerCase()
+        ? 1
+        : b.display.toLowerCase() > a.display.toLowerCase()
+          ? -1
+          : 0;
 
     // add methods
     strings.push('## Known Methods');
     strings.push('');
 
-    const allMethods = info.procedures.concat(info.functions).sort();
-    if (allMethods.length === 0) {
+    if (info.procedures.length + info.functions.length === 0) {
       strings.push('No documented methods');
+      strings.push('');
     } else {
-      for (let j = 0; j < allMethods.length; j++) {
-        strings.push(allMethods[j]);
+      const groups: [string, IMethodLine[]][] = [
+        ['Procedure Methods', info.procedures],
+        ['Function Methods', info.functions],
+      ];
+      for (let j = 0; j < groups.length; j++) {
+        if (groups[j][1].length === 0) {
+          continue;
+        }
+        strings.push(`### ${groups[j][0]}`);
+        strings.push('');
+        strings.push(...LINK_TABLE_HEADER);
+        strings.push(...groups[j][1].sort(byName).map((m) => m.line));
         strings.push('');
       }
     }
-    strings.push('');
 
     // add properties
     strings.push('## Known Properties');
@@ -292,6 +342,9 @@ export function GenerateClassSummaries(exported: ExportedGlobalTokensByType) {
     // save
     byClass[info.display.toLowerCase()] = {
       display: info.display,
+      description:
+        info.description || (init !== undefined ? GetSummaryLine(init) : ''),
+      private: info.private,
       summary: strings.join('\n'),
       sidebar: info.sidebar.sort((a, b) =>
         a.text > b.text ? 1 : b.text > a.text ? -1 : 0,

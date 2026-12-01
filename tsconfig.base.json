@@ -244,7 +244,9 @@
       "@idl/schemas/idltest": ["./libs/schemas/idltest/src/index.ts"],
       "@idl/schemas/idlformat": ["./libs/schemas/idlformat/src/index.ts"],
       "@idl/generators/idlformat": ["./libs/generators/idlformat/src/index.ts"],
-      "@idl/generators/idlpackage": ["./libs/generators/idlpackage/src/index.ts"],
+      "@idl/generators/idlpackage": [
+        "./libs/generators/idlpackage/src/index.ts"
+      ],
       "@idl/generators/idltest": ["./libs/generators/idltest/src/index.ts"]
     }
   },

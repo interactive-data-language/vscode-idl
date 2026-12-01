@@ -31,6 +31,7 @@ Tests are just as useful when you write code yourself, so everything here works 
 | [Running tests](./running-tests)        | Run one test or the whole suite, read the output, and create reports                     |
 | [Configuration](./configuration)        | Everything you can control from `idltest.json`                                           |
 | [Formatting](/code-comments/formatting) | Auto-indent and style tests just like PRO code when using our formatter                  |
+| [API reference](./api/class/)           | Generated docs for Sol and Luna classes and routines                                     |
 
 ## Quick Example
 

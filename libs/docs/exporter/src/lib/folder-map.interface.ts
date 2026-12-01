@@ -1,5 +1,7 @@
 import type { GlobalTokenType } from '@idl/types/idl-data-types';
-import { join } from 'path';
+import { posix } from 'path';
+
+const join = posix.join;
 
 /**
  * Other docs paths

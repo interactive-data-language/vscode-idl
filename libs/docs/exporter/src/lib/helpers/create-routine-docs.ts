@@ -22,6 +22,7 @@ import { GetClassLink } from './get-class-link';
 export function CreateRoutineDocs(
   item: GlobalIndexedToken,
   exported: ExportedGlobalTokensByType,
+  classPages: Set<string>,
 ) {
   /** Get the structures we are exporting */
   const structures = exported[GLOBAL_TOKEN_TYPES.STRUCTURE];
@@ -49,6 +50,8 @@ export function CreateRoutineDocs(
   /** Create docs  */
   const docs: string[] = [
     `---`,
+    `prev: false`,
+    `next: false`,
     `outline: deep`,
     `---`,
     ``,
@@ -85,9 +88,10 @@ export function CreateRoutineDocs(
       break;
     }
     /**
-     * Init method
+     * Init method, only link if we created a page for the class
      */
-    case structures.find((struct) => struct.name === item.name) !== undefined:
+    case classPages.has(item.name.toLowerCase()) &&
+      structures.find((struct) => struct.name === item.name) !== undefined:
       docs.push(
         `Returns an instance of the class [${item.meta.display}](${GetClassLink(
           item.name,

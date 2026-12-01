@@ -44,6 +44,7 @@
     "package": "node ./tools/node/check-mcp-sav-files.js && npm i && npm-run-all build-extension pre-package && vsce package --allow-star-activation",
     "package-and-test": "npm i && npm-run-all build-extension pre-package test-parsing build-test integration-test && vsce package --allow-star-activation",
     "parse-docs": "nx build build-docs-parser --prod-false && node dist/apps/build/docs-parser/main.js",
+    "build-idl-docs": "nx build build-idl-docs --prod-false && node dist/apps/build/idl-docs/main.js",
     "post-migrate": "rimraf ./node_modules/.cache",
     "pre-dev": "npm-run-all build-package-json build-webview",
     "pre-package": "rimraf ./node_modules/__ngcc_entry_points__.json",

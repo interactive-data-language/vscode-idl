@@ -1,5 +1,6 @@
 import { TransformCase } from '@idl/assembling/shared';
 import type { GlobalIndexedToken } from '@idl/parsing/index';
+import { TASK_REGEX } from '@idl/parsing/type-parser';
 import {
   GLOBAL_TOKEN_TYPES,
   type GlobalFunctionMethodToken,
@@ -8,7 +9,6 @@ import {
   type GlobalProcedureToken,
   type GlobalStructureToken,
   type IGlobalIndexedToken,
-  TASK_REGEX,
 } from '@idl/types/idl-data-types';
 
 import { CURRENT_CONFIG } from '../docs-exporter';

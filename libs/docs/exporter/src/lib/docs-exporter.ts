@@ -4,17 +4,21 @@ import {
   type IAssemblerOptions,
 } from '@idl/assembling/config';
 import type { IDLIndex } from '@idl/parsing/index';
+import { GetTaskDisplayName, TASK_REGEX } from '@idl/parsing/type-parser';
 import {
-  GetTaskDisplayName,
   GLOBAL_TOKEN_TYPES,
   type GlobalTokenType,
-  TASK_REGEX,
 } from '@idl/types/idl-data-types';
 import { existsSync, mkdirSync, rmSync } from 'fs';
 import { join } from 'path';
 import type { DefaultTheme } from 'vitepress';
 
-import { DOCS_BASE } from './docs-exporter.interface';
+import {
+  DEFAULT_DOCS_BASE,
+  DOCS_BASE,
+  type IDocsExporterOptions,
+  SetDocsBase,
+} from './docs-exporter.interface';
 import {
   DOCS_PATHS,
   GLOBAL_DOCS_NAMES,
@@ -27,6 +31,11 @@ import { GetClassLink } from './helpers/get-class-link';
 import { GetDisplayName } from './helpers/get-display-name';
 import { GetDocsFilepath } from './helpers/get-docs-filepath';
 import { GetDocsLink } from './helpers/get-docs-link';
+import {
+  CreateLinkLine,
+  GetSummaryLine,
+  LINK_TABLE_HEADER,
+} from './helpers/get-summary-line';
 import { WriteFile } from './helpers/write-file';
 import { NormalizeCodeBlocks } from './normalizers/normalize-code-blocks';
 import { NormalizeItem } from './normalizers/normalize-item';
@@ -40,6 +49,22 @@ export const CURRENT_CONFIG: IAssemblerOptions<FormatterType> =
   DEFAULT_ASSEMBLER_OPTIONS;
 
 /**
+ * Source files that are never exported, i.e. tests that are written with Luna
+ */
+export const DOCS_ALWAYS_EXCLUDE = ['**/*.spec.pro'];
+
+/**
+ * Frontmatter for generated pages, the sidebar is flat so previous/next
+ * links would point to unrelated pages
+ */
+const PAGE_FRONTMATTER = '---\nprev: false\nnext: false\noutline: deep\n---';
+
+/**
+ * Frontmatter for generated index pages
+ */
+const INDEX_FRONTMATTER = '---\nprev: false\nnext: false\n---';
+
+/**
  * Exports docs for a given folder from our application
  */
 export async function IDLDocsExporter(
@@ -49,11 +74,21 @@ export async function IDLDocsExporter(
   globs: string[],
   exclude: string[],
   everything = false,
+  options: IDocsExporterOptions = {},
 ): Promise<void> {
+  // set the base for links and file paths
+  SetDocsBase(options.base ?? DEFAULT_DOCS_BASE);
+
   /**
    * Get the things we need to export
+   *
+   * Always skip spec files so tests never show up in the docs
    */
-  const toExport = index.globalIndex.export(globs, exclude, everything);
+  const toExport = index.globalIndex.export(
+    globs,
+    [...exclude, ...DOCS_ALWAYS_EXCLUDE],
+    everything,
+  );
 
   /**
    * Get the types of global tokens that we need to export
@@ -99,16 +134,24 @@ export async function IDLDocsExporter(
   let classSideBar: any[] = [];
 
   /** */
-  const classIndex: string[] = [`# All Classes and Structures`, ''];
+  const classIndex: string[] = [
+    `# All Classes and Structures`,
+    '',
+    ...LINK_TABLE_HEADER,
+  ];
 
   /** ENVITask index */
-  const enviTaskIndex: string[] = [`# All ENVI Tasks`, ''];
+  const enviTaskIndex: string[] = [
+    `# All ENVI Tasks`,
+    '',
+    ...LINK_TABLE_HEADER,
+  ];
 
   /** Create envi task sidebar */
   let enviTaskSideBar: any[] = [];
 
   /** IDLTask index */
-  const idlTaskIndex: string[] = [`# All IDL Tasks`, ''];
+  const idlTaskIndex: string[] = [`# All IDL Tasks`, '', ...LINK_TABLE_HEADER];
 
   /** Create envi task sidebar */
   let idlTaskSideBar: any[] = [];
@@ -155,16 +198,23 @@ export async function IDLDocsExporter(
     /** Fully qualified filepath */
     const uri = GetDocsFilepath(exportDir, relative);
 
-    // update the index
-    updateIndex.push(`[${useDisplay}](${relative})`);
-    updateIndex.push('');
+    // update the index (private classes are still written for method links)
+    if (!classes[classNames[i]].private) {
+      updateIndex.push(
+        CreateLinkLine(
+          useDisplay,
+          relative,
+          classes[classNames[i]].description,
+        ),
+      );
+    }
 
     // write to disk
     WriteFile(
       uri,
       await NormalizeCodeBlocks(
         index,
-        `---\noutline: deep\n---\n\n# ${useDisplay}\n\n${
+        `${PAGE_FRONTMATTER}\n\n# ${useDisplay}\n\n${
           classes[classNames[i]].summary
         }`,
       ),
@@ -206,7 +256,7 @@ export async function IDLDocsExporter(
     const outUri = GetDocsFilepath(exportDir, relative);
 
     // write content
-    WriteFile(outUri, classIndex.join('\n'));
+    WriteFile(outUri, `${INDEX_FRONTMATTER}\n\n${classIndex.join('\n')}`);
 
     // update overall sidebar
     apiSidebar.push({
@@ -224,7 +274,7 @@ export async function IDLDocsExporter(
     const outUri = GetDocsFilepath(exportDir, relative);
 
     // write content
-    WriteFile(outUri, enviTaskIndex.join('\n'));
+    WriteFile(outUri, `${INDEX_FRONTMATTER}\n\n${enviTaskIndex.join('\n')}`);
 
     // update overall sidebar
     apiSidebar.push({
@@ -242,7 +292,7 @@ export async function IDLDocsExporter(
     const outUri = GetDocsFilepath(exportDir, relative);
 
     // write content
-    WriteFile(outUri, idlTaskIndex.join('\n'));
+    WriteFile(outUri, `${INDEX_FRONTMATTER}\n\n${idlTaskIndex.join('\n')}`);
 
     // update overall sidebar
     apiSidebar.push({
@@ -281,6 +331,7 @@ export async function IDLDocsExporter(
     const indexFile: string[] = [
       `# All ${GLOBAL_DOCS_NAMES[exportTypes[i]]}`,
       '',
+      ...LINK_TABLE_HEADER,
     ];
 
     /** Get starting length */
@@ -300,14 +351,14 @@ export async function IDLDocsExporter(
       const relative = GetDocsLink(item);
 
       // add to index file
-      indexFile.push(`[${display}](${relative})`);
-      indexFile.push('');
+      const summary = GetSummaryLine(item);
+      indexFile.push(CreateLinkLine(display, relative, summary));
 
       /** Specify the folder */
       const outUri = GetDocsFilepath(exportDir, relative);
 
       /** Create our docs */
-      const docs = CreateRoutineDocs(item, toExport);
+      const docs = CreateRoutineDocs(item, toExport, new Set(classNames));
 
       // write to disk
       WriteFile(outUri, await NormalizeCodeBlocks(index, docs));
@@ -330,7 +381,7 @@ export async function IDLDocsExporter(
       const outUri = GetDocsFilepath(exportDir, relative);
 
       // write content
-      WriteFile(outUri, indexFile.join('\n'));
+      WriteFile(outUri, `${INDEX_FRONTMATTER}\n\n${indexFile.join('\n')}`);
 
       // save sidebar
       // if (
@@ -380,7 +431,9 @@ export async function IDLDocsExporter(
   }
 
   // export the sidebar
-  const sidebarUri = join(outDir, '.vitepress', 'sidebars', 'api.sidebar.json');
+  const sidebarUri =
+    options.sidebarFile ??
+    join(outDir, '.vitepress', 'sidebars', 'api.sidebar.json');
 
   // write sidebar to disk
   WriteFile(
