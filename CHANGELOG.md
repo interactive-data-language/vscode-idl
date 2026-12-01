@@ -59,6 +59,8 @@ Updated major libraries and tooling, including the language server (LSP) librari
 
 Fixed an issue with running ENVI Tools where the agent wasn't told paths didn't exist (some models hallucinate filepaths, this makes sure the LLM gets the feedback on what was incorrect when running a tool).
 
+The MCP tool "get-idl-state" will now start IDL when called, if IDL is not running.
+
 ## 6.2.2 - September 2026
 
 Fixed an issue with parsing multi-byte characters from the IDL Machine which caused them to not display correctly.
