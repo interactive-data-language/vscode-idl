@@ -6,7 +6,7 @@
 ; :Description:
 ;   Verifies that the value of an expectation is null or
 ;   undefined using IDL's ```idl isa()``` function with the
-;   `NULL` keyword set.
+;   `null` keyword set.
 ;
 ; :Keywords:
 ;   _expect_failure: in, optional, Boolean
@@ -17,7 +17,7 @@
 ; :Examples:
 ;
 ;   ```idl
-;   (it.expects(!NULL)).toBeNull
+;   (it.expects(!null)).toBeNull
 ;   (it.expects(42))._not_.toBeNull
 ;   ```
 ;

@@ -27,7 +27,7 @@
 ;
 ;   ```idl
 ;   (it.expects(50)).toBeBetween, 0, 100
-;   (it.expects(100))._not_.toBeBetween, 0, 100, /EXCLUSIVE
+;   (it.expects(100))._not_.toBeBetween, 0, 100, /exclusive
 ;   ```
 ;
 ;-

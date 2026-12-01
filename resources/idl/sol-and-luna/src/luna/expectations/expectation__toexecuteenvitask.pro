@@ -15,24 +15,24 @@
 ;
 ; :Examples:
 ;   ```idl
-;   ;make sure to start ENVI
-;   e = envi(/HEADLESS)
+;   ; make sure to start ENVI
+;   e = envi(/headless)
 ;
-;   ;create an ENVI task
+;   ; create an ENVI task
 ;   task = ENVITask('SubsetRaster')
 ;
-;   ;open an input file
-;   File = Filepath('qb_boulder_msi', Subdir=['data'], $
-;     Root_Dir=e.Root_Dir)
-;   Raster = e.OpenRaster(File)
+;   ; open an input file
+;   file = filepath('qb_boulder_msi', subdir = ['data'], $
+;     root_dir = e.root_dir)
+;   raster = e.openRaster(file)
 ;
-;   ;make sure to specify task input
-;   subRect = [Raster.nSamples/4, Raster.nLines/4, $
-;     Raster.nSamples*3/4, Raster.nLines*3/4]
-;   Task.INPUT_RASTER = Raster
-;   Task.SUB_RECT = subRect
+;   ; specify the task inputs
+;   subRect = [raster.nColumns/4, raster.nRows/4, $
+;     raster.nColumns*3/4, raster.nRows*3/4]
+;   task.input_raster = raster
+;   task.sub_rect = subRect
 ;
-;   ;set task input and run
+;   ; run the task and verify that it executes without error
 ;   (it.expects(task)).toExecuteENVITask
 ;   ```
 ;

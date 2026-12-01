@@ -6,7 +6,7 @@
 ; :Description:
 ;   Verifies that the expectation value is falsy, which is the
 ;   opposite of ```idl toBeTruthy```. A value is falsy if it is
-;   missing (`!NULL`), an empty string, zero, a null pointer or
+;   missing (`!null`), an empty string, zero, a null pointer or
 ;   object, or an empty list, hash, orderedhash or dictionary.
 ;
 ; :Keywords:
@@ -20,7 +20,7 @@
 ;   ```idl
 ;   (it.expects('')).toBeFalsy
 ;   (it.expects(0)).toBeFalsy
-;   (it.expects(!NULL)).toBeFalsy
+;   (it.expects(!null)).toBeFalsy
 ;   (it.expects(list())).toBeFalsy
 ;   ```
 ;

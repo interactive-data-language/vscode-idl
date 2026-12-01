@@ -20,7 +20,8 @@
 ; :Examples:
 ;
 ;   ```idl
-;   (it.expects('42')).toContain, '42'
+;   (it.expects('the answer is 42')).toContainString, '42'
+;   (it.expects('the answer is 42'))._not_.toContainString, 'question'
 ;   ```
 ;
 ;-

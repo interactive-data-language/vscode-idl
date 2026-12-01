@@ -178,6 +178,24 @@ end
 ;   test_source: in, optional, Array<String>
 ;     Specify the source files to use for code coverage.
 ;
+; :Examples:
+;   Sol is the test runner. Create it in a file next to `idltest.json`,
+;   run the specs it finds, and write the summary. Each spec file then
+;   creates a `luna` object, which holds suites (`luna.suite`), tests
+;   (`suite.test`), and expectations (`test.expects`):
+;
+;   ```idl
+;   ; create the runner (uses idltest.json in this file's folder)
+;   s = sol()
+;
+;   ; run every spec file and print/write the summary
+;   passed = s.runTests()
+;   s.generateTestSummary
+;
+;   ; or run only the specs whose path contains 'strings'
+;   passed = s.runTests(filter = 'strings')
+;   ```
+;
 ;-
 function sol::Init, dir, $
   config_file = config_file, $
@@ -1019,7 +1037,7 @@ pro sol::WriteReport, file, format = format
     else: message, 'Unknown report format "' + format + '", expected "json" or "junit".'
   endcase
 
-  self.write_file, file, strings
+  sol_write_file, file, strings
 end
 
 ;+

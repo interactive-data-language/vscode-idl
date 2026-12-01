@@ -532,63 +532,6 @@ pro luna_sol_base_obj::Cleanup
 end
 
 ;+
-; :Description:
-;   Static method that reads a text file from disk.
-;
-;   If the file is empty, a null string is returned.
-;
-; :Returns: String | Array<String>
-;
-; :Arguments:
-;   file: in, required, String
-;     Filepath to a file on disk to read.
-;
-; :Examples:
-;   Read a file from IDL's installation directory:
-;
-;   ```idl
-;   strings = luna_sol_base_obj.read_file(file_which('plot.pro'))
-;   ```
-;
-;-
-function luna_sol_base_obj::read_file, file
-  compile_opt idl2, hidden, static
-  on_error, 2
-  sol_validate, hash('file', ['string', 'required'])
-  if ~file_test(file) then message, 'File does not exist, cannot read.'
-  nLines = file_lines(file)
-  if (nLines eq 0) then return, ''
-  strings = strarr(nLines)
-  openr, lun, file, /get_lun
-  readf, lun, strings
-  free_lun, lun
-  return, strings
-end
-
-;+
-; :Description:
-;   Static method that writes string content to disk. The folder
-;   for the file is created if needed.
-;
-; :Arguments:
-;   file: in, required, String
-;     Filepath to the file that is written.
-;   strings: in, required, String | Array<String>
-;     Content to write to the file.
-;
-;-
-pro luna_sol_base_obj::write_file, file, strings
-  compile_opt idl2, hidden, static
-  on_error, 2
-  sol_validate, hash('file', ['string', 'required'], 'strings', ['required'])
-  dir = file_dirname(file)
-  if ~file_test(dir) then file_mkdir, dir
-  openw, lun, file, /get_lun
-  printf, lun, strings, /implied_print
-  free_lun, lun
-end
-
-;+
 ; :Private:
 ;
 ; :Description:
@@ -771,6 +714,8 @@ function luna_sol_base_obj::_OverloadPrint
 end
 
 ;+
+; :Private:
+;
 ; :Description:
 ;   Prints text to the console and, optionally, to a log file. All messages
 ;   respect the `quiet` and `verbose` properties:
@@ -851,6 +796,8 @@ pro luna_sol_base_obj::_print, msg, $
 end
 
 ;+
+; :Private:
+;
 ; :Luna_Sol_Base_Obj:
 ;   bridge_debug_log: String
 ;     Fully-qualified path to a file that the child process output

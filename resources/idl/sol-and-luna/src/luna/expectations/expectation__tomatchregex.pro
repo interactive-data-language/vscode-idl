@@ -21,8 +21,9 @@
 ; :Examples:
 ;
 ;   ```idl
-;   ;verify there are numbers in our string
+;   ; verify there are numbers in our string
 ;   (it.expects('(42)')).toMatchRegex, '[0-9][0-9.]*'
+;   (it.expects('no digits here'))._not_.toMatchRegex, '[0-9]+'
 ;   ```
 ;
 ;-

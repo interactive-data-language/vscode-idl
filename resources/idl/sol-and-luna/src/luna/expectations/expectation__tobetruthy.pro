@@ -17,7 +17,7 @@
 ;   - a structure
 ;   - an array
 ;
-;   Anything else, including a missing value (`!NULL`), is falsy.
+;   Anything else, including a missing value (`!null`), is falsy.
 ;
 ; :Keywords:
 ;   _expect_failure: in, optional, Boolean

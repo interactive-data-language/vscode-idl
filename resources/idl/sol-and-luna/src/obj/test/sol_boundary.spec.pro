@@ -19,7 +19,7 @@ function sol_boundary_spec_offenders, root, files, regex
   compile_opt idl2, hidden
   offenders = list()
   foreach file, files do begin
-    lines = Luna_Sol_Base_Obj.read_file(file)
+    lines = sol_read_file(file)
     if (lines eq !null) then continue
     code = lines.replace(';.*$', '')
     if (total(stregex(code, regex, /boolean, /fold_case)) gt 0) then begin

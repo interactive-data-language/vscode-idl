@@ -131,6 +131,22 @@ end
 ;     and the corresponding object properties will be set
 ;     and carry through to child objects.
 ;
+; :Examples:
+;   Create tests from a suite with `suite.test`, then create expectations
+;   from the test with `test.expects`. Each expectation checks one value:
+;
+;   ```idl
+;   l = luna()
+;   suite = l.suite('my_routine')
+;
+;     ; create the test
+;     it = suite.test('returns the sum of two numbers')
+;
+;       ; add expectations - pass the value to check to expects()
+;       (it.expects(my_routine(1, 2))).toEqual, 3
+;       (it.expects(my_routine(1, 2)))._not_.toBeNull
+;   ```
+;
 ;-
 function Test::init, luna_suite, description, _ref_extra = extra
   compile_opt idl2, hidden

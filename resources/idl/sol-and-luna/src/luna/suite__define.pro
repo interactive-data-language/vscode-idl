@@ -156,6 +156,24 @@ end
 ;     Set this to the name of a procedure that will be called
 ;     before any test in this test suite in executed.
 ;
+; :Examples:
+;   Create suites from a `luna` object with `luna.suite` (or from another
+;   suite with `suite.suite`) and add tests to them with `suite.test`:
+;
+;   ```idl
+;   l = luna()
+;
+;     ; top level suite from luna
+;     suite = l.suite('my_routine')
+;
+;       ; nested suite from another suite
+;       childSuite = suite.suite('with invalid input')
+;
+;         ; each test holds expectations
+;         it = childSuite.test('throws an error')
+;         (it.expects('my_routine')).toThrow, 'bad input'
+;   ```
+;
 ;-
 function Suite::init, luna, description, _ref_extra = extra
   compile_opt idl2, hidden

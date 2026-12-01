@@ -42,7 +42,7 @@
 ;   (it.expects([42, 42])).toBeA, ['number', 'long', 'array']
 ;   (it.expects([42, 42]))._not_.toBeA, ['string', 'array']
 ;
-;   p = plot(/BUFFER, /TEST)
+;   p = plot(/buffer, /test)
 ;   (it.expects(p)).toBeA, 'plot'
 ;   (it.expects(p)).toBeA, ['plot', 'object']
 ;   ```

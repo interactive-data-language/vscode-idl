@@ -54,13 +54,13 @@
 ;
 ; :Examples:
 ;   ```idl
-;   ;create an object
-;   e = it.expects(plot(/TEST, /BUFFER))
+;   ; create an object
+;   e = it.expects(plot(/test, /buffer))
 ;
-;   ;run a procedure method
+;   ; run a procedure method
 ;   e.toRunProcedureMethod, 'save', 'myimg.png'
 ;
-;   ;verify result in IDL's current directory
+;   ; verify result in IDL's current directory
 ;   (it.expects(1)).toEqual, file_test('myimg.png')
 ;   ```
 ;

@@ -16,8 +16,9 @@
 ; :Examples:
 ;
 ;   ```idl
-;   p = plot(/BUFFER, /TEST)
+;   p = plot(/buffer, /test)
 ;   (it.expects(p)).toBeAValidObject
+;   (it.expects(42))._not_.toBeAValidObject
 ;   ```
 ;
 ;-

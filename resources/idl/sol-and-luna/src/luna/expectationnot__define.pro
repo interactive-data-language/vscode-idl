@@ -12,6 +12,8 @@
 ;-
 
 ;+
+; :Private:
+;
 ; :Description:
 ;   Init method for the IDL package test suite tests.
 ;
@@ -22,7 +24,7 @@
 ;     Specify the parent object.
 ;   value: in, optional, any
 ;     Specify the value for the test.
-;   parent: in, required, expectation
+;   parent: in, required, Expectation
 ;     Specify the expectation object that this object negates.
 ;
 ; :Keywords:
@@ -89,14 +91,10 @@ pro ExpectationNot::_ProcessExpectation, str, errorFlag, _expect_failure = _expe
 end
 
 ;+
-; :Description:
-;   Object definition for the not property of the luna expectations
+; :Private:
 ;
-;-
-
-;+
 ; :ExpectationNot:
-;   expectation: expectation
+;   expectation: Expectation
 ;     Parent expectation that receives the negated results.
 ;
 ;-

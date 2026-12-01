@@ -18,11 +18,11 @@
 ;   ; create an IDL task
 ;   task = IDLTask('addition_example')
 ;
-;   ;make sure to specify task input
+;   ; specify the task inputs
 ;   task.a = 37
 ;   task.b = 5
 ;
-;   ;run the task
+;   ; run the task and verify that it executes without error
 ;   (it.expects(task)).toExecuteIDLTask
 ;   ```
 ;

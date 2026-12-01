@@ -57,13 +57,13 @@
 ;
 ; :Examples:
 ;   ```idl
-;   ;create an object
-;   e = it.expects(plot(/TEST, /BUFFER))
+;   ; create an object
+;   e = it.expects(plot(/test, /buffer))
 ;
-;   ;run a function method
-;   e.toRunFunctionMethod, 'copyWindow', OUTPUT = value
+;   ; run a function method and keep the result
+;   e.toRunFunctionMethod, 'copyWindow', output = value
 ;
-;   ;verify result
+;   ; verify result
 ;   (it.expects(value))._not_.toBeNull
 ;   ```
 ;

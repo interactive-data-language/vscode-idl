@@ -18,9 +18,9 @@
 ; :Examples:
 ;
 ;   ```idl
-;   ;make sure that ENVI has started - an error is
-;   ;thrown if it is not
-;   e = envi(/HEADLESS)
+;   ; make sure that ENVI has started - an error is
+;   ; thrown if it is not
+;   e = envi(/headless)
 ;   (it.expects('SubsetRaster')).toBeAValidENVITask
 ;   (it.expects('MyCustomTaskNotInstaller'))._not_.toBeAValidENVITask
 ;   ```

@@ -8,7 +8,7 @@
 ;   if statement like this:
 ;
 ;       if (expectationValue) then begin
-;         ;passed
+;         ; passed
 ;       endif
 ;
 ; :Keywords:
@@ -20,8 +20,8 @@
 ; :Examples:
 ;
 ;   ```idl
-;   (it.expects(!TRUE)).toBeTrue
-;   (it.expects(!FALSE))._not_.toBeTrue
+;   (it.expects(!true)).toBeTrue
+;   (it.expects(!false))._not_.toBeTrue
 ;   ```
 ;
 ;-

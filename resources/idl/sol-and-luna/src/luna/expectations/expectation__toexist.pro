@@ -16,8 +16,9 @@
 ; :Examples:
 ;
 ;   ```idl
-;   (it.expects(outputFile)).toExist
-;   (it.expects(missingPath))._not_.toExist
+;   (it.expects(!dir)).toExist
+;   (it.expects(file_which('plot.pro'))).toExist
+;   (it.expects('missing_file.dat'))._not_.toExist
 ;   ```
 ;
 ;-

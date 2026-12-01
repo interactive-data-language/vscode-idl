@@ -31,8 +31,9 @@
 ;
 ;   ```idl
 ;   (it.expects(0.1 + 0.2)).toBeCloseTo, 0.3
-;   (it.expects(mean(data))).toBeCloseTo, 10.0, TOLERANCE = 0.5
-;   (it.expects(1001.0)).toBeCloseTo, 1000.0, TOLERANCE = 0.01, /RELATIVE
+;   (it.expects(mean([9.8, 10.2]))).toBeCloseTo, 10.0, tolerance = 0.5
+;   (it.expects(1001.0)).toBeCloseTo, 1000.0, tolerance = 0.01, /relative
+;   (it.expects(1.5))._not_.toBeCloseTo, 1.0, tolerance = 0.1
 ;   ```
 ;
 ;-

@@ -4,7 +4,7 @@
 
 ;+
 ; :Description:
-;   Similar to luna__expectation::toContain, this
+;   Similar to ```idl expectation.toContain```, this
 ;   method verifies that an array has the value `compare` as
 ;   one of the elements. This method is specifically restricted
 ;   to arrays.
@@ -23,6 +23,7 @@
 ;
 ;   ```idl
 ;   (it.expects([1, 2, 42])).toFindInArray, 42
+;   (it.expects(['a', 'b']))._not_.toFindInArray, 'c'
 ;   ```
 ;
 ;-

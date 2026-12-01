@@ -91,7 +91,7 @@ l = luna()
       (it.expects(cfg.outputLevel)).toEqual, 'normal'
       (it.expects(after.size)).toEqual, before.size
       (it.expects(after.mtime)).toEqual, before.mtime
-      (it.expects(strjoin(Luna_Sol_Base_Obj.read_file(file), ''))).toEqual, '{"run": {"isolation": "SHARED"}, "include": "tests/*.spec.pro"}'
+      (it.expects(strjoin(sol_read_file(file), ''))).toEqual, '{"run": {"isolation": "SHARED"}, "include": "tests/*.spec.pro"}'
 
     it = suite.test('reads every option')
       sol_config_spec_write, file, '{"include": ["a/**/*.spec.pro", "b/*.spec.pro"], "exclude": ["a/skip/**"],' + $

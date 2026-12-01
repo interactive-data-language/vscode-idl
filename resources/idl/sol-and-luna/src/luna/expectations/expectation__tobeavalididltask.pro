@@ -18,6 +18,7 @@
 ; :Examples:
 ;
 ;   ```idl
+;   (it.expects('addition_example')).toBeAValidIDLTask
 ;   (it.expects('addition'))._not_.toBeAValidIDLTask
 ;   ```
 ;

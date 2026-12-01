@@ -3,15 +3,11 @@
 ;-
 
 ;+
+; :Private:
+;
 ; :Description:
 ;   Result of running one test file with `sol`. Properties can be read
-;   with dot notation, for example `result.status`.
-;
-;-
-
-;+
-; :Description:
-;   Creates a result for a test file.
+;   with dot notation, for example `result.status`.;
 ;
 ; :Returns: Sol_Result
 ;
@@ -30,6 +26,8 @@ function sol_result::Init, file
 end
 
 ;+
+; :Private:
+;
 ; :Description:
 ;   Converts the result into a hash that can be serialized.
 ;
@@ -52,6 +50,8 @@ function sol_result::ToHash
 end
 
 ;+
+; :Private:
+;
 ; :Sol_Result:
 ;   duration: Double
 ;     Seconds it took to run the file.

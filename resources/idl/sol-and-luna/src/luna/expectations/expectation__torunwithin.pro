@@ -7,7 +7,7 @@
 ;   Verifies that a routine or object method runs without error and
 ;   finishes within a number of seconds. If the expectation value is a
 ;   string, it is the name of the procedure (or function, with
-;   `function`) to call. If the value is an object, the first argument
+;   `is_function`) to call. If the value is an object, the first argument
 ;   after the time is the name of the method to call. All remaining
 ;   arguments and keywords are passed on.
 ;

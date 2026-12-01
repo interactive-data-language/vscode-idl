@@ -271,8 +271,7 @@ end
 ;   Finds the closest folder to a directory (the directory itself or one
 ;   of its parents) that contains an idltest.json file.
 ;
-; :Returns: String
-;   Path to the folder, or an empty string if none is found.
+; :Returns: any
 ;
 ; :Arguments:
 ;   dir: in, required, String
@@ -295,6 +294,7 @@ function luna::_findConfigDir, dir
   endforeach
   return, ''
 end
+
 ;+
 ; :Description:
 ;   Init method for the luna code tester. You are only allowed
@@ -362,6 +362,31 @@ end
 ;   profile: in, optional, Boolean
 ;     If set, then all routines will be watched by the profiler
 ;     to determine performance information about them.
+;
+; :Examples:
+;   Create luna at the top of a `.spec.pro` file, then build the
+;   hierarchy luna -> suite -> test -> expectation:
+;
+;   ```idl
+;   compile_opt idl2
+;
+;   ; create luna (main level programs only)
+;   l = luna()
+;
+;     ; group related tests in a suite
+;     suite = l.suite('my_routine')
+;
+;       ; describe one behavior with a test
+;       it = suite.test('adds two numbers')
+;
+;         ; verify the result with an expectation
+;         (it.expects(my_routine(1, 2))).toEqual, 3
+;
+;   ; print the results and save logs to disk
+;   l.generateTestSummary
+;
+;   end
+;   ```
 ;
 ;-
 function luna::init, routines, $
@@ -596,7 +621,7 @@ pro luna::_validateRoutines, routines, files
           resolve_routine, routine.replace('__', '::'), /compile_full_file, /either
         endif else begin
           ; read strings and check to see if the file has routine definitions or not
-          strings = Luna_Sol_Base_Obj.read_file(files[idx])
+          strings = sol_read_file(files[idx])
 
           ; get comparison for searching
           strComp = strlowcase(strings)

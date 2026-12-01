@@ -16,8 +16,8 @@
 ; :Examples:
 ;
 ;   ```idl
-;   (it.expects(outputDir)).toBeDirectory
-;   (it.expects(outputFile))._not_.toBeDirectory
+;   (it.expects(!dir)).toBeDirectory
+;   (it.expects(file_which('plot.pro')))._not_.toBeDirectory
 ;   ```
 ;
 ;-

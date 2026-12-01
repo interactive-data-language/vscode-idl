@@ -43,11 +43,11 @@
 ;
 ; :Examples:
 ;   ```idl
-;   ;run a function
+;   ; run a procedure
 ;   (it.expects('my_pro')).toRunProcedure
 ;
-;   ;return a value from our procedure with keywords and verify result
-;   (it.expects('my_pro')).toRunProcedure, MY_KEYWORD = value
+;   ; run with a keyword and verify the result
+;   (it.expects('my_pro')).toRunProcedure, my_keyword = value
 ;   (it.expects(value))._not_.toBeNull
 ;   ```
 ;

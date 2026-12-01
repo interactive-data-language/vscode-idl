@@ -85,7 +85,7 @@ l = luna()
       (it.expects(report['files', 0, 'file'])).toEqual, 'example.spec.pro'
       (it.expects(report['summary', 'nFailed'])).toEqual, 0
 
-      xml = strjoin(Luna_Sol_Base_Obj.read_file(xmlFile), string(10b))
+      xml = strjoin(sol_read_file(xmlFile), string(10b))
       (it.expects(xml)).toContainString, '<testcase classname="sol" name="example.spec.pro"'
       (it.expects(xml)).toContainString, 'failures="0" errors="0"'
       file_delete, jsonFile, xmlFile, /allow_nonexistent, /quiet
@@ -97,7 +97,7 @@ l = luna()
       !null = s.runTests()
       s.generateTestSummary
       (it.expects(file_test(defaultLog))).toEqual, 1
-      (it.expects(strjoin(Luna_Sol_Base_Obj.read_file(defaultLog), string(10b)))).toContainString, 'Test summary for'
+      (it.expects(strjoin(sol_read_file(defaultLog), string(10b)))).toContainString, 'Test summary for'
 
     it = suite.test('uses the directory of the calling file when no directory is given')
       s = sol()

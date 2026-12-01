@@ -237,7 +237,7 @@ pro sol_config::_Load
       catch, /cancel
       message, 'Invalid configuration file ' + self.file + ': ' + !error_state.MSG, level = -1
     endif
-    data = json_parse(strjoin(Luna_Sol_Base_Obj.read_file(self.file), string(10b)))
+    data = json_parse(strjoin(sol_read_file(self.file), string(10b)))
     catch, /cancel
     if ~isa(data, 'hash') then begin
       message, 'Invalid configuration file ' + self.file + ': the top level must be an object', level = -1
@@ -272,6 +272,8 @@ pro sol_config::_Load
 end
 
 ;+
+; :Private:
+;
 ; :Description:
 ;   Finds the test files that match the `include` and `exclude` options.
 ;
@@ -284,6 +286,8 @@ function sol_config::FindTests
 end
 
 ;+
+; :Private:
+;
 ; :Description:
 ;   Finds the source code files that match the `source.include` and
 ;   `source.exclude` options.
@@ -298,6 +302,8 @@ function sol_config::FindSource
 end
 
 ;+
+; :Private:
+;
 ; :Description:
 ;   Get property method that works with the dot notation.
 ;
@@ -396,6 +402,8 @@ function sol_config::Init, file
 end
 
 ;+
+; :Private:
+;
 ; :Sol_Config:
 ;   coverageEnabled: Byte
 ;     True to track code coverage.

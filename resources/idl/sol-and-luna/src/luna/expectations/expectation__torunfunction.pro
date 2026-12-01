@@ -46,11 +46,11 @@
 ;
 ; :Examples:
 ;   ```idl
-;   ;run a function
+;   ; run a function
 ;   (it.expects('my_func')).toRunFunction
 ;
-;   ;return a value from our function and verify result
-;   (it.expects('my_func')).toRunFunction, OUTPUT = value
+;   ; return a value from our function and verify result
+;   (it.expects('my_func')).toRunFunction, output = value
 ;   (it.expects(value))._not_.toBeNull
 ;   ```
 ;
