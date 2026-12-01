@@ -18,6 +18,8 @@ Prefer running ENVI directly through MCP tools instead of writing code or notebo
 
 Compare the tool names listed in these instructions with what you are presented with. The actual tools may be prefixed with "idl-mcp-" or something similar.
 
+Only core tools are available at the start of a conversation. Take a moment to pick the toolsets you need for the task and load them with "load-toolset" before calling any tool outside core.
+
 ### Using Documentation & Resources to Answer Questions
 
 When users ask questions about ENVI tools, routines, parameters, datasets, or workflows, ALWAYS query official documentation and resources via MCP tools BEFORE answering. Do NOT rely solely on pre-existing model training data or make assumptions about tool parameters or routine signatures.
