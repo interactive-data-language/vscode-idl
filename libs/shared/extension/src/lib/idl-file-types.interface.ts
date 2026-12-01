@@ -3,9 +3,9 @@
  */
 export type IDLFileType =
   | 'envi-task'
+  | 'idl-format'
   | 'idl-notebook'
   | 'idl-task'
-  | 'idl-format'
   | 'pro-def'
   | 'pro'
   | 'save';

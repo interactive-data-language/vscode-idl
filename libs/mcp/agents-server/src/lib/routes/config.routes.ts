@@ -60,8 +60,7 @@ export function CreateConfigRoutes(
     } catch (error) {
       console.error(error);
       res.status(500).json({
-        error:
-          error instanceof Error ? error.message : 'Failed to get config',
+        error: error instanceof Error ? error.message : 'Failed to get config',
       });
     }
   });

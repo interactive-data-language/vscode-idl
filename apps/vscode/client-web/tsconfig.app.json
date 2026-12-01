@@ -105,7 +105,9 @@
       "@idl/parsing/type-parser": [
         "../../../libs/parsing/type-parser/src/index.ts"
       ],
-      "@idl/schemas/idlformat": ["../../../libs/schemas/idlformat/src/index.ts"],
+      "@idl/schemas/idlformat": [
+        "../../../libs/schemas/idlformat/src/index.ts"
+      ],
       "@idl/schemas/tasks": ["../../../libs/schemas/tasks/src/index.ts"],
       "@idl/server-helpers": ["../../../libs/server-helpers/src/index.ts"],
       "@idl/shared/extension": ["../../../libs/shared/extension/src/index.ts"],

@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import type { Router } from 'express';
 
 import { CreateChatRoutes } from '../routes/chat.routes';
 import { CreateConfigRoutes } from '../routes/config.routes';

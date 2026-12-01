@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-import { ENVILegacyTask_5_2_1, ENVILegacyTask_5_3 } from './envi-legacy.schema';
 import { ENVITask_3_0, ENVITask_3_1, ENVITask_3_2 } from './envi.schema';
+import { ENVILegacyTask_5_2_1, ENVILegacyTask_5_3 } from './envi-legacy.schema';
 import { IDLTask_1_0, IDLTask_1_1, IDLTask_1_2 } from './idl.schema';
 
 /**
@@ -12,10 +12,10 @@ import { IDLTask_1_0, IDLTask_1_1, IDLTask_1_2 } from './idl.schema';
 export interface ITaskSchemaVersion {
   /** Property in the task file that selects the schema */
   key: 'schema' | 'version';
-  /** Value of the property that selects the schema */
-  value: string;
   /** Schema that task files with this value must satisfy */
   schema: z.ZodType;
+  /** Value of the property that selects the schema */
+  value: string;
 }
 
 /**
