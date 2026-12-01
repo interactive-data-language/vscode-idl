@@ -40,7 +40,7 @@ export const CURRENT_CONFIG: IAssemblerOptions<FormatterType> =
   DEFAULT_ASSEMBLER_OPTIONS;
 
 /**
- * Exports docs fro a given folder from our application
+ * Exports docs for a given folder from our application
  */
 export async function IDLDocsExporter(
   index: IDLIndex,
