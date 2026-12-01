@@ -35,9 +35,9 @@ Host to server. Every request except `stop` has a numeric `id` that is echoed in
 | -------------------- | ----------------------------- | ---------------------------------------------------------------------------- |
 | `get-config`         |                               | `config`                                                                     |
 | `update-config`      | `config` (partial)            | `config`. Deep-merged, defaults filled, saved to disk. Arrays are replaced.  |
-| `validate`           |                               | `validation` with `problems`. No side effects.                               |
+| `validate`           | `overrides?` (`idlDirectory`) | `validation` with `problems`. No side effects.                               |
 | `list-idl-locations` |                               | `idl-locations` with `locations`, the IDL 9.2+ folders found (newest first). |
-| `start`              | `overrides?` (`host`, `port`) | `ready` with `port`, or `error`. Validates again before starting.            |
+| `start`              | `overrides?` (`host`, `port`, `idlDirectory`) | `ready` with `port`, or `error`. Validates again before starting.            |
 | `stop`               |                               | None. The worker shuts down and exits.                                       |
 
 Server to host.
@@ -49,6 +49,8 @@ Server to host.
 | `error` | `id?`, `code`, `message`, `problems?` | Codes: `INVALID_CONFIG`, `ALREADY_STARTED`, `START_FAILED`, `REQUEST_FAILED`. |
 
 The agents server requires IDL 9.2 or newer. Leave `idl.directory` empty for automatic detection, or set it to the directory containing the IDL executable. A configured directory is never silently replaced by another installation.
+
+To preview and then launch a specific install without changing the saved setting, send the same `overrides.idlDirectory` with both `validate` and `start`. Each request uses its own override; omitting it uses the saved setting, and an empty string requests automatic detection. An invalid override produces the same validation problems as an invalid saved directory (`start` returns `INVALID_CONFIG`).
 
 - `IDL_NOT_FOUND`: automatic detection could not find a supported installation.
 - `IDL_DIRECTORY_INVALID`: the configured directory does not contain the IDL executable.

@@ -105,6 +105,30 @@ describe('ValidateConfig', () => {
     ]);
   });
 
+  it('uses a supported override for this request only', () => {
+    const config = ConfigWithKey();
+    config.idl.directory = root;
+
+    expect(ValidateConfig(config, InstallIDL('IDL93'))).toEqual([]);
+    // An explicit blank selects auto-detection instead of the saved directory.
+    expect(ValidateConfig(config, '')).toEqual([]);
+    expect(ValidateConfig(config)).toEqual([
+      { code: 'IDL_DIRECTORY_INVALID', message: expect.stringContaining(root) },
+    ]);
+  });
+
+  it('reports the same problems for invalid overrides as for saved directories', () => {
+    const config = ConfigWithKey();
+    config.idl.directory = InstallIDL('IDL93');
+
+    for (const directory of [root, InstallIDL('IDL91')]) {
+      expect(ValidateConfig(config, directory)).toEqual(
+        ValidateConfig({ ...config, idl: { ...config.idl, directory } }),
+      );
+    }
+    expect(ValidateConfig(config)).toEqual([]);
+  });
+
   it('reports an OpenAI config without an API key', () => {
     const config = copy(DEFAULT_AGENT_SERVER_CONFIG);
 

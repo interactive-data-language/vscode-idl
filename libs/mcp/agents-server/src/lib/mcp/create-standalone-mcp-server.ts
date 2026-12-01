@@ -34,6 +34,8 @@ import { LoadLocalAgentPersona } from './load-local-agent-persona';
  * Configuration for the MCP language server.
  */
 export interface IMCPLanguageServerOptions {
+  /** Optional runtime IDL directory, kept separate from the persisted config. */
+  idlDirectory?: string;
   /**
    * WebSocket bridge that ENVI tool calls are routed through whenever a
    * client is connected. Everything else always runs via the local IDL
@@ -78,7 +80,7 @@ export async function CreateStandaloneMCPServer(
   /**
    * Find a version of IDL, using the configured directory if there is one
    */
-  const idlPath = ResolveIDLDirectoryOrProblem(config);
+  const idlPath = ResolveIDLDirectoryOrProblem(config, options.idlDirectory);
   if (typeof idlPath !== 'string') {
     throw new Error(idlPath.message);
   }

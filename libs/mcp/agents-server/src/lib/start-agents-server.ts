@@ -40,6 +40,7 @@ export interface IStartAgentsServerResult {
 export async function StartAgentsServer(
   config: IAgentServerConfig,
   configFile?: string,
+  idlDirectory?: string,
 ): Promise<IStartAgentsServerResult> {
   // check the environment for configuration
   LoadConfigFromEnv(config);
@@ -69,7 +70,10 @@ export async function StartAgentsServer(
   const websocketBridge = new WebSocketToolBridge();
 
   // Initialize MCP language server (IDL indexing + MCP tools on this Express app)
-  await CreateStandaloneMCPServer(app, config, { websocketBridge });
+  await CreateStandaloneMCPServer(app, config, {
+    idlDirectory,
+    websocketBridge,
+  });
 
   // apply whitelist/blacklist filters to our registries now that we are booted up
   UpdateServerConfig(config);

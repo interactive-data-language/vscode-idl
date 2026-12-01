@@ -205,7 +205,8 @@ async function mainAsWorker() {
             config.server.port = msg.overrides.port;
           }
 
-          const problems = ValidateConfig(config);
+          const idlDirectory = msg.overrides?.idlDirectory;
+          const problems = ValidateConfig(config, idlDirectory);
           if (problems.length > 0) {
             PostMessage({
               type: 'error',
@@ -217,7 +218,7 @@ async function mainAsWorker() {
             break;
           }
 
-          starting = StartAgentsServer(config, configFile);
+          starting = StartAgentsServer(config, configFile, idlDirectory);
           try {
             server = await starting;
           } catch (err) {
@@ -261,7 +262,7 @@ async function mainAsWorker() {
           PostMessage({
             type: 'validation',
             id: msg.id,
-            problems: ValidateConfig(config),
+            problems: ValidateConfig(config, msg.overrides?.idlDirectory),
           });
           break;
 
