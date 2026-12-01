@@ -9,8 +9,9 @@ export const AGENTS_SERVER_MIN_IDL_VERSION = '9.2';
 /** Resolve and check the executable directory for both validation and startup. */
 export function ResolveIDLDirectoryOrProblem(
   config: IAgentServerConfig,
+  idlDirectory = config.idl.directory,
 ): IConfigProblem | string {
-  const configured = config.idl.directory.trim();
+  const configured = idlDirectory.trim();
   const resolved = configured || FindIDL(AGENTS_SERVER_MIN_IDL_VERSION, '>=');
   if (!resolved || !ValidateIDLDir(resolved)) {
     return configured

@@ -9,10 +9,13 @@ import type { IConfigProblem } from './validate-config.interface';
  *
  * Has no side effects, so it is safe to call repeatedly.
  */
-export function ValidateConfig(config: IAgentServerConfig): IConfigProblem[] {
+export function ValidateConfig(
+  config: IAgentServerConfig,
+  idlDirectory?: string,
+): IConfigProblem[] {
   const problems: IConfigProblem[] = [];
 
-  const idl = ResolveIDLDirectoryOrProblem(config);
+  const idl = ResolveIDLDirectoryOrProblem(config, idlDirectory);
   if (typeof idl !== 'string') {
     problems.push(idl);
   }
