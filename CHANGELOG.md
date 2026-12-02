@@ -61,6 +61,8 @@ Fixed an issue with running ENVI Tools where the agent wasn't told paths didn't 
 
 The MCP tool "get-idl-state" will now start IDL when called, if IDL is not running.
 
+Resolved a problem converting older ENVI Task files to the right schema for agents to run.
+
 ## 6.2.2 - September 2026
 
 Fixed an issue with parsing multi-byte characters from the IDL Machine which caused them to not display correctly.
