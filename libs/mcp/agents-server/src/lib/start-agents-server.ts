@@ -41,6 +41,7 @@ export async function StartAgentsServer(
   config: IAgentServerConfig,
   configFile?: string,
   idlDirectory?: string,
+  alwaysIncludeInstructions: string[] = [],
 ): Promise<IStartAgentsServerResult> {
   // check the environment for configuration
   LoadConfigFromEnv(config);
@@ -79,7 +80,7 @@ export async function StartAgentsServer(
   UpdateServerConfig(config);
 
   // Initialize chat class
-  const chat = new Chat(config);
+  const chat = new Chat(config, alwaysIncludeInstructions);
 
   // Routes
   app.get('/', (_req, res) => {

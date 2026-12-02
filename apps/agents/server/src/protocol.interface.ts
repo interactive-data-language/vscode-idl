@@ -20,6 +20,8 @@ export type AgentsServerLogLevel = 'debug' | 'error' | 'info' | 'log' | 'warn';
 
 /** Server settings a host may override when starting */
 export interface IAgentsServerStartOverrides {
+  /** Instruction IDs to append to every chat for this run only; never saved to config. */
+  alwaysIncludeInstructions?: string[];
   host?: string;
   /** IDL executable directory for this run only; never saved to config. */
   idlDirectory?: string;

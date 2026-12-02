@@ -37,7 +37,7 @@ Host to server. Every request except `stop` has a numeric `id` that is echoed in
 | `update-config`      | `config` (partial)            | `config`. Deep-merged, defaults filled, saved to disk. Arrays are replaced.  |
 | `validate`           | `overrides?` (`idlDirectory`) | `validation` with `problems`. No side effects.                               |
 | `list-idl-locations` |                               | `idl-locations` with `locations`, the IDL 9.2+ folders found (newest first). |
-| `start`              | `overrides?` (`host`, `port`, `idlDirectory`) | `ready` with `port`, or `error`. Validates again before starting.            |
+| `start`              | `overrides?` (`host`, `port`, `idlDirectory`, `alwaysIncludeInstructions`) | `ready` with `port`, or `error`. Validates again before starting.            |
 | `stop`               |                               | None. The worker shuts down and exits.                                       |
 
 Server to host.
@@ -60,6 +60,41 @@ To preview and then launch a specific install without changing the saved setting
 Unknown message types are ignored, so older and newer hosts and servers can coexist.
 
 After `start`, config changes need a new worker. If `start` fails (`START_FAILED`) the worker exits.
+
+### Host-provided instructions
+
+The host can include additional registered instruction IDs in every chat:
+
+```json
+{
+  "id": 7,
+  "type": "start",
+  "overrides": {
+    "alwaysIncludeInstructions": ["app-help-v2"]
+  }
+}
+```
+
+These are IDs, not folder paths or instruction text. The host must arrange for
+the instructions to be registered through the existing instruction-loading flow
+(for example, packaged `config/instructions` files).
+
+- Instructions are appended after `todo`, `fs`, and the selected chat instruction,
+  including when the selection is `none`.
+- IDs are case-insensitive. Repeated IDs and overlapping recursive `includes`
+  are loaded once per composition, with the first occurrence taking precedence.
+- Unknown IDs in the host list are skipped with a warning forwarded through
+  the existing worker `log` messages. Unknown selected chat instructions still
+  produce an error.
+- `hidden: true` and dropdown allow/block lists do not prevent automatic
+  inclusion. Use `hidden: true` on app help if it should not appear in the picker.
+- The list defaults to empty. It is runtime-only: it is not part of saved config,
+  `get-config`, HTTP config settings, or chat requests. Start a new worker to
+  change it.
+
+The host app is responsible for trusting the IDs and their resolved content,
+including recursive `includes`. The server does not restrict instruction sources.
+This additive startup override does not change protocol version 1.
 
 ## Example
 
