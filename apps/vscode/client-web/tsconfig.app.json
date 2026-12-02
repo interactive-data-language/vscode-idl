@@ -308,6 +308,16 @@
       "@idl/types/analytics-repository": [
         "../../../libs/types/analytics-repository/src/index.ts"
       ],
+      "@idl/schemas/idlpackage": [
+        "../../../libs/schemas/idlpackage/src/index.ts"
+      ],
+      "@idl/schemas/idltest": ["../../../libs/schemas/idltest/src/index.ts"],
+      "@idl/generators/idlpackage": [
+        "../../../libs/generators/idlpackage/src/index.ts"
+      ],
+      "@idl/generators/idltest": [
+        "../../../libs/generators/idltest/src/index.ts"
+      ],
       "buffer": ["../../../node_modules/buffer"],
       "os": ["../../../node_modules/os-browserify"],
       "path": ["../../../node_modules/path-browserify"],

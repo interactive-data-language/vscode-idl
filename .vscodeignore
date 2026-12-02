@@ -62,6 +62,7 @@ angular.json
 build.json
 compile_speed_test.pro
 decorate-angular-cli.js
+desktop-agents.config.json
 isolate*.log
 jest.config.ts
 jest.preset.js
@@ -75,3 +76,8 @@ problems.json
 tsconfig.base.json
 webpack.node.config.js
 webpack.vscode.config.js
+
+# IDL test files
+*spec.pro.log
+*idl.test.log
+*idltest.log

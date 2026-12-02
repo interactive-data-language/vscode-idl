@@ -218,7 +218,12 @@ async function mainAsWorker() {
             break;
           }
 
-          starting = StartAgentsServer(config, configFile, idlDirectory);
+          starting = StartAgentsServer(
+            config,
+            configFile,
+            idlDirectory,
+            msg.overrides?.alwaysIncludeInstructions,
+          );
           try {
             server = await starting;
           } catch (err) {

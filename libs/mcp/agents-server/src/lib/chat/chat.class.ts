@@ -1,3 +1,4 @@
+import { IDL_AGENT_SERVER } from '@idl/logger';
 import { RuleBasedFilter } from '@idl/mcp/shared';
 import type { IAgentServerConfig } from '@idl/types/agents';
 import type {
@@ -13,7 +14,10 @@ import { MCP_TOOL_LOOKUP } from '@idl/types/mcp';
 import OpenAI from 'openai';
 
 import { EXAMPLE_PROMPTS } from '../helpers/example-prompts.interface';
-import { MCP_INSTRUCTION_REGISTRY } from '../mcp/create-standalone-mcp-server';
+import {
+  LOG_MANAGER,
+  MCP_INSTRUCTION_REGISTRY,
+} from '../mcp/create-standalone-mcp-server';
 import { CopilotChatFramework } from './copilot/copilot-chat-framework.class';
 
 /**
@@ -23,6 +27,9 @@ import { CopilotChatFramework } from './copilot/copilot-chat-framework.class';
  * All consumers import from this module - the engine selection is transparent.
  */
 export class Chat {
+  /** Host-selected instruction IDs, separate from user-editable config. */
+  private readonly alwaysIncludeInstructions: ChatInstructionType[];
+
   /**
    * Config for chat
    */
@@ -38,8 +45,14 @@ export class Chat {
    */
   private mcpToolFilters = new RuleBasedFilter();
 
-  constructor(config: IAgentServerConfig) {
+  constructor(
+    config: IAgentServerConfig,
+    alwaysIncludeInstructions: ChatInstructionType[] = [],
+  ) {
     this.config = config;
+    this.alwaysIncludeInstructions = [
+      ...new Set(alwaysIncludeInstructions.map((id) => id.toLowerCase())),
+    ];
 
     this.framework = new CopilotChatFramework(this, config);
 
@@ -287,21 +300,37 @@ export class Chat {
   /**
    * Load instruction file content for the given instruction type.
    */
-  loadInstructions(instructions: ChatInstructionType): string {
+  loadInstructions(
+    instructions: ChatInstructionType,
+    seen = new Set<string>(),
+  ): string {
     switch (true) {
       case MCP_INSTRUCTION_REGISTRY.hasInstruction(instructions):
-        return MCP_INSTRUCTION_REGISTRY.getInstruction(instructions);
+        return MCP_INSTRUCTION_REGISTRY.getInstruction(instructions, seen);
       default:
         throw new Error('Unknown instructions type');
     }
   }
 
   /**
-   * Loads multiple instructions and joins them together
+   * Appends host instructions and resolves each ID once, including recursive includes.
    */
   loadManyInstructions(instructions: ChatInstructionType[]) {
-    return instructions
-      .map((item) => this.loadInstructions(item))
+    const seen = new Set<string>();
+    const additional = this.alwaysIncludeInstructions.filter((id) => {
+      if (MCP_INSTRUCTION_REGISTRY.hasInstruction(id)) {
+        return true;
+      }
+      LOG_MANAGER.log({
+        log: IDL_AGENT_SERVER,
+        type: 'warn',
+        content: `Skipping unknown always-included instruction "${id}"`,
+      });
+      return false;
+    });
+
+    return [...instructions, ...additional]
+      .map((item) => this.loadInstructions(item, seen))
       .filter((item) => item.trim())
       .join('\n\n---\n\n');
   }
