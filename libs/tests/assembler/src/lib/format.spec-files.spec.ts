@@ -22,10 +22,10 @@ describe(`[auto generated] Verify spec file indentation`, () => {
     // test code to extract tokens from
     const code = [
       `; main level program`,
-      `l = luna(/PROFILE)`,
+      `f = IDLTestFramework(/PROFILE)`,
       ``,
       `;create a test suite`,
-      `s = l.suite('Sample test suite')`,
+      `s = f.suite('Sample test suite')`,
       ``,
       `;create a test for our suite`,
       `it = s.test('a test with expectations that pass')`,
@@ -42,7 +42,7 @@ describe(`[auto generated] Verify spec file indentation`, () => {
       `(it.expects(42)).toBeNull`,
       ``,
       `; summarize our tests`,
-      `l.generateTestSummary`,
+      `f.generateTestSummary`,
       `end`,
     ];
 
@@ -71,10 +71,10 @@ describe(`[auto generated] Verify spec file indentation`, () => {
       // define expected problems
       const expectedFormatting: string[] = [
         `; main level program`,
-        `l = luna(/profile)`,
+        `f = IDLTestFramework(/profile)`,
         ``,
         `  ; create a test suite`,
-        `  s = l.suite('Sample test suite')`,
+        `  s = f.suite('Sample test suite')`,
         ``,
         `    ; create a test for our suite`,
         `    it = s.test('a test with expectations that pass')`,
@@ -91,7 +91,7 @@ describe(`[auto generated] Verify spec file indentation`, () => {
         `      (it.expects(42)).toBeNull`,
         ``,
         `; summarize our tests`,
-        `l.generateTestSummary`,
+        `f.generateTestSummary`,
         `end`,
         ``,
       ];
@@ -242,11 +242,11 @@ describe(`[auto generated] Verify spec file indentation`, () => {
       `  print, 1`,
       `end`,
       ``,
-      `l = luna()`,
-      `s = l.suite('first')`,
+      `f = IDLTestFramework()`,
+      `s = f.suite('first')`,
       `it = s.test('a')`,
       `helper`,
-      `l.generateTestSummary`,
+      `f.generateTestSummary`,
       `end`,
     ];
 
@@ -279,11 +279,11 @@ describe(`[auto generated] Verify spec file indentation`, () => {
         `  print, 1`,
         `end`,
         ``,
-        `l = luna()`,
-        `  s = l.suite('first')`,
+        `f = IDLTestFramework()`,
+        `  s = f.suite('first')`,
         `    it = s.test('a')`,
         `      helper`,
-        `l.generateTestSummary`,
+        `f.generateTestSummary`,
         `end`,
         ``,
       ];
@@ -343,8 +343,8 @@ describe(`[auto generated] Verify spec file indentation`, () => {
     // test code to extract tokens from
     const code = [
       `compile_opt idl2, hidden`,
-      `l = luna(/in_package)`,
-      `suite = l.suite('suite')`,
+      `f = IDLTestFramework(/in_package)`,
+      `suite = f.suite('suite')`,
       `it = suite.test('first')`,
       `; create an expectation`,
       `e = it.expects(findgen(5))`,
@@ -366,7 +366,7 @@ describe(`[auto generated] Verify spec file indentation`, () => {
       `e.toContain, 1`,
       ``,
       `; generate a summary`,
-      `l.generateTestSummary`,
+      `f.generateTestSummary`,
       `end`,
     ];
 
@@ -395,8 +395,8 @@ describe(`[auto generated] Verify spec file indentation`, () => {
       // define expected problems
       const expectedFormatting: string[] = [
         `compile_opt idl2, hidden`,
-        `l = luna(/in_package)`,
-        `  suite = l.suite('suite')`,
+        `f = IDLTestFramework(/in_package)`,
+        `  suite = f.suite('suite')`,
         `    it = suite.test('first')`,
         `      ; create an expectation`,
         `      e = it.expects(findgen(5))`,
@@ -418,7 +418,7 @@ describe(`[auto generated] Verify spec file indentation`, () => {
         `        e.toContain, 1`,
         ``,
         `; generate a summary`,
-        `l.generateTestSummary`,
+        `f.generateTestSummary`,
         `end`,
         ``,
       ];
@@ -471,10 +471,10 @@ describe(`[auto generated] Verify spec file indentation`, () => {
       `compile_opt idl2, hidden`,
       ``,
       `; lets test this!`,
-      `l = luna(/in_package)`,
+      `f = IDLTestFramework(/in_package)`,
       ``,
       `  ; create a new suite of tests`,
-      `  suite = l.suite('Test suite for the Luna tester')`,
+      `  suite = f.suite('Test suite for the Luna tester')`,
       ``,
       `    ; create a new test for our suite`,
       `    it = suite.test('makes sure tests for null are valid')`,
@@ -540,7 +540,7 @@ describe(`[auto generated] Verify spec file indentation`, () => {
       `        e._not_.toBeA, ['array', 'float'], /_expect_failure`,
       ``,
       `; generate a nice summary to visualize`,
-      `l.generateTestSummary`,
+      `f.generateTestSummary`,
       `end`,
     ];
 
@@ -577,10 +577,10 @@ describe(`[auto generated] Verify spec file indentation`, () => {
         `compile_opt idl2, hidden`,
         ``,
         `; lets test this!`,
-        `l = luna(/in_package)`,
+        `f = IDLTestFramework(/in_package)`,
         ``,
         `  ; create a new suite of tests`,
-        `  suite = l.suite('Test suite for the Luna tester')`,
+        `  suite = f.suite('Test suite for the Luna tester')`,
         ``,
         `    ; create a new test for our suite`,
         `    it = suite.test('makes sure tests for null are valid')`,
@@ -646,7 +646,7 @@ describe(`[auto generated] Verify spec file indentation`, () => {
         `        e._not_.toBeA, ['array', 'float'], /_expect_failure`,
         ``,
         `; generate a nice summary to visualize`,
-        `l.generateTestSummary`,
+        `f.generateTestSummary`,
         `end`,
         ``,
       ];
@@ -699,10 +699,10 @@ describe(`[auto generated] Verify spec file indentation`, () => {
       `compile_opt idl2, hidden`,
       ``,
       `; lets test this!`,
-      `l = luna(/in_package)`,
+      `f = IDLTestFramework(/in_package)`,
       ``,
       `  ; create a new suite of tests`,
-      `  suite = l.suite('Test suite for the Luna tester')`,
+      `  suite = f.suite('Test suite for the Luna tester')`,
       ``,
       `    ; create a new test for our suite`,
       `    it = suite.test('makes sure tests for checking array elements are valid')`,
@@ -762,7 +762,7 @@ describe(`[auto generated] Verify spec file indentation`, () => {
       `        e._not_.toContain, 1, /_expect_failure`,
       ``,
       `; generate a nice summary to visualize`,
-      `l.generateTestSummary`,
+      `f.generateTestSummary`,
       `end`,
     ];
 
@@ -799,10 +799,10 @@ describe(`[auto generated] Verify spec file indentation`, () => {
         `compile_opt idl2, hidden`,
         ``,
         `; lets test this!`,
-        `l = luna(/in_package)`,
+        `f = IDLTestFramework(/in_package)`,
         ``,
         `  ; create a new suite of tests`,
-        `  suite = l.suite('Test suite for the Luna tester')`,
+        `  suite = f.suite('Test suite for the Luna tester')`,
         ``,
         `    ; create a new test for our suite`,
         `    it = suite.test('makes sure tests for checking array elements are valid')`,
@@ -862,7 +862,7 @@ describe(`[auto generated] Verify spec file indentation`, () => {
         `        e._not_.toContain, 1, /_expect_failure`,
         ``,
         `; generate a nice summary to visualize`,
-        `l.generateTestSummary`,
+        `f.generateTestSummary`,
         `end`,
         ``,
       ];
@@ -906,10 +906,17 @@ describe(`[auto generated] Verify spec file indentation`, () => {
 
     // test code to extract tokens from
     const code = [
-      `l = luna()`,
-      `s = l.suite('first')`,
+      `f = IDlTestFramework()`,
+      `s = f.suite('x')`,
       `it = s.test('a')`,
-      `l.generateTestSummary`,
+      `e = it.expects(1B)`,
+      `e.toBeA, 'string'`,
+      `e = it.expects(1B)`,
+      `e.toBeA, 'string'`,
+      `it = s.test('b')`,
+      `e = it.expects(1B)`,
+      `e.toBeA, 'byte'`,
+      `f.generateTestSummary`,
       `end`,
     ];
 
@@ -937,10 +944,103 @@ describe(`[auto generated] Verify spec file indentation`, () => {
     } else {
       // define expected problems
       const expectedFormatting: string[] = [
-        `l = luna()`,
-        `s = l.suite('first')`,
+        `f = IDlTestFramework()`,
+        `s = f.suite('x')`,
         `it = s.test('a')`,
-        `l.generateTestSummary`,
+        `e = it.expects(1b)`,
+        `e.toBeA, 'string'`,
+        `e = it.expects(1b)`,
+        `e.toBeA, 'string'`,
+        `it = s.test('b')`,
+        `e = it.expects(1b)`,
+        `e.toBeA, 'byte'`,
+        `f.generateTestSummary`,
+        `end`,
+        ``,
+      ];
+
+      // verify formatting
+      expect(formatted.split(`\n`)).toEqual(expectedFormatting);
+
+      // parse formatted code
+      const reParsed = await index.getParsedProCode(
+        'my_file.pro',
+        formatted,
+        new CancellationToken(),
+        { postProcess: true },
+      );
+
+      // make sure the syntax trees are the same as they were before if not def files
+      if (tokenized.type !== 'def') {
+        expect(GetTokenNames(reParsed)).toEqual(tokenizedNames);
+      }
+    }
+
+    // define expected problems
+    const expectedProblems: SyntaxProblems = [
+      {
+        code: 38,
+        info: 'No "compile_opt" statement present in routine or main level program. While not required, enforces consistency and helps prevent bugs with functions, variables, and arrays.',
+        start: [0, 0, 1],
+        end: [0, 0, 1],
+        canReport: true,
+      },
+    ];
+
+    // verify problems
+    expect(
+      tokenized.parseProblems.concat(tokenized.postProcessProblems),
+    ).toEqual(expectedProblems);
+  });
+
+  it(`[auto generated] formats dense code`, async () => {
+    // create index
+    const index = new IDLIndex(
+      new LogManager({
+        alert: () => {
+          // do nothing
+        },
+      }),
+      0,
+    );
+
+    // test code to extract tokens from
+    const code = [
+      `f = IDLTestFramework()`,
+      `s = f.suite('first')`,
+      `it = s.test('a')`,
+      `f.generateTestSummary`,
+      `end`,
+    ];
+
+    // extract tokens
+    const tokenized = await index.getParsedProCode(
+      'my_file.pro',
+      code,
+      new CancellationToken(),
+      { postProcess: true },
+    );
+
+    // extract token names
+    const tokenizedNames = GetTokenNames(tokenized);
+
+    // format code
+    const formatted = Assembler(tokenized, new CancellationToken(), {
+      isSpec: true,
+      autoFix: false,
+      formatter: 'fiddle',
+    });
+
+    // verify formatting
+    if (formatted === undefined) {
+      expect(formatted).toEqual(undefined);
+    } else {
+      // define expected problems
+      const expectedFormatting: string[] = [
+        `f = IDLTestFramework()`,
+        `  s = f.suite('first')`,
+        `    it = s.test('a')`,
+        `f.generateTestSummary`,
         `end`,
         ``,
       ];

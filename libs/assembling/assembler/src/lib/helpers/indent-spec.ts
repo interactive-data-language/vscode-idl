@@ -1,6 +1,6 @@
 import { MakeSpaces } from '@idl/parsing/syntax-tree';
 
-const LUNA_REGEX = /^(\w+)\s*=\s*luna\s*\(/i;
+const LUNA_REGEX = /^(\w+)\s*=\s*(?:IDLTestFramework|luna)\s*\(/i;
 const SUITE_REGEX = /^\w+\s*=\s*(\w+)\.suite\s*\(/i;
 const TEST_REGEX = /^\w+\s*=\s*(\w+)\.test\s*\(/i;
 const EXPECTS_REGEX = /^(\w+)\s*=\s*\w+\.expects\s*\(/i;
@@ -10,14 +10,15 @@ const END_REGEX = /^end\s*(;.*)?$/i;
 
 /**
  * Adds extra indentation to formatted lines of main-level code that uses
- * Luna (i.e. `.spec.pro` files) so suites and tests are nested:
+ * IDLTestFramework (or the legacy Luna) (i.e. `.spec.pro` files) so suites
+ * and tests are nested:
  *
  * ```idl
- * l = luna()
- *   s = l.suite('suite')
+ * f = IDLTestFramework()
+ *   s = f.suite('suite')
  *     it = s.test('test')
  *       (it.expects(1)).toEqual, 1
- * l.generateTestSummary
+ * f.generateTestSummary
  * end
  * ```
  *

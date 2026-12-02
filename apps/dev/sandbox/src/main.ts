@@ -197,12 +197,29 @@ async function Main() {
   // load global tokens
   index.loadGlobalTokens(DEFAULT_IDL_EXTENSION_CONFIG);
 
-  const registry = new MCPTaskRegistry({ logger: logManager });
+  const parsed = await index.indexFile(
+    'C:\\Program Files\\NV5\\ENVI62\\custom_code\\SARscape\\SARsBasicMultilooking.task',
+  );
+
+  console.log(parsed);
+
+  const registry = new MCPTaskRegistry({ logger: logManager, strict: false });
 
   registry.registerTasksFromGlobalTokens(
     index.globalIndex.globalTokensByTypeByName[GLOBAL_TOKEN_TYPES.FUNCTION],
     index.globalIndex.globalTokensByTypeByName[GLOBAL_TOKEN_TYPES.STRUCTURE],
   );
+
+  const info = registry.getTaskDetail('SARsBasicMultilooking');
+
+  console.log(info.structure);
+
+  writeFileSync(
+    'C:\\Users\\Zachary.Norman\\Documents\\node\\vscode-idl\\tmp\\info.json',
+    JSON.stringify(info.structure, null, 2),
+    'utf-8',
+  );
+  return;
 
   const errs = ValidateENVIModelerWorkflow(
     model.nodes as ENVIModelerNode[],
