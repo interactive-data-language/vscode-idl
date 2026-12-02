@@ -6,7 +6,12 @@ import { DEFAULT_IDL_EXTENSION_CONFIG } from '@idl/vscode/extension-config';
 import { join } from 'path';
 
 /** Folder with the IDL code we document */
-const SOURCE_DIR = join(process.cwd(), 'resources', 'idl', 'sol-and-luna');
+const SOURCE_DIR = join(
+  process.cwd(),
+  'resources',
+  'idl',
+  'idl-test-framework',
+);
 
 /** Folder (inside of the docs) that we export to */
 const OUT_DIR = join(process.cwd(), 'docs', 'extension', 'testing');
@@ -37,7 +42,7 @@ async function Main() {
     index,
     SOURCE_DIR,
     OUT_DIR,
-    ['**/resources/idl/sol-and-luna/**'],
+    ['**/resources/idl/idl-test-framework/**'],
     // test fixtures for Sol and Luna, not part of the API
     ['**/test/**'],
     false,

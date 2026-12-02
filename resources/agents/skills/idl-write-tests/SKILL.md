@@ -1,9 +1,9 @@
 ---
 name: idl-write-tests
-description: Write IDL tests with Luna's Jest-style expect() API and read their output. Use when a user asks to write, extend or debug a .spec.pro file, choose an expectation, test errors or printed output, or understand Luna failure messages.
+description: Write IDL tests with IDLTestFramework's Jest-style expect() API and read their output. Use when a user asks to write, extend or debug a .spec.pro file, choose an expectation, test errors or printed output, or understand IDLTestFramework failure messages.
 ---
 
-# Writing IDL tests with Luna
+# Writing IDL tests with IDLTestFramework
 
 Setup (path, `idltest.json`, runner) is covered by the `idl-test-setup` skill. This skill covers the spec file itself.
 
@@ -14,9 +14,9 @@ A spec is a main-level program named `<name>.spec.pro`:
 ```idl
 compile_opt idl2
 
-l = luna()
+f = IDLTestFramework()
 
-  s = l.suite('toBeA')
+  s = f.suite('toBeA')
 
     it = s.test('matches all of the specified types')
       (it.expects(fltarr(5))).toBeA, ['array', 'float']
@@ -25,13 +25,12 @@ l = luna()
     it = s.test('can run a routine')
       (it.expects('my_routine')).toRunProcedure, 5
 
-l.generateTestSummary
 end
 ```
 
-- `l = luna()` must be in a main-level program. It auto-detects the closest `idltest.json`.
+- `f = IDLTestFramework()` must be in a main-level program. It auto-detects the closest `idltest.json`.
 - One suite groups related tests. One `it` is a test. A test has one or more expectations.
-- `compile_opt idl2` is required. Always end with `l.generateTestSummary` and `end`.
+- `compile_opt idl2` is required.
 - Name a test for what it checks: "can be negated", "throws on bad input".
 - Keep each spec focused. One spec file per routine or per expectation is fine.
 
@@ -90,7 +89,7 @@ To find all matchers, use the MCP tool `search-for-routine` to query IDL's known
 {
   "routines": [
     {
-      "name": "Expectation::to",
+      "name": "IDLTestExpectation::to",
       "type": "ProcedureMethod"
     }
   ],
@@ -100,7 +99,7 @@ To find all matchers, use the MCP tool `search-for-routine` to query IDL's known
 
 ## Reading the output
 
-Luna prints as the tests run. IDL can't rewrite earlier lines, so lines appear in order and the result comes in the final summary:
+IDLTestFramework prints as the tests run. IDL can't rewrite earlier lines, so lines appear in order and the result comes in the final summary:
 
 ```
 Test file: src/example.spec.pro
@@ -131,13 +130,14 @@ Time:    0.2 s
 - The `Test file:` header shows a path relative to the `idltest.json` folder, or the full path if there is none.
 - Passing lines show `(time, line N)`. The time runs from the previous expectation (or the start of the test), so it includes any setup. `, overridden` is added for `/_expect_failure`.
 - A failure shows `%FAILED%`, optional `Expected:` and `Received:` lines, up to two lines of code on each side with `>` on the failing line, and `at file:line`.
-- `Files:` (Sol only) counts test files, including ones that error before reporting any tests.
+- `Files:` (IDLTestRunner only) counts test files, including ones that error before reporting any tests.
 - `Tests:` counts one per `it` block. A test fails if any of its expectations fail.
-- The log (`<name>.spec.pro.log`) has the same output, then the code coverage analysis at the bottom.
+- The log (`<name>.spec.pro.log`) is only written when an expectation fails or the spec can't be run. It has the full output, including passing expectations, then the code coverage analysis at the bottom.
+- With `"level": "normal"` (the default) only failures print, with their suite and test for context. Set `"level": "verbose"` in `idltest.json` to print every expectation as above. `quiet` prints only warnings.
 
 ## Running one spec while writing it
 
-Compile + Run the spec file in IDL for VSCode. Add `/debug` to `luna()` to stop on errors, or set `debug` in `idltest.json`. Use `l = luna(/no_log)` to skip writing a log file.
+Compile + Run the spec file in IDL for VSCode. Add `/debug` to `IDLTestFramework()` to stop on errors, or set `debug` in `idltest.json`. Use `f = IDLTestFramework(/no_log)` to never write a log file.
 
 ## Checklist before you finish
 
@@ -145,4 +145,4 @@ Compile + Run the spec file in IDL for VSCode. Add `/debug` to `luna()` to stop 
 - Error paths are covered (`toThrow`, `toThrowMessage`) as well as happy paths.
 - `_not_` is used instead of testing the opposite with `toBeFalse`.
 - No temporary files left behind, and no ENVI start-up unless an ENVI task is being tested.
-- The spec runs by itself and through `sol().runTests()`.
+- The spec runs by itself and through `IDLTestRunner().runTests()`.

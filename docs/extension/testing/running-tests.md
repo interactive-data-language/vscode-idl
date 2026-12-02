@@ -6,14 +6,35 @@ Testing and the related agent skills are a preview feature. Details may change a
 
 ## Run One Spec
 
-Use **Compile + Run** on the spec file in IDL for VSCode. To stop on errors while you work, add `/debug` to `luna()` or set `debug` in `idltest.json`. Use `luna(/no_log)` to skip writing a log file.
+Use **Compile + Run** on the spec file in IDL for VSCode. Depending on your settings, you may not see anything in the output. For example:
 
-## Run Everything with Sol
+- When an error happens, you'll see why there was an error and a helper so you can find the problem code
 
-Sol finds the specs in a folder (using `idltest.json` when present), runs each one in a clean IDL process, and summarizes the results.
+```
+  %FAILED% expected to be a valid envi task (0.01 s, overridden)
+
+    Expected: to be a valid envi task
+    Received: 'SubsetRaster'
+
+      15 |     it = suite.test('can be negated')
+      16 |       e = envi(/headless)
+    > 17 |       (it.expects('SubsetRaster')).toBeAValidENVITask
+      18 |
+      19 |     it = suite.test('passes for an ENVI task')
+
+    at C:\Users\tobeavalidenvitask.spec.pro:17
+```
+
+- If you want to see print statements for each test as it executes, use the `verbose` output level option
+
+- To stop on errors while you work, add `/debug` to `IDLTestFramework()` or set `debug` in `idltest.json`. Use `IDLTestFramework(/no_log)` to skip writing a log file. A log is only written next to the spec when an expectation fails or the spec can't be run, and the test runner generates that log for you.
+
+## Run Everything with the Test Runner
+
+`IDLTestRunner` finds the specs in a folder (using `idltest.json` when present), runs each one in a clean IDL process, and summarizes the results.
 
 ```idl
-s = sol('C:\path\to\repo')                        ; only needed if not next to idltest.json
+s = IDLTestRunner('C:\path\to\repo')              ; only needed if not next to idltest.json
 passed = s.runTests()                             ; returns true if everything passed
 passed = s.runTests(filter = 'strings')           ; only specs with "strings" in the path
 result = s.runFile('C:\path\to\a.spec.pro')       ; one file
@@ -33,7 +54,7 @@ The `idl-run-tests` skill has IDL Agent use the extension's tools to run a singl
 
 ## Troubleshooting
 
-- Check the log files first, they include a full traceback
+- Check the log files first, they include a full traceback. A spec only has a log if it failed or couldn't run
 - If routines aren't found, check that your code is on IDL's path, then restart IDL
 - New or renamed files aren't seen by a running session, make sure to rRestart IDL after adding them or manually compile
-- Because Sol uses the IDL_IDLBridge, you may see errors that aren't real. [Open an issue](https://github.com/interactive-data-language/vscode-idl/issues) and we will take a look
+- Because the test runner uses the IDL_IDLBridge, you may see errors that aren't real. [Open an issue](https://github.com/interactive-data-language/vscode-idl/issues) and we will take a look

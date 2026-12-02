@@ -5,9 +5,10 @@ next: false
 
 # All Classes and Structures
 
-| Name                                 | Description                                       |
-| ------------------------------------ | ------------------------------------------------- |
-| [Luna](/testing/api/class/luna.md)   | Init method for the luna code tester.             |
-| [Sol](/testing/api/class/sol.md)     | Init method for the Sol test runner.              |
-| [Suite](/testing/api/class/suite.md) | Init method for the luna test quite object.       |
-| [Test](/testing/api/class/test.md)   | Init method for the IDL package test suite tests. |
+| Name | Description |
+| --- | --- |
+| [IDLTest](/testing/api/class/idltest.md) | Init method for the IDL package test suite tests. |
+| [IDLTestExpectation](/testing/api/class/idltestexpectation.md) | Init method for test expectations. |
+| [IDLTestFramework](/testing/api/class/idltestframework.md) | Init method for the IDLTestFramework code tester. |
+| [IDLTestRunner](/testing/api/class/idltestrunner.md) | Init method for the IDLTestRunner test runner. |
+| [IDLTestSuite](/testing/api/class/idltestsuite.md) | Init method for the IDLTestSuite object. |

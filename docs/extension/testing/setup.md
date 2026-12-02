@@ -36,7 +36,7 @@ IDL Agent has skills that handle the setup for you:
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------- |
 | `idl-init-package` | Creates `idlpackage.json`, `idlformat.json`, and `idltest.json`, a `src` folder, `run-tests.pro`, and `.gitignore` entries |
 | `idl-test-setup`   | Prepares a repository to write and run tests: IDL's path, test layout, `idltest.json`, and the runner                      |
-| `idl-write-tests`  | Writes spec files with Luna and explains the output                                                                        |
+| `idl-write-tests`  | Writes spec files with the test framework and explains the output                                                          |
 | `idl-run-tests`    | Runs a spec or the whole suite and summarizes failures                                                                     |
 
 Example prompts:
@@ -67,7 +67,7 @@ If you'd rather set things up yourself, the agent skills follow these steps.
    compile_opt idl2
 
    ; create test class - next to idltest.json
-   s = sol()
+   s = IDLTestRunner()
 
    ; run all tests
    status = s.runTests()

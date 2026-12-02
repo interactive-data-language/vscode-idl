@@ -4,10 +4,10 @@
 Testing and the related agent skills are a preview feature. They work, but we are still refining them. Please share feedback and issues on [GitHub](https://github.com/interactive-data-language/vscode-idl).
 :::
 
-Sol and Luna are a modern testing framework for IDL, inspired by test frameworks from the JavaScript/TypeScript world.
+The IDL Test Framework is a modern testing framework for IDL, inspired by test frameworks from the JavaScript/TypeScript world. It has two parts:
 
-- **Luna** is the framework you use to write tests (`luna()`)
-- **Sol** is the runner that finds your tests, executes them, and summarizes the results (`sol()`)
+- **The test framework** (`IDLTestFramework()`) is what you use to write tests
+- **The test runner** (`IDLTestRunner()`) finds your tests, executes them, and summarizes the results
 
 With them you can:
 
@@ -31,7 +31,7 @@ Tests are just as useful when you write code yourself, so everything here works 
 | [Running tests](./running-tests)        | Run one test or the whole suite, read the output, and create reports                     |
 | [Configuration](./configuration)        | Everything you can control from `idltest.json`                                           |
 | [Formatting](/code-comments/formatting) | Auto-indent and style tests just like PRO code when using our formatter                  |
-| [API reference](./api/class/)           | Generated docs for Sol and Luna classes and routines                                     |
+| [API reference](./api/class/)           | Generated docs for the test framework and runner classes and routines                                     |
 
 ## Quick Example
 
@@ -40,30 +40,17 @@ Next to `my_routine.pro`, create `my_routine.spec.pro`:
 ```idl
 compile_opt idl2
 
-l = luna()
+f = IDLTestFramework()
 
-  s = l.suite('my_routine')
+  suite = f.suite('my_routine')
 
-    it = s.test('runs without errors')
+    it = suite.test('runs without errors')
       (it.expects('my_routine')).toRunProcedure
 
-l.generateTestSummary
 end
 ```
 
-Compile and run the file and you will see a summary like this:
-
-```
-Test file: src/my_routine.spec.pro
-
-my_routine
-  runs without errors
-    expected to run procedure (0.00 s, line 9)
-
-PASS
-Tests:   1 passed, 1 total
-Time:    0.1 s
-```
+Compile and run the file. When everything passes nothing is printed, and a failure shows the expectation, the code around it, and a link to the line. See [Writing tests](./writing-tests#reading-the-output) for an example and how to see all output.
 
 ## Get Help from an Agent
 
