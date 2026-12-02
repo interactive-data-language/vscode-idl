@@ -76,3 +76,8 @@ problems.json
 tsconfig.base.json
 webpack.node.config.js
 webpack.vscode.config.js
+
+# IDL test files
+*spec.pro.log
+*idl.test.log
+*idltest.log
