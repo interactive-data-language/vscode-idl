@@ -1,0 +1,63 @@
+{
+    "name": "MTKMaskManipulator",
+    "version": "5.3",
+    "baseClass": "ENVITaskFromProcedure",
+    "routine": "mtkMaskManipulator",
+    "displayName": "MTK Mask Manipulator",
+    "description": "Task that can be used to grow/shrink masks to fill holes, remove smaller clusters of pixels, and creat better region masking (i.e. water mask without boats shown in the water). This task uses the IDL routine morph_distance behind the scenes.",
+    "parameters": [
+        {
+            "name": "INPUT_RASTER",
+            "displayName": "Input Raster",
+            "description": "The raster that you want to process.",
+            "direction": "input",
+            "parameterType": "required",
+            "dataType": "ENVIRASTER"
+        },
+        {
+            "name": "MASK_VALUE",
+            "displayName": "Mask Value",
+            "description": "If your image is not already a binary 1/0 mask, specify the pixel value that represents the pixels that you want to manipulate.",
+            "direction": "input",
+            "parameterType": "required",
+            "dataType": "long",
+            "defaultValue": 1
+        },
+        {
+            "name": "ACTIONS",
+            "displayName": "Actions",
+            "description": "Specify the actions that you want to perform on the mask. Each action will be performed in sequence on a tile to save the number of output files that are generated. Allowed actions are 'grow', 'shrink', 'grow-shrink', and 'shrink-grow'",
+            "direction": "input",
+            "parameterType": "required",
+            "dataType": "string[*]"
+        },
+        {
+            "name": "PIXEL_DISTANCE",
+            "displayName": "Pixel Distance",
+            "description": "Specify the number of pixels that you want to manipulate your mask by on each iteration. Note that the total number of pixels that a mask will grow or shrink by is derived from PIXEL_DISTANCE*N_ITERATIONS. You can specify a single value for all actions, or a separate number of iterations for each action",
+            "direction": "input",
+            "parameterType": "required",
+            "dataType": "uint[*]",
+            "min": 1,
+            "defaultValue": 1
+        },
+        {
+            "name": "N_ITERATIONS",
+            "displayName": "N Iterations",
+            "description": "The number of times each action will be performed on any given scene. You can specify a single value for all actions, or a separate number of iterations for each action.",
+            "direction": "input",
+            "parameterType": "required",
+            "dataType": "uint[*]",
+            "min": 1,
+            "defaultValue":1
+        },
+        {
+            "name": "OUTPUT_RASTER",
+            "displayName": "Output Raster",
+            "description": "A reference to the output raster that is produced.",
+            "direction": "output",
+            "parameterType": "required",
+            "dataType": "ENVIRASTER"
+        }
+    ]
+}

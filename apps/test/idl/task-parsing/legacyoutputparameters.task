@@ -1,0 +1,45 @@
+{
+    "name": "LegacyOutputParameters",
+    "baseClass": "SARscapeTaskFromBatch",
+    "tags": ["SARscape"],
+    "HelpTag": "Geocoding",
+    "displayName": "SARscape Geocoding and Radiometric Calibration",
+    "routine": "SARsBasicGeocoding",
+    "description": "foo",
+    "version": "5.3",
+    "invocationType": "keywords",
+    "parameters": [
+        {
+            "name": "OUTPUT_RASTER",
+            "displayName": "Output File(s)",
+            "dataType": "ENVIRaster",
+            "direction": "output",
+            "parameterType": "required",
+            "description": "foo"
+        },
+        {
+            "name": "OUTPUT_RASTER_ARRAY",
+            "displayName": "Output File(s)",
+            "dataType": "ENVIRaster[*]",
+            "direction": "output",
+            "parameterType": "required",
+            "description": "foo"
+        },
+        {
+            "name": "OUTPUT_VECTOR",
+            "displayName": "Output File(s)",
+            "dataType": "ENVIVector",
+            "direction": "output",
+            "parameterType": "required",
+            "description": "foo"
+        },
+        {
+            "name": "OUTPUT_VECTOR_ARRAY",
+            "displayName": "Output File(s)",
+            "dataType": "ENVIVector[*]",
+            "direction": "output",
+            "parameterType": "required",
+            "description": "foo"
+        }
+    ]
+}

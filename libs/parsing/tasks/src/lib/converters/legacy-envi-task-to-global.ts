@@ -22,6 +22,17 @@ import type {
 import { TaskTypeToIDLType } from './task-type-to-idl-type';
 
 /**
+ * Legacy task output parameter types (lower-case, without "Array") that automatically
+ * get a paired `<name>_URI` parameter, mapped to the file extension for the URI.
+ *
+ * Add entries here to support more types.
+ */
+export const LEGACY_AUTO_URI_PARAMETER_EXTENSIONS: { [key: string]: string } = {
+  enviraster: '.dat',
+  envivector: '.shp',
+};
+
+/**
  * Converts a legacy ENVI Task to global tokens for auto-complete
  */
 export function LegacyENVITaskToGlobal(
@@ -99,7 +110,7 @@ export function LegacyENVITaskToGlobal(
           otherParam as ENVITaskLegacyParameter<ENVITaskLegacyVersion532>
         )?.name?.toLowerCase() === propName.replace('_uri', ''),
     );
-    if (areWePaired !== undefined) {
+    if (propName.endsWith('_uri') && areWePaired !== undefined) {
       meta.default = '!';
 
       /** Create type for the paired parameter */
@@ -134,6 +145,38 @@ export function LegacyENVITaskToGlobal(
       type: TaskTypeToIDLType(param.dataType, meta, param.choiceList),
       req: param.parameterType === 'required',
     };
+
+    // legacy tasks never define URI parameters, so add them for supported output types
+    const propType = props[propName].type;
+    const isArray = IDLTypeHelper.isType(propType, IDL_TYPE_LOOKUP.ARRAY);
+    const autoExtension =
+      LEGACY_AUTO_URI_PARAMETER_EXTENSIONS[
+        (isArray
+          ? IDLTypeHelper.getAllTypeArgs(propType)
+          : propType)[0].name.toLowerCase()
+      ];
+    const uriName = `${propName}_uri`;
+    if (
+      dir !== 'input' &&
+      autoExtension !== undefined &&
+      !(uriName in props) &&
+      !task.parameters.some((p) => p.name.toLowerCase() === uriName)
+    ) {
+      props[uriName] = {
+        source: GLOBAL_TOKEN_SOURCE_LOOKUP.USER,
+        code: true,
+        pos: [0, 0, 0],
+        direction: 'in',
+        private: param.hidden ? true : false,
+        display: uriName,
+        docs: `Optional URI to write the data for ${param.name} to disk`,
+        type: TaskTypeToIDLType(isArray ? 'ENVIURIArray' : 'ENVIURI', {
+          default: '!',
+          autoExtension,
+        }),
+        req: false,
+      };
+    }
   }
 
   // save properties

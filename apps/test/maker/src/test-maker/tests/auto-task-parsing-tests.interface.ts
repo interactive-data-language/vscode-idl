@@ -65,6 +65,36 @@ export const AUTO_TASK_PARSING_TESTS: ITaskParsingTests[] = [
     ],
   },
   {
+    suiteName: `Correctly parse URI parameters and set defaults`,
+    fileName: `envi-defaults-legacy.1.spec.ts`,
+    tests: [
+      {
+        name: `envi`,
+        file: `apps/test/idl/task-parsing/SARsBasicMultilooking.task`,
+      },
+    ],
+  },
+  {
+    suiteName: `Correctly parse URI parameters and set defaults`,
+    fileName: `envi-defaults-legacy.2.spec.ts`,
+    tests: [
+      {
+        name: `envi`,
+        file: `apps/test/idl/task-parsing/SARsBasicGeocoding.task`,
+      },
+    ],
+  },
+  {
+    suiteName: `Correctly parse URI parameters and set defaults`,
+    fileName: `envi-defaults-legacy.3.spec.ts`,
+    tests: [
+      {
+        name: `envi`,
+        file: `apps/test/idl/task-parsing/mtkmaskmanipulator.task`,
+      },
+    ],
+  },
+  {
     suiteName: `Correctly parse task file`,
     fileName: `idl1.spec.ts`,
     tests: [
@@ -131,6 +161,16 @@ export const AUTO_TASK_PARSING_TESTS: ITaskParsingTests[] = [
       {
         name: `envi`,
         file: `apps/test/idl/task-parsing/test_task_no_display_name_legacy.task`,
+      },
+    ],
+  },
+  {
+    suiteName: `Correctly parse task and make paired parameters`,
+    fileName: `legacy-paired-params.spec.ts`,
+    tests: [
+      {
+        name: `envi`,
+        file: `apps/test/idl/task-parsing/legacyoutputparameters.task`,
       },
     ],
   },
