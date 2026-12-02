@@ -21,6 +21,8 @@ export type AgentsServerLogLevel = 'debug' | 'error' | 'info' | 'log' | 'warn';
 /** Server settings a host may override when starting */
 export interface IAgentsServerStartOverrides {
   host?: string;
+  /** IDL executable directory for this run only; never saved to config. */
+  idlDirectory?: string;
   port?: number;
 }
 
@@ -40,6 +42,8 @@ export interface IUpdateConfigRequest {
 
 export interface IValidateRequest {
   id: number;
+  /** Check this directory instead of the saved setting for this request only. */
+  overrides?: Pick<IAgentsServerStartOverrides, 'idlDirectory'>;
   type: 'validate';
 }
 
