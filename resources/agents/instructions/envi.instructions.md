@@ -86,6 +86,21 @@ Use these tools to find additional instructions for how to complete overall proc
 - "create-envi-modeler-workflow" Creates an ENVI Modeler workflow file (.model) from nodes and edges, then opens it in ENVI.
 - "control-idl-and-envi-session" Starts, stops, or restarts IDL and ENVI. ENVI starts automatically when you run ENVI tools, so this is only needed to explicitly manage the session.
 
+**Running ENVI Tools**
+
+For image processing, remote sensing, or spectral questions, ENVI Tools are run in this order:
+
+1. "list-envi-tools" - Discover the available ENVI Tools (names and descriptions). Optionally check "list-envi-tool-workflows" and "get-envi-tool-workflow" for combinations of ENVI Tools that solve the problem.
+2. "get-envi-tool-parameters" - Call with the name of one ENVI Tool to get the parameter schema.
+3. "run-envi-tool" - Run the ENVI Tool with JSON parameters that match the schema.
+
+RULES:
+
+- If you have not loaded an ENVI skill, retrieve "envi-image-analysis" with "get-skill" before running any of these tools.
+- Call "list-envi-tools" first when you need to check which ENVI Tools are available.
+- Call "get-envi-tool-parameters" before running an ENVI Tool so you know what inputs are required.
+- Do not guess parameters - retrieve the schema first.
+
 ## Interpreting Errors
 
 If you are trying to run SAR based tools, users must have ENVI SARscape 6.3.1 or newer installed.

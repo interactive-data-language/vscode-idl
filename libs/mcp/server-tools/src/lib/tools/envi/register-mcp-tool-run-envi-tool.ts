@@ -12,7 +12,6 @@ import { z } from 'zod';
 
 import { IS_ENVI_INSTALLED } from '../../register-all-mcp-tools';
 import { ENVI_INSTALL_MESSAGE } from './envi-install-message.interface';
-import { ENVI_TOOL_INSTRUCTIONS } from './envi-tool-instructions.interface';
 
 /**
  * Registers a tool that can run an ENVI Task
@@ -26,7 +25,7 @@ export function RegisterMCPTool_RunENVITool(
     {
       title:
         IDL_TRANSLATION.mcp.tools.displayNames[MCP_TOOL_LOOKUP.RUN_ENVI_TOOL],
-      description: `Runs an ENVI Tool with the provided input parameters. The input parameters should *ALWAYS* match the schema returned by the tool "${MCP_TOOL_LOOKUP.GET_ENVI_TOOL_PARAMETERS}". Here's the process to get the input parameters:\n\n ${ENVI_TOOL_INSTRUCTIONS}`,
+      description: `Runs an ENVI Tool with the provided input parameters. The ENVI Tool name comes from "${MCP_TOOL_LOOKUP.LIST_ENVI_TOOLS}" and the input parameters should *ALWAYS* match the schema returned by "${MCP_TOOL_LOOKUP.GET_ENVI_TOOL_PARAMETERS}". Do not guess parameters.`,
       inputSchema: {
         toolName: z
           .string()
