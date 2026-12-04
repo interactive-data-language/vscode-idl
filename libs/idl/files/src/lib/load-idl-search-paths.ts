@@ -1,4 +1,5 @@
 import { existsSync } from 'fs';
+import { join } from 'path';
 
 import type { IFolderRecursion } from './find-files.interface';
 import { GetExtensionPath } from './get-extension-path';
@@ -16,10 +17,23 @@ export function LoadIDLSearchPaths(
   paths: IFolderRecursion,
   idlBin?: string,
 ): boolean {
-  // add in IDL routines included with the extension that people can use
-  paths[GetExtensionPath('resources/idl/vscode/notebooks')] = true;
-  paths[GetExtensionPath('resources/idl/vscode/packaging')] = false;
-  paths[GetExtensionPath('resources/idl/sol-and-luna')] = true;
+  // Add bundled IDL paths when present; not every package includes all of them.
+  const idlResourcesPath = GetExtensionPath('resources/idl');
+  const optionalPaths: [string, boolean][] = [
+    [join(idlResourcesPath, 'vscode', 'notebooks'), true],
+    [join(idlResourcesPath, 'vscode', 'packaging'), false],
+    [join(idlResourcesPath, 'idl-test-framework'), true],
+  ];
+  for (let i = 0; i < optionalPaths.length; i++) {
+    const [path, recursive] = optionalPaths[i];
+    if (existsSync(path)) {
+      paths[path] = recursive;
+    } else {
+      console.warn(
+        `Optional IDL search path not found: "${path}". Skipping it.`,
+      );
+    }
+  }
 
   // check for .idl package folder and auto-add if it exists
   const packageDir = GetIDLPackagePath();
