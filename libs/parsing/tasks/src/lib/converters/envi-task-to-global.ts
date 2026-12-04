@@ -135,6 +135,9 @@ export function ENVITaskToGlobal(
       // check if we know what the file extension should be
       if (checkTypeString in ENVI_FILE_EXTENSION_LOOKUP) {
         meta.autoExtension = ENVI_FILE_EXTENSION_LOOKUP[checkTypeString];
+
+        // clean the docs to save some space
+        param.description = `Specify fully-qualified path for "${areWePaired.name.toLowerCase()}".`;
       }
     }
 
