@@ -10,18 +10,18 @@ export const AUTO_ENVI_MODELER_TEST_TEXT_SANITIZATION: IAutoENVIModelerTest = {
         {
           id: 'input_params',
           type: 'inputparameters',
-          display_name: 'Input Parameters 🚀',
+          displayName: 'Input Parameters 🚀',
           parameters: [
             {
               name: 'input_raster',
-              display_name: 'Input File 📁',
+              displayName: 'Input File 📁',
               description:
                 'Select your input raster file\u0000with embedded null character',
               type: 'ENVIRaster',
             },
             {
               name: 'threshold_value',
-              display_name: 'Threshold Value ⚡',
+              displayName: 'Threshold Value ⚡',
               description:
                 'Enter threshold\u0001\u0002\u0003with control chars',
               type: 'Double',
@@ -32,47 +32,47 @@ export const AUTO_ENVI_MODELER_TEST_TEXT_SANITIZATION: IAutoENVIModelerTest = {
         {
           id: 'process_task',
           type: 'task',
-          display_name: 'Process Data 🔥',
-          task_name: 'SpectralIndex',
+          displayName: 'Process Data 🔥',
+          taskName: 'SpectralIndex',
           comment:
             'Processing step\nwith emoji 💡 and\u0000null\u001Fcontrol chars',
         },
         {
           id: 'output_params',
           type: 'outputparameters',
-          display_name: 'Output Results ✨',
+          displayName: 'Output Results ✨',
         },
         {
           id: 'view_result',
           type: 'view',
-          display_name: 'View Output 👀',
+          displayName: 'View Output 👀',
           comment: 'Display final\u009Fresult with high control char',
         },
       ],
       edges: [
         {
           from: 'input_params',
-          from_parameters: ['input_raster'],
+          fromParameters: ['input_raster'],
           to: 'process_task',
-          to_parameters: ['input_raster'],
+          toParameters: ['input_raster'],
         },
         {
           from: 'input_params',
-          from_parameters: ['threshold_value'],
+          fromParameters: ['threshold_value'],
           to: 'process_task',
-          to_parameters: ['index'],
+          toParameters: ['index'],
         },
         {
           from: 'process_task',
-          from_parameters: ['output_raster'],
+          fromParameters: ['output_raster'],
           to: 'output_params',
-          to_parameters: ['output_raster'],
+          toParameters: ['output_raster'],
         },
         {
           from: 'process_task',
-          from_parameters: ['output_raster'],
+          fromParameters: ['output_raster'],
           to: 'view_result',
-          to_parameters: ['input_raster'],
+          toParameters: ['input_raster'],
         },
       ],
     },
@@ -82,11 +82,11 @@ export const AUTO_ENVI_MODELER_TEST_TEXT_SANITIZATION: IAutoENVIModelerTest = {
         {
           id: 'input_params',
           type: 'inputparameters',
-          display_name: "Paramètres d'entrée",
+          displayName: "Paramètres d'entrée",
           parameters: [
             {
               name: 'fichier',
-              display_name: "Fichier d'entrée",
+              displayName: "Fichier d'entrée",
               description: "Sélectionnez votre fichier d'entrée",
               type: 'ENVIRaster',
             },
@@ -96,28 +96,28 @@ export const AUTO_ENVI_MODELER_TEST_TEXT_SANITIZATION: IAutoENVIModelerTest = {
         {
           id: 'process',
           type: 'task',
-          display_name: 'Procesamiento de Datos',
-          task_name: 'SpectralIndex',
+          displayName: 'Procesamiento de Datos',
+          taskName: 'SpectralIndex',
           comment: 'Paso de procesamiento en español',
         },
         {
           id: 'ausgabe',
           type: 'outputparameters',
-          display_name: 'Ausgabeparameter',
+          displayName: 'Ausgabeparameter',
         },
       ],
       edges: [
         {
           from: 'input_params',
-          from_parameters: ['fichier'],
+          fromParameters: ['fichier'],
           to: 'process',
-          to_parameters: ['input_raster'],
+          toParameters: ['input_raster'],
         },
         {
           from: 'process',
-          from_parameters: ['output_raster'],
+          fromParameters: ['output_raster'],
           to: 'ausgabe',
-          to_parameters: ['output_raster'],
+          toParameters: ['output_raster'],
         },
       ],
     },

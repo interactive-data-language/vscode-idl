@@ -25,13 +25,13 @@ export const RunMCPTestWorkflowChangeDetection: RunnerFunction = async (
       parameters: [
         {
           name: 'before_raster',
-          display_name: 'Before Raster (Time 1)',
+          displayName: 'Before Raster (Time 1)',
           description: 'Raster from the earlier time period',
           type: 'ENVIRaster',
         },
         {
           name: 'after_raster',
-          display_name: 'After Raster (Time 2)',
+          displayName: 'After Raster (Time 2)',
           description: 'Raster from the later time period',
           type: 'ENVIRaster',
         },
@@ -40,13 +40,13 @@ export const RunMCPTestWorkflowChangeDetection: RunnerFunction = async (
     {
       id: 'intersect',
       type: 'task',
-      task_name: 'ImageIntersection',
+      taskName: 'ImageIntersection',
       comment: 'Clip both images to the same spatial extent and pixel grid',
     },
     {
       id: 'sam_diff',
       type: 'task',
-      task_name: 'SAMImageDifference',
+      taskName: 'SAMImageDifference',
       comment: 'Compute spectral-angle difference; smaller angle = less change',
     },
     {
@@ -58,33 +58,33 @@ export const RunMCPTestWorkflowChangeDetection: RunnerFunction = async (
   const edges = [
     {
       from: 'inputs',
-      from_parameters: ['before_raster'],
+      fromParameters: ['before_raster'],
       to: 'intersect',
-      to_parameters: ['input_raster1'],
+      toParameters: ['input_raster1'],
     },
     {
       from: 'inputs',
-      from_parameters: ['after_raster'],
+      fromParameters: ['after_raster'],
       to: 'intersect',
-      to_parameters: ['input_raster2'],
+      toParameters: ['input_raster2'],
     },
     {
       from: 'intersect',
-      from_parameters: ['output_raster1'],
+      fromParameters: ['output_raster1'],
       to: 'sam_diff',
-      to_parameters: ['input_raster1'],
+      toParameters: ['input_raster1'],
     },
     {
       from: 'intersect',
-      from_parameters: ['output_raster2'],
+      fromParameters: ['output_raster2'],
       to: 'sam_diff',
-      to_parameters: ['input_raster2'],
+      toParameters: ['input_raster2'],
     },
     {
       from: 'sam_diff',
-      from_parameters: ['output_raster'],
+      fromParameters: ['output_raster'],
       to: 'outputs',
-      to_parameters: [''],
+      toParameters: [''],
     },
   ];
 
@@ -98,7 +98,7 @@ export const RunMCPTestWorkflowChangeDetection: RunnerFunction = async (
     {
       nodes,
       edges,
-      output_path: outputPath,
+      filePath: outputPath,
     },
   );
 

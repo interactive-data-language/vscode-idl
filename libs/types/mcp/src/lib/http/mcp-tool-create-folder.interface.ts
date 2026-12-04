@@ -8,5 +8,5 @@ export type MCPTool_CreateFolder = 'create-folder';
  */
 export interface MCPToolParams_CreateFolder {
   /** The fully qualified path of the folder to create */
-  folder: string;
+  folderPath: string;
 }

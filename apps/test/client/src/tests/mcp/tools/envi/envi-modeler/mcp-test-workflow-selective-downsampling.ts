@@ -25,13 +25,13 @@ export const RunMCPTestWorkflowSelectiveDownsampling: RunnerFunction = async (
       parameters: [
         {
           name: 'input_raster',
-          display_name: 'Input Raster',
+          displayName: 'Input Raster',
           description: 'Source raster to process',
           type: 'ENVIRaster',
         },
         {
           name: 'mask_roi',
-          display_name: 'Mask ROI',
+          displayName: 'Mask ROI',
           description: 'ROI identifying the regions to selectively downsample',
           type: 'ENVIROIArray',
         },
@@ -40,8 +40,8 @@ export const RunMCPTestWorkflowSelectiveDownsampling: RunnerFunction = async (
     {
       id: 'downsample',
       type: 'task',
-      task_name: 'PixelScaleResampleRaster',
-      static_input: {
+      taskName: 'PixelScaleResampleRaster',
+      staticInput: {
         pixel_scale: [4, 4],
         resampling: 'Nearest Neighbor',
       },
@@ -50,8 +50,8 @@ export const RunMCPTestWorkflowSelectiveDownsampling: RunnerFunction = async (
     {
       id: 'roi_mask',
       type: 'task',
-      task_name: 'ROIMaskRaster',
-      static_input: {
+      taskName: 'ROIMaskRaster',
+      staticInput: {
         data_ignore_value: 0,
       },
       comment:
@@ -60,7 +60,7 @@ export const RunMCPTestWorkflowSelectiveDownsampling: RunnerFunction = async (
     {
       id: 'mosaic',
       type: 'task',
-      task_name: 'BuildMosaicRaster',
+      taskName: 'BuildMosaicRaster',
       comment:
         'Composite the masked downsampled raster on top of the original; masked raster MUST be first',
     },
@@ -73,39 +73,39 @@ export const RunMCPTestWorkflowSelectiveDownsampling: RunnerFunction = async (
   const edges = [
     {
       from: 'inputs',
-      from_parameters: ['input_raster'],
+      fromParameters: ['input_raster'],
       to: 'downsample',
-      to_parameters: ['input_raster'],
+      toParameters: ['input_raster'],
     },
     {
       from: 'downsample',
-      from_parameters: ['output_raster'],
+      fromParameters: ['output_raster'],
       to: 'roi_mask',
-      to_parameters: ['input_raster'],
+      toParameters: ['input_raster'],
     },
     {
       from: 'inputs',
-      from_parameters: ['mask_roi'],
+      fromParameters: ['mask_roi'],
       to: 'roi_mask',
-      to_parameters: ['input_mask_roi'],
+      toParameters: ['input_mask_roi'],
     },
     {
       from: 'roi_mask',
-      from_parameters: ['output_raster'],
+      fromParameters: ['output_raster'],
       to: 'mosaic',
-      to_parameters: ['input_rasters'],
+      toParameters: ['input_rasters'],
     },
     {
       from: 'inputs',
-      from_parameters: ['input_raster'],
+      fromParameters: ['input_raster'],
       to: 'mosaic',
-      to_parameters: ['input_rasters'],
+      toParameters: ['input_rasters'],
     },
     {
       from: 'mosaic',
-      from_parameters: ['output_raster'],
+      fromParameters: ['output_raster'],
       to: 'outputs',
-      to_parameters: [''],
+      toParameters: [''],
     },
   ];
 
@@ -119,7 +119,7 @@ export const RunMCPTestWorkflowSelectiveDownsampling: RunnerFunction = async (
     {
       nodes,
       edges,
-      output_path: outputPath,
+      filePath: outputPath,
     },
   );
 

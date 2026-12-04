@@ -14,7 +14,7 @@ export type MCPTool_CreateENVIModelerWorkflow = 'create-envi-modeler-workflow';
  * ## Critical usage rules
  * - Task names MUST come from the 'list-envi-tools' MCP tool.
  * - Task parameter names MUST come from 'get-envi-tool-parameters'.
- * - Only include parameters in `static_input` that differ from their
+ * - Only include parameters in `staticInput` that differ from their
  *   defaults — omitting default-valued parameters keeps workflows clean.
  * - Every edge's `from` and `to` values must match an `id` in the nodes
  *   array.
@@ -33,5 +33,5 @@ export interface MCPToolParams_CreateENVIModelerWorkflow {
    * Fully qualified output file path.  Should end in ".model".
    * Example: "C:/Users/me/Documents/my-workflow.model"
    */
-  output_path: string;
+  filePath: string;
 }

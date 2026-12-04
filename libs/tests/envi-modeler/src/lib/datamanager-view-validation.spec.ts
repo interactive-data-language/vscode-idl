@@ -48,7 +48,7 @@ describe(`[auto generated] DataManager and View node validation`, () => {
         parameters: [
           {
             name: 'input_raster',
-            display_name: 'Input Raster',
+            displayName: 'Input Raster',
             description: 'A raster',
             type: 'ENVIRaster',
           },
@@ -57,8 +57,8 @@ describe(`[auto generated] DataManager and View node validation`, () => {
       {
         id: 'spectral_index',
         type: 'task',
-        task_name: 'SpectralIndex',
-        static_input: {
+        taskName: 'SpectralIndex',
+        staticInput: {
           index: 'Normalized Difference Vegetation Index',
         },
       },
@@ -72,15 +72,15 @@ describe(`[auto generated] DataManager and View node validation`, () => {
     const edges: ENVIModelerEdge[] = [
       {
         from: 'input_params',
-        from_parameters: ['input_raster'],
+        fromParameters: ['input_raster'],
         to: 'spectral_index',
-        to_parameters: ['input_raster'],
+        toParameters: ['input_raster'],
       },
       {
         from: 'spectral_index',
-        from_parameters: ['output_raster'],
+        fromParameters: ['output_raster'],
         to: 'datamanager',
-        to_parameters: ['input_raster'],
+        toParameters: ['input_raster'],
       },
     ];
 
@@ -162,7 +162,7 @@ describe(`[auto generated] DataManager and View node validation`, () => {
         parameters: [
           {
             name: 'input_raster',
-            display_name: 'Input Raster',
+            displayName: 'Input Raster',
             description: 'A raster',
             type: 'ENVIRaster',
           },
@@ -171,8 +171,8 @@ describe(`[auto generated] DataManager and View node validation`, () => {
       {
         id: 'spectral_index',
         type: 'task',
-        task_name: 'SpectralIndex',
-        static_input: {
+        taskName: 'SpectralIndex',
+        staticInput: {
           index: 'Normalized Difference Vegetation Index',
         },
       },
@@ -186,15 +186,15 @@ describe(`[auto generated] DataManager and View node validation`, () => {
     const edges: ENVIModelerEdge[] = [
       {
         from: 'input_params',
-        from_parameters: ['input_raster'],
+        fromParameters: ['input_raster'],
         to: 'spectral_index',
-        to_parameters: ['input_raster'],
+        toParameters: ['input_raster'],
       },
       {
         from: 'spectral_index',
-        from_parameters: ['output_raster'],
+        fromParameters: ['output_raster'],
         to: 'view',
-        to_parameters: ['input_raster'],
+        toParameters: ['input_raster'],
       },
     ];
 
@@ -276,13 +276,13 @@ describe(`[auto generated] DataManager and View node validation`, () => {
         parameters: [
           {
             name: 'raster1',
-            display_name: 'Raster 1',
+            displayName: 'Raster 1',
             description: 'First raster',
             type: 'ENVIRaster',
           },
           {
             name: 'raster2',
-            display_name: 'Raster 2',
+            displayName: 'Raster 2',
             description: 'Second raster',
             type: 'ENVIRaster',
           },
@@ -291,16 +291,16 @@ describe(`[auto generated] DataManager and View node validation`, () => {
       {
         id: 'si1',
         type: 'task',
-        task_name: 'SpectralIndex',
-        static_input: {
+        taskName: 'SpectralIndex',
+        staticInput: {
           index: 'Normalized Difference Vegetation Index',
         },
       },
       {
         id: 'si2',
         type: 'task',
-        task_name: 'SpectralIndex',
-        static_input: {
+        taskName: 'SpectralIndex',
+        staticInput: {
           index: 'Normalized Difference Vegetation Index',
         },
       },
@@ -314,27 +314,27 @@ describe(`[auto generated] DataManager and View node validation`, () => {
     const edges: ENVIModelerEdge[] = [
       {
         from: 'input_params',
-        from_parameters: ['raster1'],
+        fromParameters: ['raster1'],
         to: 'si1',
-        to_parameters: ['input_raster'],
+        toParameters: ['input_raster'],
       },
       {
         from: 'input_params',
-        from_parameters: ['raster2'],
+        fromParameters: ['raster2'],
         to: 'si2',
-        to_parameters: ['input_raster'],
+        toParameters: ['input_raster'],
       },
       {
         from: 'si1',
-        from_parameters: ['output_raster'],
+        fromParameters: ['output_raster'],
         to: 'datamanager',
-        to_parameters: ['input_raster'],
+        toParameters: ['input_raster'],
       },
       {
         from: 'si2',
-        from_parameters: ['output_raster'],
+        fromParameters: ['output_raster'],
         to: 'datamanager',
-        to_parameters: ['input_raster'],
+        toParameters: ['input_raster'],
       },
     ];
 
@@ -446,7 +446,7 @@ describe(`[auto generated] DataManager and View node validation`, () => {
         parameters: [
           {
             name: 'input_vector',
-            display_name: 'Input Vector',
+            displayName: 'Input Vector',
             description: 'A vector',
             type: 'ENVIVector',
           },
@@ -455,7 +455,7 @@ describe(`[auto generated] DataManager and View node validation`, () => {
       {
         id: 'buffer',
         type: 'task',
-        task_name: 'VectorRecordsToBoundingBox',
+        taskName: 'VectorRecordsToBoundingBox',
       },
       {
         id: 'datamanager',
@@ -467,15 +467,15 @@ describe(`[auto generated] DataManager and View node validation`, () => {
     const edges: ENVIModelerEdge[] = [
       {
         from: 'input_params',
-        from_parameters: ['input_vector'],
+        fromParameters: ['input_vector'],
         to: 'buffer',
-        to_parameters: ['input_vector'],
+        toParameters: ['input_vector'],
       },
       {
         from: 'buffer',
-        from_parameters: ['output_vector'],
+        fromParameters: ['output_vector'],
         to: 'datamanager',
-        to_parameters: ['input_vector'],
+        toParameters: ['input_vector'],
       },
     ];
 
@@ -551,7 +551,7 @@ describe(`[auto generated] DataManager and View node validation`, () => {
       {
         id: 'task1',
         type: 'task',
-        task_name: 'DiceRasterByTileCount',
+        taskName: 'DiceRasterByTileCount',
       },
       {
         id: 'view',
@@ -563,9 +563,9 @@ describe(`[auto generated] DataManager and View node validation`, () => {
     const edges: ENVIModelerEdge[] = [
       {
         from: 'task1',
-        from_parameters: ['output_raster'],
+        fromParameters: ['output_raster'],
         to: 'view',
-        to_parameters: [],
+        toParameters: [],
       },
     ];
 
@@ -574,7 +574,7 @@ describe(`[auto generated] DataManager and View node validation`, () => {
 
     // define expected errors
     const expectedErrors: string[] = [
-      'The "from_parameters" property on edge node 0 (zero-based) has problems that need resolved:',
+      'The "fromParameters" property on edge node 0 (zero-based) has problems that need resolved:',
       '  "output_raster" is an array parameters and cannot be connected to view',
     ];
 
@@ -588,7 +588,7 @@ describe(`[auto generated] DataManager and View node validation`, () => {
       {
         id: 'task1',
         type: 'task',
-        task_name: 'DiceRasterByTileCount',
+        taskName: 'DiceRasterByTileCount',
       },
       {
         id: 'dm',
@@ -600,9 +600,9 @@ describe(`[auto generated] DataManager and View node validation`, () => {
     const edges: ENVIModelerEdge[] = [
       {
         from: 'task1',
-        from_parameters: ['output_raster'],
+        fromParameters: ['output_raster'],
         to: 'dm',
-        to_parameters: [],
+        toParameters: [],
       },
     ];
 
@@ -611,7 +611,7 @@ describe(`[auto generated] DataManager and View node validation`, () => {
 
     // define expected errors
     const expectedErrors: string[] = [
-      'The "from_parameters" property on edge node 0 (zero-based) has problems that need resolved:',
+      'The "fromParameters" property on edge node 0 (zero-based) has problems that need resolved:',
       '  "output_raster" is an array parameters and cannot be connected to datamanager',
     ];
 

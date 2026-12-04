@@ -18,7 +18,7 @@ export function RegisterMCPTool_ControlIDLAndENVISession(server: MCPServer) {
           MCP_TOOL_LOOKUP.CONTROL_IDL_AND_ENVI_SESSION
         ],
       description:
-        'Allows you to manage session of IDL and ENVI including: starting, stopping, or restarting each application. This is a helper tool, running IDL or ENVI tools will automatically start IDL and ENVI.',
+        'Allows you to manage the sessions of IDL and ENVI including: starting, stopping, or restarting each application. This is a helper tool, running IDL or ENVI tools will automatically start IDL and ENVI.',
       inputSchema: {
         action: z
           .enum([
@@ -31,7 +31,7 @@ export function RegisterMCPTool_ControlIDLAndENVISession(server: MCPServer) {
             'stop',
           ])
           .describe(
-            'Action to take on the session. The "headless" ENVI actions do not launch the UI, only use these when instructed by the user.',
+            'Action to take on the session: start or restart IDL or ENVI, or stop all sessions.',
           ),
       },
     },

@@ -50,7 +50,7 @@ export function RegisterMCPTool_GetRoutineDocs(
             }),
           )
           .describe(
-            'The routines to return docs for, returns the first match or an empty array for no matches.',
+            `The routines to return docs for. The response is an array with one entry per requested routine: the first match, or the text "${NO_MATCHES}".`,
           ),
       },
     },

@@ -45,8 +45,8 @@ export function BuildConnectionMap(
     const toConnect = connectionMap[edge.to];
 
     // validate from parameters
-    for (let j = 0; j < edge.from_parameters.length; j++) {
-      const fromParam = edge.from_parameters[j];
+    for (let j = 0; j < edge.fromParameters.length; j++) {
+      const fromParam = edge.fromParameters[j];
 
       /**
        * Get the index to update
@@ -57,9 +57,9 @@ export function BuildConnectionMap(
        * to the first
        */
       const idxUpdate =
-        edge.to_parameters.length === edge.from_parameters.length ? j : 0;
+        edge.toParameters.length === edge.fromParameters.length ? j : 0;
 
-      const toParam = edge.to_parameters[idxUpdate];
+      const toParam = edge.toParameters[idxUpdate];
       if (!(toParam in toConnect)) {
         toConnect[toParam] = [[from.id, fromParam]];
       } else {

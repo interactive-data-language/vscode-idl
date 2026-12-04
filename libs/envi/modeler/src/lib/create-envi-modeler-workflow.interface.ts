@@ -28,7 +28,7 @@ export const RIGHT_SIDE_TYPES = new Set<ENVIModelerNode['type']>([
 
 /**
  * Fixed display names for structural node types.
- * Task nodes and other variable-name nodes use their task_name or display_name instead.
+ * Task nodes and other variable-name nodes use their taskName or displayName instead.
  */
 export const FIXED_DISPLAY_NAMES: Partial<
   Record<ENVIModelerNode['type'], string>

@@ -5,7 +5,6 @@ import { MCP_TOOL_LOOKUP } from '@idl/types/mcp';
 
 import { IS_ENVI_INSTALLED } from '../../register-all-mcp-tools';
 import { ENVI_INSTALL_MESSAGE } from './envi-install-message.interface';
-import { ENVI_TOOL_INSTRUCTIONS } from './envi-tool-instructions.interface';
 
 /**
  * Registers a tool that can run an ENVI Task
@@ -25,7 +24,7 @@ export function RegisterMCPTool_ListENVITools(
     {
       title:
         IDL_TRANSLATION.mcp.tools.displayNames[MCP_TOOL_LOOKUP.LIST_ENVI_TOOLS],
-      description: `Lists all image processing, SAR processing, and spectral analysis tools that ENVI has available. *CRITICAL* load this entire response into your context window to make sure you can properly answer questions. Here's the process to get the list of ENVI Tools and how to use them:\n\n ${ENVI_TOOL_INSTRUCTIONS}`,
+      description: `Lists all image processing, SAR processing, and spectral analysis tools (ENVI Tools) that ENVI has available. *CRITICAL* load this entire response into your context window to make sure you can properly answer questions. After choosing an ENVI Tool, call "${MCP_TOOL_LOOKUP.GET_ENVI_TOOL_PARAMETERS}" for its parameter schema, then run it with "${MCP_TOOL_LOOKUP.RUN_ENVI_TOOL}". If you have not loaded an ENVI skill, retrieve "envi-image-analysis" from "${MCP_TOOL_LOOKUP.GET_SKILL}" first.`,
       inputSchema: {},
     },
     async (id, inputParameters) => {

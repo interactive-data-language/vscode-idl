@@ -5,7 +5,7 @@ export interface ENVIModelerInputParameter {
   /** Description shown to users at runtime */
   description?: string;
   /** Human-readable display name shown to users */
-  display_name?: string;
+  displayName?: string;
   /** Parameter identifier (uppercase recommended, e.g. INPUT_RASTER) */
   name: string;
   /** ENVI parameter type (e.g. ENVIRASTER, ENVIRASTERARRAY, STRING, DOUBLE, ENVIROIARRAY, ENVIVIRTUALIZABLEURI) */
@@ -16,12 +16,12 @@ export interface ENVIModelerInputParameter {
  * A node in the ENVI Modeler workflow graph.
  *
  * Node types and what extra fields they use:
- * - task            → task_name (required), revision?, static_input?
+ * - task            → taskName (required), revision?, staticInput?
  * - inputparameters → parameters (required)
  * - outputparameters → (no extra fields)
  * - iterator        → (no extra fields)
  * - aggregator      → extract? (default 1)
- * - arrayvalues     → value (required), data_type? (default "String")
+ * - arrayvalues     → value (required), dataType? (default "String")
  * - view            → (no extra fields)
  * - datamanager     → (no extra fields)
  * - propertyextractor → (no extra fields)
@@ -39,12 +39,12 @@ export interface ENVIModelerNode {
    * For type='arrayvalues': data type of the values.
    * Examples: "String", "Integer", "Unsigned Integer", "Float", "Double"
    */
-  data_type?: string;
+  dataType?: string;
   /**
    * Human-readable display name for this node.
-   * Auto-generated from task_name if omitted for task nodes.
+   * Auto-generated from taskName if omitted for task nodes.
    */
-  display_name?: string;
+  displayName?: string;
   /**
    * For type='aggregator': number of items to extract when closing the
    * iterator loop. Default is 1.
@@ -73,12 +73,12 @@ export interface ENVIModelerNode {
    * Only include parameters that differ from their defaults.
    * Get parameter names and defaults from 'get-envi-tool-parameters'.
    */
-  static_input?: Record<string, unknown>;
+  staticInput?: Record<string, unknown>;
   /**
    * ENVI Task name for type='task' or type='arrayextractor'.
    * Get valid task names from 'list-envi-tools'.
    */
-  task_name?: string;
+  taskName?: string;
   /** Node type */
   type:
     | 'aggregator'
@@ -101,7 +101,7 @@ export interface ENVIModelerNode {
  * A directed edge connecting two nodes in the ENVI Modeler workflow.
  *
  * To connect non-parameter ports (e.g. iterator → task, or task → aggregator),
- * use `[""]` for both from_parameters and to_parameters.
+ * use `[""]` for both fromParameters and toParameters.
  */
 export interface ENVIModelerEdge {
   /** The id of the source node (matches ENVIModelerNode.id) */
@@ -111,12 +111,12 @@ export interface ENVIModelerEdge {
    * Use [""] for nodes whose connection carries no named parameter
    * (e.g. arrayvalues → iterator, iterator → task port, task → aggregator).
    */
-  from_parameters: string[];
+  fromParameters: string[];
   /** The id of the target node (matches ENVIModelerNode.id) */
   to: string;
   /**
    * The input parameter names on the target node to connect.
    * Use [""] for nodes whose connection carries no named parameter.
    */
-  to_parameters: string[];
+  toParameters: string[];
 }

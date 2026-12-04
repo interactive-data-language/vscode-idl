@@ -23,13 +23,13 @@ export const RunMCPTestWorkflowDeepLearning: RunnerFunction = async (_init) => {
       parameters: [
         {
           name: 'input_raster',
-          display_name: 'Input Raster',
+          displayName: 'Input Raster',
           description: 'Raster to classify',
           type: 'ENVIRaster',
         },
         {
           name: 'input_model',
-          display_name: 'Deep Learning Model',
+          displayName: 'Deep Learning Model',
           description:
             'Trained ENVI ONNX pixel segmentation model (.envi.onnx)',
           type: 'ENVIVIRTUALIZABLEURI',
@@ -39,7 +39,7 @@ export const RunMCPTestWorkflowDeepLearning: RunnerFunction = async (_init) => {
     {
       id: 'classify',
       type: 'task',
-      task_name: 'DeepLearningPixelClassification',
+      taskName: 'DeepLearningPixelClassification',
       comment: 'Apply ONNX pixel-segmentation model to the input raster',
     },
     {
@@ -51,21 +51,21 @@ export const RunMCPTestWorkflowDeepLearning: RunnerFunction = async (_init) => {
   const edges = [
     {
       from: 'inputs',
-      from_parameters: ['input_raster'],
+      fromParameters: ['input_raster'],
       to: 'classify',
-      to_parameters: ['input_raster'],
+      toParameters: ['input_raster'],
     },
     {
       from: 'inputs',
-      from_parameters: ['input_model'],
+      fromParameters: ['input_model'],
       to: 'classify',
-      to_parameters: ['input_model'],
+      toParameters: ['input_model'],
     },
     {
       from: 'classify',
-      from_parameters: ['output_classification_raster'],
+      fromParameters: ['output_classification_raster'],
       to: 'outputs',
-      to_parameters: [''],
+      toParameters: [''],
     },
   ];
 
@@ -76,7 +76,7 @@ export const RunMCPTestWorkflowDeepLearning: RunnerFunction = async (_init) => {
     {
       nodes,
       edges,
-      output_path: outputPath,
+      filePath: outputPath,
     },
   );
 

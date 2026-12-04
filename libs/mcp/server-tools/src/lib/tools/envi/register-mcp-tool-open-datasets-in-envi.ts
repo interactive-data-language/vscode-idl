@@ -38,7 +38,7 @@ export function RegisterMCPTool_OpenDatasetsInENVI(server: MCPServer) {
           MCP_TOOL_LOOKUP.OPEN_DATASETS_IN_ENVI
         ],
       description:
-        'Open one or more raster, raster series, or vector datasets in ENVI and display. The view in ENVI will be centered on the extent of all open datasets after loading. Provide datasets via the typed arrays (rasters, rasterSeries, vectors). Use the "order" field on each item to control stacking — lower numbers are rendered at the bottom.',
+        'Open one or more raster, raster series, or vector datasets in ENVI and display them. After loading, the view zooms according to "automaticZoom" (default is the last layer). Provide datasets via the typed arrays (rasters, rasterSeries, vectors). Use the "order" field on each item to control stacking — lower numbers are rendered at the bottom.',
       inputSchema: {
         rasters: z
           .array(MCP_ENVIRaster().extend({ order: ORDER_FIELD }))

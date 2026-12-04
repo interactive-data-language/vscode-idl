@@ -34,7 +34,7 @@ export async function RunMCPTool_RunIDLFileInVSCode(
    *
    * *MUST BE HERE* so that we re-use our "run" logic
    */
-  const doc = await OpenFileInVSCode(params.uri);
+  const doc = await OpenFileInVSCode(params.filePath);
 
   // set compile option and make sure we are at the main level
   await backend.evaluate(`compile_opt idl2 & message, /reset & retall`);

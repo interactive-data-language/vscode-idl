@@ -14,7 +14,7 @@ export const AUTO_ENVI_MODELER_TEST_DATAMANAGER_VIEW_VALIDATION: IAutoENVIModele
             parameters: [
               {
                 name: 'input_raster',
-                display_name: 'Input Raster',
+                displayName: 'Input Raster',
                 description: 'A raster',
                 type: 'ENVIRaster',
               },
@@ -23,8 +23,8 @@ export const AUTO_ENVI_MODELER_TEST_DATAMANAGER_VIEW_VALIDATION: IAutoENVIModele
           {
             id: 'spectral_index',
             type: 'task',
-            task_name: 'SpectralIndex',
-            static_input: {
+            taskName: 'SpectralIndex',
+            staticInput: {
               index: 'Normalized Difference Vegetation Index',
             },
           },
@@ -36,15 +36,15 @@ export const AUTO_ENVI_MODELER_TEST_DATAMANAGER_VIEW_VALIDATION: IAutoENVIModele
         edges: [
           {
             from: 'input_params',
-            from_parameters: ['input_raster'],
+            fromParameters: ['input_raster'],
             to: 'spectral_index',
-            to_parameters: ['input_raster'],
+            toParameters: ['input_raster'],
           },
           {
             from: 'spectral_index',
-            from_parameters: ['output_raster'],
+            fromParameters: ['output_raster'],
             to: 'datamanager',
-            to_parameters: [''],
+            toParameters: [''],
           },
         ],
       },
@@ -57,7 +57,7 @@ export const AUTO_ENVI_MODELER_TEST_DATAMANAGER_VIEW_VALIDATION: IAutoENVIModele
             parameters: [
               {
                 name: 'input_raster',
-                display_name: 'Input Raster',
+                displayName: 'Input Raster',
                 description: 'A raster',
                 type: 'ENVIRaster',
               },
@@ -66,8 +66,8 @@ export const AUTO_ENVI_MODELER_TEST_DATAMANAGER_VIEW_VALIDATION: IAutoENVIModele
           {
             id: 'spectral_index',
             type: 'task',
-            task_name: 'SpectralIndex',
-            static_input: {
+            taskName: 'SpectralIndex',
+            staticInput: {
               index: 'Normalized Difference Vegetation Index',
             },
           },
@@ -79,15 +79,15 @@ export const AUTO_ENVI_MODELER_TEST_DATAMANAGER_VIEW_VALIDATION: IAutoENVIModele
         edges: [
           {
             from: 'input_params',
-            from_parameters: ['input_raster'],
+            fromParameters: ['input_raster'],
             to: 'spectral_index',
-            to_parameters: ['input_raster'],
+            toParameters: ['input_raster'],
           },
           {
             from: 'spectral_index',
-            from_parameters: ['output_raster'],
+            fromParameters: ['output_raster'],
             to: 'view',
-            to_parameters: [''],
+            toParameters: [''],
           },
         ],
       },
@@ -100,13 +100,13 @@ export const AUTO_ENVI_MODELER_TEST_DATAMANAGER_VIEW_VALIDATION: IAutoENVIModele
             parameters: [
               {
                 name: 'raster1',
-                display_name: 'Raster 1',
+                displayName: 'Raster 1',
                 description: 'First raster',
                 type: 'ENVIRaster',
               },
               {
                 name: 'raster2',
-                display_name: 'Raster 2',
+                displayName: 'Raster 2',
                 description: 'Second raster',
                 type: 'ENVIRaster',
               },
@@ -115,16 +115,16 @@ export const AUTO_ENVI_MODELER_TEST_DATAMANAGER_VIEW_VALIDATION: IAutoENVIModele
           {
             id: 'si1',
             type: 'task',
-            task_name: 'SpectralIndex',
-            static_input: {
+            taskName: 'SpectralIndex',
+            staticInput: {
               index: 'Normalized Difference Vegetation Index',
             },
           },
           {
             id: 'si2',
             type: 'task',
-            task_name: 'SpectralIndex',
-            static_input: {
+            taskName: 'SpectralIndex',
+            staticInput: {
               index: 'Normalized Difference Vegetation Index',
             },
           },
@@ -136,27 +136,27 @@ export const AUTO_ENVI_MODELER_TEST_DATAMANAGER_VIEW_VALIDATION: IAutoENVIModele
         edges: [
           {
             from: 'input_params',
-            from_parameters: ['raster1'],
+            fromParameters: ['raster1'],
             to: 'si1',
-            to_parameters: ['input_raster'],
+            toParameters: ['input_raster'],
           },
           {
             from: 'input_params',
-            from_parameters: ['raster2'],
+            fromParameters: ['raster2'],
             to: 'si2',
-            to_parameters: ['input_raster'],
+            toParameters: ['input_raster'],
           },
           {
             from: 'si1',
-            from_parameters: ['output_raster'],
+            fromParameters: ['output_raster'],
             to: 'datamanager',
-            to_parameters: [''],
+            toParameters: [''],
           },
           {
             from: 'si2',
-            from_parameters: ['output_raster'],
+            fromParameters: ['output_raster'],
             to: 'datamanager',
-            to_parameters: [''],
+            toParameters: [''],
           },
         ],
       },
@@ -169,7 +169,7 @@ export const AUTO_ENVI_MODELER_TEST_DATAMANAGER_VIEW_VALIDATION: IAutoENVIModele
             parameters: [
               {
                 name: 'input_vector',
-                display_name: 'Input Vector',
+                displayName: 'Input Vector',
                 description: 'A vector',
                 type: 'ENVIVector',
               },
@@ -178,7 +178,7 @@ export const AUTO_ENVI_MODELER_TEST_DATAMANAGER_VIEW_VALIDATION: IAutoENVIModele
           {
             id: 'buffer',
             type: 'task',
-            task_name: 'VectorRecordsToBoundingBox',
+            taskName: 'VectorRecordsToBoundingBox',
           },
           {
             id: 'datamanager',
@@ -188,15 +188,15 @@ export const AUTO_ENVI_MODELER_TEST_DATAMANAGER_VIEW_VALIDATION: IAutoENVIModele
         edges: [
           {
             from: 'input_params',
-            from_parameters: ['input_vector'],
+            fromParameters: ['input_vector'],
             to: 'buffer',
-            to_parameters: ['input_vector'],
+            toParameters: ['input_vector'],
           },
           {
             from: 'buffer',
-            from_parameters: ['output_vector'],
+            fromParameters: ['output_vector'],
             to: 'datamanager',
-            to_parameters: [''],
+            toParameters: [''],
           },
         ],
       },
@@ -206,7 +206,7 @@ export const AUTO_ENVI_MODELER_TEST_DATAMANAGER_VIEW_VALIDATION: IAutoENVIModele
           {
             id: 'task1',
             type: 'task',
-            task_name: 'DiceRasterByTileCount',
+            taskName: 'DiceRasterByTileCount',
           },
           {
             id: 'view',
@@ -216,9 +216,9 @@ export const AUTO_ENVI_MODELER_TEST_DATAMANAGER_VIEW_VALIDATION: IAutoENVIModele
         edges: [
           {
             from: 'task1',
-            from_parameters: ['output_raster'],
+            fromParameters: ['output_raster'],
             to: 'view',
-            to_parameters: [''],
+            toParameters: [''],
           },
         ],
       },
@@ -228,7 +228,7 @@ export const AUTO_ENVI_MODELER_TEST_DATAMANAGER_VIEW_VALIDATION: IAutoENVIModele
           {
             id: 'task1',
             type: 'task',
-            task_name: 'DiceRasterByTileCount',
+            taskName: 'DiceRasterByTileCount',
           },
           {
             id: 'dm',
@@ -238,9 +238,9 @@ export const AUTO_ENVI_MODELER_TEST_DATAMANAGER_VIEW_VALIDATION: IAutoENVIModele
         edges: [
           {
             from: 'task1',
-            from_parameters: ['output_raster'],
+            fromParameters: ['output_raster'],
             to: 'dm',
-            to_parameters: [''],
+            toParameters: [''],
           },
         ],
       },

@@ -84,7 +84,7 @@ export function InjectAggregatorNodes(
           (e) =>
             e.from === fromNodeId &&
             e.to === toNodeId &&
-            e.from_parameters.includes(fromParamName),
+            e.fromParameters.includes(fromParamName),
         );
         if (original !== undefined) {
           edgesToRemove.add(original);
@@ -92,18 +92,18 @@ export function InjectAggregatorNodes(
 
         edgesToAdd.push({
           from: fromNodeId,
-          from_parameters: [fromParamName],
+          fromParameters: [fromParamName],
           to: aggId,
-          to_parameters: [''],
+          toParameters: [''],
         });
       }
 
       // Fan-out: single edge from the aggregator to the original target parameter
       edgesToAdd.push({
         from: aggId,
-        from_parameters: ['output'],
+        fromParameters: ['output'],
         to: toNodeId,
-        to_parameters: [toParamName],
+        toParameters: [toParamName],
       });
     }
   }

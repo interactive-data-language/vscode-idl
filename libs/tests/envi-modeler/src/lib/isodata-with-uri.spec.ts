@@ -48,13 +48,13 @@ describe(`[auto generated] ISODATA classification with output URI`, () => {
         parameters: [
           {
             name: 'input_raster',
-            display_name: 'Input Raster',
+            displayName: 'Input Raster',
             description: 'Raster to classify using ISODATA unsupervised method',
             type: 'ENVIRaster',
           },
           {
             name: 'output_raster_uri',
-            display_name: 'Output Raster URI',
+            displayName: 'Output Raster URI',
             description:
               'Fully-qualified path for the output classification raster',
             type: 'String',
@@ -64,7 +64,7 @@ describe(`[auto generated] ISODATA classification with output URI`, () => {
       {
         id: 'isodata',
         type: 'task',
-        task_name: 'ISODATAClassification',
+        taskName: 'ISODATAClassification',
         comment:
           'Cluster pixels into classes using the ISODATA unsupervised algorithm',
       },
@@ -78,21 +78,21 @@ describe(`[auto generated] ISODATA classification with output URI`, () => {
     const edges: ENVIModelerEdge[] = [
       {
         from: 'inputs',
-        from_parameters: ['input_raster'],
+        fromParameters: ['input_raster'],
         to: 'isodata',
-        to_parameters: ['input_raster'],
+        toParameters: ['input_raster'],
       },
       {
         from: 'inputs',
-        from_parameters: ['output_raster_uri'],
+        fromParameters: ['output_raster_uri'],
         to: 'isodata',
-        to_parameters: ['output_raster_uri'],
+        toParameters: ['output_raster_uri'],
       },
       {
         from: 'isodata',
-        from_parameters: ['output_raster'],
+        fromParameters: ['output_raster'],
         to: 'outputs',
-        to_parameters: [''],
+        toParameters: [''],
       },
     ];
 

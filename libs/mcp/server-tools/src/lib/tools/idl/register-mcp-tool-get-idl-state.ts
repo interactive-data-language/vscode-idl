@@ -35,17 +35,17 @@ export function RegisterMCPTool_GetIDLState(server: MCPServer) {
           .describe(
             'Scope frame index for get-variables. Defaults to current frame (0).',
           ),
-        file: z
+        filePath: z
           .string()
           .optional()
           .describe('File path required for get-coverage.'),
       },
     },
-    async (id, { action, frameId, file }) => {
+    async (id, { action, frameId, filePath }) => {
       const resp = await server.sendIDLRequest(
         id,
         MCP_TOOL_LOOKUP.GET_IDL_STATE,
-        { action, frameId, file },
+        { action, frameId, filePath },
       );
 
       return {

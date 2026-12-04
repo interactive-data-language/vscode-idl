@@ -23,7 +23,7 @@ export const RunMCPTestWorkflowDatasetIndex: RunnerFunction = async (_init) => {
       parameters: [
         {
           name: 'input_raster',
-          display_name: 'Input Raster',
+          displayName: 'Input Raster',
           description:
             'Multi-spectral or hyperspectral raster with wavelength metadata',
           type: 'ENVIRaster',
@@ -33,8 +33,8 @@ export const RunMCPTestWorkflowDatasetIndex: RunnerFunction = async (_init) => {
     {
       id: 'spectral_index',
       type: 'task',
-      task_name: 'SpectralIndex',
-      static_input: {
+      taskName: 'SpectralIndex',
+      staticInput: {
         index: 'Normalized Difference Vegetation Index',
       },
       comment:
@@ -49,15 +49,15 @@ export const RunMCPTestWorkflowDatasetIndex: RunnerFunction = async (_init) => {
   const edges = [
     {
       from: 'inputs',
-      from_parameters: ['input_raster'],
+      fromParameters: ['input_raster'],
       to: 'spectral_index',
-      to_parameters: ['input_raster'],
+      toParameters: ['input_raster'],
     },
     {
       from: 'spectral_index',
-      from_parameters: ['output_raster'],
+      fromParameters: ['output_raster'],
       to: 'outputs',
-      to_parameters: [''],
+      toParameters: [''],
     },
   ];
 
@@ -68,7 +68,7 @@ export const RunMCPTestWorkflowDatasetIndex: RunnerFunction = async (_init) => {
     {
       nodes,
       edges,
-      output_path: outputPath,
+      filePath: outputPath,
     },
   );
 

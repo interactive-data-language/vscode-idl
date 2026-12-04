@@ -19,9 +19,9 @@ export function RegisterMCPTool_SaveENVIToolWorkflow(server: MCPServer) {
         IDL_TRANSLATION.mcp.tools.displayNames[
           MCP_TOOL_LOOKUP.SAVE_ENVI_TOOL_WORKFLOW
         ],
-      description: `Saves an ENVI Tool Workflow so that it can be re-used in future sessions. The workflow name must be unique (case-insensitive). For complete instructions on how to use this tool, retrieve the skill "save-envi-tool-workflow" from the MCP tool "${MCP_TOOL_LOOKUP.LIST_SKILLS}".`,
+      description: `Saves an ENVI Tool Workflow so that it can be re-used in future sessions. The workflow name must be unique (case-insensitive). For complete instructions on how to use this tool, retrieve the skill "save-envi-tool-workflow" using the MCP tool "${MCP_TOOL_LOOKUP.GET_SKILL}".`,
       inputSchema: {
-        workflowName: z
+        name: z
           .string()
           .describe(
             'The name of the workflow to save. Used as the file name (without extension). Should be short and descriptive.',
@@ -29,31 +29,31 @@ export function RegisterMCPTool_SaveENVIToolWorkflow(server: MCPServer) {
         workflowContent: z
           .string()
           .describe(
-            'The full markdown content describing the workflow steps and instructions, following the pattern for the full instructions.',
+            'The full markdown content describing the workflow steps and instructions, following the format described in the "save-envi-tool-workflow" skill.',
           ),
       },
     },
-    async (id, { workflowName, workflowContent }) => {
+    async (id, { name, workflowContent }) => {
       // make sure the directory exists
       if (!existsSync(USER_ENVI_WORKFLOWS_FOLDER)) {
         mkdirSync(USER_ENVI_WORKFLOWS_FOLDER, { recursive: true });
       }
 
       // check for existing workflow
-      if (ENVI_TOOL_WORKFLOW_REGISTRY.hasWorkflow(workflowName)) {
+      if (ENVI_TOOL_WORKFLOW_REGISTRY.hasWorkflow(name)) {
         return {
           isError: true,
           content: [
             {
               type: 'text',
-              text: `A workflow named "${workflowName}" already exists. Choose a different name or delete the existing workflow first.`,
+              text: `A workflow named "${name}" already exists. Choose a different name.`,
             },
           ],
         };
       }
 
       /** Full path for the new workflow file */
-      const filePath = join(USER_ENVI_WORKFLOWS_FOLDER, `${workflowName}.md`);
+      const filePath = join(USER_ENVI_WORKFLOWS_FOLDER, `${name}.md`);
 
       // write the workflow content to disk
       writeFileSync(filePath, workflowContent, 'utf-8');

@@ -25,7 +25,7 @@ export const RunMCPTestWorkflowFileExistsError: RunnerFunction = async (
       parameters: [
         {
           name: 'input_raster',
-          display_name: 'Input Raster',
+          displayName: 'Input Raster',
           description: 'Raster to classify',
           type: 'ENVIRaster',
         },
@@ -34,7 +34,7 @@ export const RunMCPTestWorkflowFileExistsError: RunnerFunction = async (
     {
       id: 'isodata',
       type: 'task',
-      task_name: 'ISODATAClassification',
+      taskName: 'ISODATAClassification',
     },
     {
       id: 'view',
@@ -45,15 +45,15 @@ export const RunMCPTestWorkflowFileExistsError: RunnerFunction = async (
   const edges = [
     {
       from: 'inputs',
-      from_parameters: ['input_raster'],
+      fromParameters: ['input_raster'],
       to: 'isodata',
-      to_parameters: ['input_raster'],
+      toParameters: ['input_raster'],
     },
     {
       from: 'isodata',
-      from_parameters: ['output_raster'],
+      fromParameters: ['output_raster'],
       to: 'view',
-      to_parameters: ['input_raster'],
+      toParameters: ['input_raster'],
     },
   ];
 
@@ -72,7 +72,7 @@ export const RunMCPTestWorkflowFileExistsError: RunnerFunction = async (
     {
       nodes,
       edges,
-      output_path: outputPath,
+      filePath: outputPath,
     },
   );
 

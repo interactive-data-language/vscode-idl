@@ -25,7 +25,7 @@ export interface MCPToolParams_ControlIDLDebugger {
   /** The debugger action to perform */
   action: ControlIDLDebuggerAction;
   /** File path (required for set-breakpoint and clear-breakpoint) */
-  file?: string;
+  filePath?: string;
   /** Line number (required for set-breakpoint and clear-breakpoint) */
   line?: number;
 }

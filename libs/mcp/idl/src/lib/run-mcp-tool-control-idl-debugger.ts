@@ -51,20 +51,20 @@ export async function RunMCPTool_ControlIDLDebugger(
     }
 
     case 'clear-breakpoint': {
-      if (!params.file || params.line === undefined) {
+      if (!params.filePath || params.line === undefined) {
         return {
           success: false,
           result: {
-            err: 'clear-breakpoint requires both "file" and "line" parameters.',
+            err: 'clear-breakpoint requires both "filePath" and "line" parameters.',
           },
         };
       }
 
-      await backend.clearBreakpoint(params.file, params.line);
+      await backend.clearBreakpoint(params.filePath, params.line);
 
       return {
         success: true,
-        result: `Breakpoint cleared at ${params.file}:${params.line}`,
+        result: `Breakpoint cleared at ${params.filePath}:${params.line}`,
       };
     }
 
@@ -81,20 +81,20 @@ export async function RunMCPTool_ControlIDLDebugger(
     }
 
     case 'set-breakpoint': {
-      if (!params.file || params.line === undefined) {
+      if (!params.filePath || params.line === undefined) {
         return {
           success: false,
           result: {
-            err: 'set-breakpoint requires both "file" and "line" parameters.',
+            err: 'set-breakpoint requires both "filePath" and "line" parameters.',
           },
         };
       }
 
-      await backend.setBreakpoint(params.file, params.line);
+      await backend.setBreakpoint(params.filePath, params.line);
 
       return {
         success: true,
-        result: `Breakpoint set at ${params.file}:${params.line}`,
+        result: `Breakpoint set at ${params.filePath}:${params.line}`,
       };
     }
 

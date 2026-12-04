@@ -7,10 +7,10 @@ export type MCPTool_SaveENVIToolWorkflow = 'save-envi-tool-workflow';
  * Parameters for Save ENVI Tool Workflow
  */
 export interface MCPToolParams_SaveENVIToolWorkflow {
+  /** The name of the workflow to save (used as the file name) */
+  name: string;
   /** The full markdown content describing the workflow steps and instructions */
   workflowContent: string;
-  /** The name of the workflow to save (used as the file name) */
-  workflowName: string;
 }
 
 /**

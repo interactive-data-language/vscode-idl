@@ -14,7 +14,7 @@ export interface MCPToolParams_CreateIDLNotebook {
    */
   cells: { type: 'code' | 'markdown'; content: string }[];
   /** File on disk to create */
-  uri: string;
+  filePath: string;
 }
 
 /**

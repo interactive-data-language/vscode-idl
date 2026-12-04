@@ -102,9 +102,9 @@ interface IMCPToolLookup {
   GET_SKILL: MCPTool_GetSkill;
   /** List all resources */
   LIST_ALL_RESOURCES: MCPTool_ListAllResources;
-  /** List know ENVI tool workflows */
+  /** List known ENVI tool workflows */
   LIST_ENVI_TOOL_WORKFLOWS: MCPTool_ListENVIToolWorkflows;
-  /** Query ENVI's tasks */
+  /** List ENVI's available tools */
   LIST_ENVI_TOOLS: MCPTool_ListENVITools;
   /** List all skills */
   LIST_SKILLS: MCPTool_ListSkills;

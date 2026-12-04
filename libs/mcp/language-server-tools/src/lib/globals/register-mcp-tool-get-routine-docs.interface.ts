@@ -5,9 +5,9 @@ export const NO_MATCHES = `No matches`;
 export const GET_ROUTINE_DOCS_DESCRIPTION = `
 Returns detailed information about one or more IDL routines.
 
-Returns the first match found or the text "${NO_MATCHES}" if we can't find a routine.
+Returns an array with one entry per requested routine: the first match found, or the text "${NO_MATCHES}" if the routine can't be found.
 
-To discover routines, you can use the ${MCP_TOOL_LOOKUP.SEARCH_FOR_ROUTINE} before this one..
+To discover routines, use "${MCP_TOOL_LOOKUP.SEARCH_FOR_ROUTINE}" before this tool.
 
 Examples:
 

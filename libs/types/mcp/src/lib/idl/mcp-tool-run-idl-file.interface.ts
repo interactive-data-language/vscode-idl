@@ -9,10 +9,8 @@ export type MCPTool_RunIDLFile = 'run-idl-file';
  * Parameters for running IDL code within a file
  */
 export interface MCPToolParams_RunIDLFile {
-  /**
-   * The fully-qualified path to the file to run
-   */
-  uri: string;
+  /** The fully-qualified path to the file to run */
+  filePath: string;
 }
 
 /**

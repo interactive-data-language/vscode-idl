@@ -25,8 +25,8 @@ export function BuildNodeJSON(
   const base: Record<string, unknown> = {
     display_name:
       FIXED_DISPLAY_NAMES[node.type] ??
-      node.display_name ??
-      node.task_name ??
+      node.displayName ??
+      node.taskName ??
       node.type,
     location,
     name: modelName,
@@ -41,10 +41,10 @@ export function BuildNodeJSON(
 
     case 'arrayextractor': {
       const extTask: Record<string, unknown> = {
-        name: node.task_name ?? 'ExtractElementFromArray',
+        name: node.taskName ?? 'ExtractElementFromArray',
       };
-      if (node.static_input && Object.keys(node.static_input).length > 0) {
-        extTask['static_input'] = LowercaseKeys(node.static_input);
+      if (node.staticInput && Object.keys(node.staticInput).length > 0) {
+        extTask['static_input'] = LowercaseKeys(node.staticInput);
       } else if (node.indices) {
         extTask['static_input'] = { indices: node.indices };
       }
@@ -60,7 +60,7 @@ export function BuildNodeJSON(
 
     case 'arrayvalues':
       base['value'] = node.value ?? [];
-      base['data_type'] = node.data_type ?? 'String';
+      base['data_type'] = node.dataType ?? 'String';
       break;
 
     case 'datamanager':
@@ -70,7 +70,7 @@ export function BuildNodeJSON(
     case 'inputparameters': {
       const params = (node.parameters ?? []).map((p) => {
         const entry: Record<string, string> = { name: p.name };
-        if (p.display_name) entry['display_name'] = p.display_name;
+        if (p.displayName) entry['display_name'] = p.displayName;
         if (p.description) entry['description'] = p.description;
         entry['name'] = p.name.toLowerCase();
         entry['type'] = p.type;
@@ -94,10 +94,10 @@ export function BuildNodeJSON(
 
     case 'task': {
       const envitask: Record<string, unknown> = {
-        name: node.task_name,
+        name: node.taskName,
       };
-      if (node.static_input && Object.keys(node.static_input).length > 0) {
-        envitask['static_input'] = LowercaseKeys(node.static_input);
+      if (node.staticInput && Object.keys(node.staticInput).length > 0) {
+        envitask['static_input'] = LowercaseKeys(node.staticInput);
       }
       if (node.revision) {
         envitask['revision'] = node.revision;
@@ -105,7 +105,7 @@ export function BuildNodeJSON(
       base['envitask'] = envitask;
 
       // get task information
-      const info = registry.getTaskDetail(node.task_name as string);
+      const info = registry.getTaskDetail(node.taskName as string);
 
       // verify we have the task
       if (info) {

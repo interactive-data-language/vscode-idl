@@ -19,7 +19,7 @@ export function RegisterMCPTool_CreateIDLNotebook(server: MCPServer) {
         ],
       description: CREATE_IDL_NOTEBOOK_DESCRIPTION,
       inputSchema: {
-        uri: z
+        filePath: z
           .string()
           .describe(
             'The fully qualified filepath to where the notebook should live on disk. It needs to have a ".idlnb" file extension.',
@@ -35,14 +35,14 @@ export function RegisterMCPTool_CreateIDLNotebook(server: MCPServer) {
               content: z
                 .string()
                 .describe(
-                  'The content of the notebook cell as a single-line string separated by new line characters',
+                  'The content of the notebook cell as one string, with new line characters between lines',
                 ),
             }),
           )
           .describe('The content for the IDL Notebook file'),
       },
     },
-    async (id, { uri, cells }) => {
+    async (id, { filePath, cells }) => {
       /**
        * Note: This "sends and IDL request" meaning that it
        * doesn't actually invoke anything in IDL.
@@ -63,7 +63,7 @@ export function RegisterMCPTool_CreateIDLNotebook(server: MCPServer) {
         id,
         MCP_TOOL_LOOKUP.CREATE_IDL_NOTEBOOK,
         {
-          uri: CleanPath(uri),
+          filePath: CleanPath(filePath),
           cells: cells.map((cell) => {
             return {
               type: cell?.type || 'markdown',

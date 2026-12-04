@@ -1,9 +1,36 @@
 ---
-agent: 'agent'
+name: vscode-idl-create-mcp
 description: 'Create a boilerplate new MCP tool that sets up the right inputs and outputs'
+disable-model-invocation: true
 ---
-
 Your goal is to create the boilerplate code for a new MCP tool in this code base.
+
+## Naming and Description Conventions
+
+Follow these when defining the tool name, parameters (both the zod schema and the `MCPToolParams_*` type), and descriptions so new tools match the existing ones.
+
+**Tool names**
+
+- Lowercase kebab-case, verb first: `run-idl-file`, `search-for-files`, `get-envi-tool-parameters`
+- Use the same name in `MCP_TOOL_LOOKUP`, translations, instruction files, skills, and cross-references in descriptions (reference other tools with `MCP_TOOL_LOOKUP.*`, not hard-coded strings)
+
+**Parameter names**
+
+- camelCase for every parameter (`filePath`, `folderPath`, `automaticZoom`). No snake_case, and don't prefix with the tool name
+- Paths on disk: `filePath` for a file and `folderPath` for a folder. Do not use `uri`, `file`, `folder`, or `path`, because they are ambiguous and can be confused with URIs
+- When a tool takes several of the same kind of thing, use a plural noun (`datasets`)
+- The name of the thing a tool creates or saves is `name` (not `workflowName`, `toolName`, and so on). Use the more specific name only to refer to a different tool or item
+- Booleans read as an option (`recursive`), not a question
+- Pass-through values that are not LLM-facing (internal fields such as `MCPToolParams_RunENVITool.uri`) should not appear in the zod schema
+- Keys that map to an external file format (for example ENVI's `.model` output keys) keep the format's own casing; convert at the boundary
+
+**Descriptions**
+
+- Start with a single sentence saying what the tool does, then say when to use it and when to use a different tool (name the other tool)
+- Write "ENVI Tool" (not "ENVI Task" or "capability") and "IDL" / "ENVI" consistently
+- Every parameter gets a `.describe()` that states what it is, its format (absolute path, JSON string, and so on), its default if optional, and an example when the format is not obvious
+- Only say what the tool actually does. State return values and side effects (opens ENVI, replaces a list, fails if a file exists) and don't mention options that are not exposed
+- Keep wording consistent with the instruction files in `resources/agents/instructions`. When you add or rename a tool or parameter, update `idl.instructions.md` / `envi.instructions.md` and any skill in `resources/agents/skills` that references it, plus the tests in `apps/test/client/src/tests/mcp/tools`
 
 ## Getting Started
 
@@ -208,77 +235,7 @@ export function RegisterMCPTool_MyMCPTool(
 
 Only follow this section if the MCP tool uses ENVI or IDL.
 
-9. Create the boilerplate tool runner following the pattern "run-mcp-tool-my-mcp-tool.ts" (for a tool named "My MCP Tool")
-
-If an ENVI tool, add it to: "libs\vscode\mcp\src\lib\tools\envi"
-
-If an IDL tool, add it to: "libs\vscode\mcp\src\lib\tools\idl"
-
-10. Populate a boilerplate with this text:
-
-```typescript
-import { IDL_TRANSLATION } from '@idl/translation';
-import {
-  MCPTool_MyMCPTool,
-  MCPToolParams,
-  MCPToolResponse,
-} from '@idl/types/mcp';
-import { StartIDL } from '@idl/vscode/debug';
-
-import { MCPEvaluateENVICommand } from '../../helpers/mcp-evaluate-envi-command';
-import { MCPVerifyIDLVersion } from '../../helpers/mcp-verify-idl-version';
-import { VSCodeSendMCPNotification } from '../../helpers/vscode-send-mcp-notification';
-import { MCPSerializeJSON } from '../../helpers/mcp-serialize-json';
-
-/**
- * Run IDL/ENVI for MyMCPTool
- */
-export async function RunMCPTool_MyMCPTool(
-  id: string,
-  params: MCPToolParams<MCPTool_MyMCPTool>
-): Promise<MCPToolResponse<MCPTool_MyMCPTool>> {
-  /**
-   * Start IDL
-   */
-  const started = await StartIDL(false);
-
-  // return if unable to start IDL
-  if (!started.started) {
-    return { success: false, err: started.reason };
-  }
-
-  // verify version
-  if (!MCPVerifyIDLVersion()) {
-    return {
-      success: false,
-      err: IDL_TRANSLATION.mcp.errors.badIDLVersion,
-    };
-  }
-
-  VSCodeSendMCPNotification(id, { message: 'Running command' });
-
-  /**
-   * @TODO add logic
-   */
-
-  // start ENVI/make sure it is started
-  const start = await MCPEvaluateENVICommand(`print, '${MCPSerializeJSON(params)}'`);
-
-  return {
-    success: start.succeeded,
-    err: start.error,
-    idlOutput: start.idlOutput,
-  };
-}
-```
-
-11. Update the MCP tool callback lookup in "libs\vscode\mcp\src\lib\run-mcp-tool-message-handler.ts"
-
-Add new extry to the variable "MCP_TOOL_LOOKUP"
-
-### Tool Reusability
-
-If the IDL or ENVI MCP tool does not explicitly require VSCode, then its core logic should be added to a re-usable library.
+9. Create the tool runner following the pattern "run-mcp-tool-my-mcp-tool.ts" (for a tool named "My MCP Tool"). Runners are independent of VS Code and work with any `IIDLMCPExecutionBackend`.
 
 Here's the libraries for each:
 
@@ -334,7 +291,7 @@ export async function RunMCPTool_MyMCPTool(
 
 Add the new export to the library's `src/index.ts` barrel file.
 
-In the `runMCPTool` method for these files, add a new entry that calls the function created above:
+10. In the `runMCPTool` method for these files, add a new entry that calls the function created above:
 
 - `libs\mcp\idl-machine\src\lib\idl-machine-execution-backend.ts`
 - `libs\vscode\mcp\src\lib\tools\vscode-mcp-execution-backend.ts`

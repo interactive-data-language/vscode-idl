@@ -29,9 +29,9 @@ function CleanText(text: string): string {
  * control characters. Mutates nodes in place.
  *
  * Text properties sanitized:
- * - node.display_name
+ * - node.displayName
  * - node.comment
- * - node.parameters[].display_name (for inputparameters nodes)
+ * - node.parameters[].displayName (for inputparameters nodes)
  * - node.parameters[].description (for inputparameters nodes)
  *
  * This prevents issues with special characters in the generated ENVI Modeler
@@ -41,8 +41,8 @@ function CleanText(text: string): string {
 export function SanitizeNodeText(nodes: ENVIModelerNode[]): void {
   for (const node of nodes) {
     // Sanitize node-level text properties
-    if (node.display_name !== undefined) {
-      node.display_name = CleanText(node.display_name);
+    if (node.displayName !== undefined) {
+      node.displayName = CleanText(node.displayName);
     }
     if (node.comment !== undefined) {
       node.comment = CleanText(node.comment);
@@ -51,8 +51,8 @@ export function SanitizeNodeText(nodes: ENVIModelerNode[]): void {
     // Sanitize inputparameters text properties
     if (node.parameters !== undefined) {
       for (const param of node.parameters) {
-        if (param.display_name !== undefined) {
-          param.display_name = CleanText(param.display_name);
+        if (param.displayName !== undefined) {
+          param.displayName = CleanText(param.displayName);
         }
         if (param.description !== undefined) {
           param.description = CleanText(param.description);

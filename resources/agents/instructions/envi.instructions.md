@@ -51,13 +51,13 @@ It is CRITICAL because many multi-file formats require a special file to be open
 
 Here's the steps to follow any time you need to select a dataset:
 
-1. Search for files
+1. Search for files with "search-for-files"
 
 2. Cross-reference found files with the relevant resource above
 
 3. Decide which file to open:
 
-- If a root-level metadata file is found, ONLY open that. Do NOT also open other files related to the dataset. Instead, the query tool will return all available datasets and you can use the dataset_index property to extract individual items.
+- If a root-level metadata file is found, ONLY open that. Do NOT also open other files related to the dataset. Instead, "query-dataset-with-envi" will return all available datasets and you can use the dataset_index property on the raster to extract individual items.
 
 - ONLY WHEN NO ROOT METADATA FILE IS FOUND, then you can open/query any files
 
@@ -77,10 +77,29 @@ Use these tools to find additional instructions for how to complete overall proc
 - "list-envi-tools" Lists what tools are available. **CRITICAL** read the whole list to best help users.
 - "list-envi-tool-workflows" Lists, by description, combinations of ENVI Tools to solve specific problems. Use this as reference material to help solve ENVI problems.
 - "get-envi-tool-workflow" Get a tool workflow from previous step
+- "save-envi-tool-workflow" Saves a reusable ENVI Tool Workflow (markdown) for future sessions. Retrieve the "save-envi-tool-workflow" skill with "get-skill" first.
 - "query-dataset-with-envi" Learn about a dataset to gain context and answer questions for users
 - "get-envi-tool-parameters" Learn what parameters are available for a tool, what it returns, and full documentation.
 - "run-envi-tool" Runs a tool using the parameters retrieved.
-- "create-envi-modeler-workflow" Creates an ENVI Modeler workflow file (.model) from nodes and edges. Pure file generation, does not require ENVI runtime.
+- "open-datasets-in-envi" Opens and displays rasters, raster series, or vectors in ENVI
+- "take-envi-screenshot" Captures the current ENVI display as an image
+- "create-envi-modeler-workflow" Creates an ENVI Modeler workflow file (.model) from nodes and edges, then opens it in ENVI.
+- "control-idl-and-envi-session" Starts, stops, or restarts IDL and ENVI. ENVI starts automatically when you run ENVI tools, so this is only needed to explicitly manage the session.
+
+**Running ENVI Tools**
+
+For image processing, remote sensing, or spectral questions, ENVI Tools are run in this order:
+
+1. "list-envi-tools" - Discover the available ENVI Tools (names and descriptions). Optionally check "list-envi-tool-workflows" and "get-envi-tool-workflow" for combinations of ENVI Tools that solve the problem.
+2. "get-envi-tool-parameters" - Call with the name of one ENVI Tool to get the parameter schema.
+3. "run-envi-tool" - Run the ENVI Tool with JSON parameters that match the schema.
+
+RULES:
+
+- If you have not loaded an ENVI skill, retrieve "envi-image-analysis" with "get-skill" before running any of these tools.
+- Call "list-envi-tools" first when you need to check which ENVI Tools are available.
+- Call "get-envi-tool-parameters" before running an ENVI Tool so you know what inputs are required.
+- Do not guess parameters - retrieve the schema first.
 
 ## Interpreting Errors
 
