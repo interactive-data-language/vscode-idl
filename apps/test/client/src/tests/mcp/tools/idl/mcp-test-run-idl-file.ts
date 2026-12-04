@@ -23,7 +23,7 @@ export const RunMCPTestRunIDLFile: RunnerFunction = async (init) => {
    * Run a file that works correctly
    */
   const resSuccess = await CallMCPTool(MCP_TOOL_LOOKUP.RUN_IDL_FILE, {
-    uri: GetExtensionPath(
+    filePath: GetExtensionPath(
       'apps/test/idl/client-e2e/copilot/mcp/idl-file-runs-fine.pro',
     ),
   });
@@ -48,7 +48,7 @@ export const RunMCPTestRunIDLFile: RunnerFunction = async (init) => {
    * Run a file that has a runtime error
    */
   const resRuntimeErr = await CallMCPTool(MCP_TOOL_LOOKUP.RUN_IDL_FILE, {
-    uri: GetExtensionPath(
+    filePath: GetExtensionPath(
       'apps/test/idl/client-e2e/copilot/mcp/idl-file-runtime-error.pro',
     ),
   });
@@ -73,7 +73,7 @@ export const RunMCPTestRunIDLFile: RunnerFunction = async (init) => {
    * Run a file with syntax errors
    */
   const resSyntaxErr = await CallMCPTool(MCP_TOOL_LOOKUP.RUN_IDL_FILE, {
-    uri: GetExtensionPath(
+    filePath: GetExtensionPath(
       'apps/test/idl/client-e2e/copilot/mcp/idl-file-syntax-error.pro',
     ),
   });

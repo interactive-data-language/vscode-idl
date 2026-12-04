@@ -30,7 +30,7 @@ export function RegisterMCPTool_ControlIDLDebugger(server: MCPServer) {
             'step-out',
           ])
           .describe('The debugger action to perform.'),
-        file: z
+        filePath: z
           .string()
           .optional()
           .describe(
@@ -45,11 +45,11 @@ export function RegisterMCPTool_ControlIDLDebugger(server: MCPServer) {
           ),
       },
     },
-    async (id, { action, file, line }) => {
+    async (id, { action, filePath, line }) => {
       const resp = await server.sendIDLRequest(
         id,
         MCP_TOOL_LOOKUP.CONTROL_IDL_DEBUGGER,
-        { action, file, line },
+        { action, filePath, line },
       );
 
       return {

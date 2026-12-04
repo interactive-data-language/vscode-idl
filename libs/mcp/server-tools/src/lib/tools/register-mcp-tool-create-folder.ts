@@ -16,34 +16,34 @@ export function RegisterMCPTool_CreateFolder(server: MCPServer) {
       description:
         'Creates a folder at the specified fully qualified path recursively.',
       inputSchema: {
-        folder: z
+        folderPath: z
           .string()
           .describe('The fully qualified path of the folder to create'),
       },
     },
-    async (id, { folder }) => {
+    async (id, { folderPath }) => {
       try {
-        if (existsSync(folder)) {
+        if (existsSync(folderPath)) {
           return {
             isError: false,
             content: [
               {
                 type: 'text',
-                text: `Folder already exists: ${folder}`,
+                text: `Folder already exists: ${folderPath}`,
               },
             ],
           };
         }
 
         // Recursively create the directories
-        mkdirSync(folder, { recursive: true });
+        mkdirSync(folderPath, { recursive: true });
 
         return {
           isError: false,
           content: [
             {
               type: 'text',
-              text: `Successfully created folder: ${folder}`,
+              text: `Successfully created folder: ${folderPath}`,
             },
           ],
         };

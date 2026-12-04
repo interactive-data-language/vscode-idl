@@ -37,10 +37,13 @@ export async function RunMCPTool_RunIDLFile(
   backend.resetErrorsByFile();
 
   // compile the file
-  const compileOutput = await backend.evaluate(`.compile -v '${params.uri}'`, {
-    silent: false,
-    echo: true,
-  });
+  const compileOutput = await backend.evaluate(
+    `.compile -v '${params.filePath}'`,
+    {
+      silent: false,
+      echo: true,
+    },
+  );
 
   // get syntax errors
   const errs = backend.getErrorsByFile();

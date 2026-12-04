@@ -16,7 +16,7 @@ export const RunMCPTestSearchForFiles_FailRight: RunnerFunction = async (
 
   // Call a tool
   const basicSearch = await CallMCPTool(MCP_TOOL_LOOKUP.SEARCH_FOR_FILES, {
-    folder: `${basicDir}/your-father-smells-of-elderberries`,
+    folderPath: `${basicDir}/your-father-smells-of-elderberries`,
     recursive: true,
   });
 

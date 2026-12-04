@@ -17,7 +17,7 @@ export function RegisterMCPTool_GetResource(server: MCPServer) {
       inputSchema: {
         names: z
           .array(z.string())
-          .describe('The names of the resource to fetch'),
+          .describe('The names of the resources to fetch'),
       },
     },
     async (id, { names }) => {

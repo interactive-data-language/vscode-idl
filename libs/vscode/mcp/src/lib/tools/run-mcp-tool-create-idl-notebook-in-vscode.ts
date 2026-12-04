@@ -26,7 +26,7 @@ export async function RunMCPTool_CreateIDLNotebookInVSCode(
   }
 
   // open the notebook in vscode
-  await OpenNotebookInVSCode(params.uri, true, true);
+  await OpenNotebookInVSCode(params.filePath, true, true);
 
   // format the notebook
   await vscode.commands.executeCommand(VSCODE_COMMANDS.FORMAT_NOTEBOOK);

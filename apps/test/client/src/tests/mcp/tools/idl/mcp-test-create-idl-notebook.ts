@@ -25,7 +25,7 @@ export const RunMCPTestCreateIDLNotebook: RunnerFunction = async (init) => {
    * Run code that completes
    */
   const result = await CallMCPTool(MCP_TOOL_LOOKUP.CREATE_IDL_NOTEBOOK, {
-    uri: nbUri,
+    filePath: nbUri,
     cells: [
       {
         type: 'markdown',

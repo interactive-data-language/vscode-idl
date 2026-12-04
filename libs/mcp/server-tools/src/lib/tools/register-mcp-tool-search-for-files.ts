@@ -16,13 +16,11 @@ export function RegisterMCPTool_SearchForFiles(server: MCPServer) {
         IDL_TRANSLATION.mcp.tools.displayNames[
           MCP_TOOL_LOOKUP.SEARCH_FOR_FILES
         ],
-      description: `Searches a location for files. By default reads a folder and returns all files in a location. You can optionally specify file extensions to search for`,
+      description: `Searches a folder for files. By default reads a folder and returns all files in it. You can optionally specify file extensions to search for.`,
       inputSchema: {
-        folder: z
+        folderPath: z
           .string()
-          .describe(
-            'The fully qualified path to a location to search for files',
-          ),
+          .describe('The fully qualified path to a folder to search for files'),
         extensions: z
           .array(z.string())
           .default(['*'])
@@ -32,16 +30,14 @@ export function RegisterMCPTool_SearchForFiles(server: MCPServer) {
         recursive: z
           .boolean()
           .default(true)
-          .describe(
-            'Do we recursively search? Default is to search recursively.',
-          ),
+          .describe('Set to true to search sub-folders. Default is true.'),
       },
     },
-    async (id, { folder, extensions, recursive }) => {
+    async (id, { folderPath, extensions, recursive }) => {
       /**
        * Make sure folder exists
        */
-      if (!existsSync(folder)) {
+      if (!existsSync(folderPath)) {
         return {
           isError: true,
           content: [
@@ -66,7 +62,7 @@ export function RegisterMCPTool_SearchForFiles(server: MCPServer) {
 
       /** Create search parameters */
       const folders: IFolderRecursion = {};
-      folders[folder] = recursive;
+      folders[folderPath] = recursive;
 
       // search for each extension
       for (let i = 0; i < useExtensions.length; i++) {

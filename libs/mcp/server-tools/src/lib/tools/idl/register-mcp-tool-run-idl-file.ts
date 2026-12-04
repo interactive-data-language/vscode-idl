@@ -16,19 +16,19 @@ export function RegisterMCPTool_RunIDLFile(server: MCPServer) {
         IDL_TRANSLATION.mcp.tools.displayNames[MCP_TOOL_LOOKUP.RUN_IDL_FILE],
       description: RUN_IDL_FILE_DESCRIPTION,
       inputSchema: {
-        uri: z
+        filePath: z
           .string()
           .describe(
             'The fully-qualified path to a file on disk that contains IDL code that should run.',
           ),
       },
     },
-    async (id, { uri }) => {
+    async (id, { filePath }) => {
       const resp = await server.sendIDLRequest(
         id,
         MCP_TOOL_LOOKUP.RUN_IDL_FILE,
         {
-          uri,
+          filePath,
         },
       );
 

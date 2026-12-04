@@ -18,15 +18,15 @@ export async function RunMCPTool_GetIDLState(
 
   switch (params.action) {
     case 'get-coverage': {
-      if (!params.file) {
+      if (!params.filePath) {
         return {
           success: false,
-          result: { err: 'get-coverage requires a "file" parameter.' },
+          result: { err: 'get-coverage requires a "filePath" parameter.' },
         };
       }
       return {
         success: true,
-        result: await backend.getCodeCoverage(params.file),
+        result: await backend.getCodeCoverage(params.filePath),
       };
     }
 

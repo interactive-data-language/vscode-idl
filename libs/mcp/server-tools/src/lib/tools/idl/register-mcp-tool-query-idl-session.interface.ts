@@ -1,5 +1,5 @@
 export const QUERY_IDL_SESSION_DESCRIPTION = `
-This tool runs one or more single-line IDL statements and returns the output for all commands.
+This tool runs one or more IDL statements, each on a single line, and returns the output for all commands.
 
 Use this when you need to inspect IDL (variables, system info, help output, etc.) without cluttering the user's terminal.
 
@@ -12,12 +12,12 @@ Examples of good uses:
 - Inspecting data: "help, myArray"
 
 Multiple commands (separated with new line character):
-- "help, /brief\nprint, !version
-- "help, myVar\nprint, myVar
+- "help, /brief\nprint, !version"
+- "help, myVar\nprint, myVar"
 
 What is not allowed:
 - Commands separated with "&" (use new-line instead)
-- Use of IDL's spawn command 
+- Use of IDL's spawn command
 - Routines that manipulate the file system
 - Loading/linking 3rd party libraries
 - Use of IDL's "execute()" function`;

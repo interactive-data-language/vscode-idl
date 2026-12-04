@@ -2,8 +2,8 @@ export const CONTROL_IDL_DEBUGGER_DESCRIPTION = `
 Controls the IDL debugger session — set/clear breakpoints and step through code.
 
 Actions:
-- "set-breakpoint": Set a breakpoint at a specific file and line. Requires "file" and "line" params.
-- "clear-breakpoint": Remove a breakpoint at a specific file and line. Requires "file" and "line" params.
+- "set-breakpoint": Set a breakpoint at a specific file and line. Requires "filePath" and "line" params.
+- "clear-breakpoint": Remove a breakpoint at a specific file and line. Requires "filePath" and "line" params.
 - "clear-all-breakpoints": Remove all breakpoints.
 - "list-breakpoints": List all currently set breakpoints.
 - "continue": Resume execution after stopping at a breakpoint.

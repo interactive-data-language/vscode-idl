@@ -17,7 +17,7 @@ export const RunMCPTestCreateFolder: RunnerFunction = async () => {
   try {
     // Try to create the folder first time
     const result = await CallMCPTool(MCP_TOOL_LOOKUP.CREATE_FOLDER, {
-      folder: targetFolder,
+      folderPath: targetFolder,
     });
 
     // Expecting success
@@ -26,7 +26,7 @@ export const RunMCPTestCreateFolder: RunnerFunction = async () => {
 
     // Try to create it again (should error since it exists now)
     const secondResult = await CallMCPTool(MCP_TOOL_LOOKUP.CREATE_FOLDER, {
-      folder: targetFolder,
+      folderPath: targetFolder,
     });
 
     // Expecting error

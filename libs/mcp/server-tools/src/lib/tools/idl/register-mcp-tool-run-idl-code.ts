@@ -19,7 +19,7 @@ export function RegisterMCPTool_RunIDLCode(server: MCPServer) {
         code: z
           .string()
           .describe(
-            "The IDL code that should be executed. The code will always run with IDL's `idl2` compile option set and, if needed, will have an \"end\" statement appended to the code before it runs. If there is a file that should run, then the syntax to execute should follow the form:\n\n```idl\n.compile'C:\\path-to-file\\my_file.pro'",
+            `The IDL code that should be executed. The code will always run with IDL's \`idl2\` compile option set and, if needed, will have an "end" statement appended to the code before it runs. To run a file on disk, use the tool "${MCP_TOOL_LOOKUP.RUN_IDL_FILE}".`,
           ),
       },
     },

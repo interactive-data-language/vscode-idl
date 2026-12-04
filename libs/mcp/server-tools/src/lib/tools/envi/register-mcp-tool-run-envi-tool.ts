@@ -26,16 +26,18 @@ export function RegisterMCPTool_RunENVITool(
     {
       title:
         IDL_TRANSLATION.mcp.tools.displayNames[MCP_TOOL_LOOKUP.RUN_ENVI_TOOL],
-      description: `Runs an ENVI Tool given the input parameters The input parameters should *ALWAYS* match the schema from the tool "${MCP_TOOL_LOOKUP.LIST_ENVI_TOOLS}". Here's the process to get the input parameters:\n\n ${ENVI_TOOL_INSTRUCTIONS}`,
+      description: `Runs an ENVI Tool with the provided input parameters. The input parameters should *ALWAYS* match the schema returned by the tool "${MCP_TOOL_LOOKUP.GET_ENVI_TOOL_PARAMETERS}". Here's the process to get the input parameters:\n\n ${ENVI_TOOL_INSTRUCTIONS}`,
       inputSchema: {
         toolName: z
           .string()
-          .describe('Specify the name of the ENVI Task that will run'),
+          .describe(
+            `The name of the ENVI Tool to run. Must come from the tool "${MCP_TOOL_LOOKUP.LIST_ENVI_TOOLS}".`,
+          ),
         inputParameters: z
           .object({})
           .catchall(z.any())
           .describe(
-            `Specify a JSON object containing the task parameters that matches the JSON schema returned from the tool "${MCP_TOOL_LOOKUP.LIST_ENVI_TOOLS}"`,
+            `A JSON object containing the ENVI Tool parameters that matches the JSON schema returned from the tool "${MCP_TOOL_LOOKUP.GET_ENVI_TOOL_PARAMETERS}".`,
           ),
         interactive: z
           .boolean()

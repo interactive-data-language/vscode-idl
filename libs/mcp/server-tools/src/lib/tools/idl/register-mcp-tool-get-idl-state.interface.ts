@@ -7,4 +7,4 @@ Actions:
 - "get-stack": Current call stack (traceback).
 - "get-output": Raw captured output from the IDL process.
 - "get-errors": Syntax errors tracked by file.
-- "get-coverage": Code coverage for a file. Requires "file" param.`;
+- "get-coverage": Code coverage for a file. Requires "filePath" param.`;

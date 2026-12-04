@@ -18,12 +18,12 @@ export async function RunMCPTool_CreateIDLNotebook(
 ): Promise<MCPToolResponse<MCPTool_CreateIDLNotebook>> {
   const nbAsBytes = await CreateNewIDLNotebook(params);
 
-  const dir = dirname(params.uri);
+  const dir = dirname(params.filePath);
   if (!existsSync(dir)) {
     mkdirSync(dir, { recursive: true });
   }
 
-  writeFileSync(params.uri, nbAsBytes);
+  writeFileSync(params.filePath, nbAsBytes);
 
   return { success: true, result: 'Created IDL notebook' };
 }

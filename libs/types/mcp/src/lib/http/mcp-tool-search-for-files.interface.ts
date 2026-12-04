@@ -10,7 +10,7 @@ export interface MCPToolParams_SearchForFiles {
   /** File extensions to look for */
   extensions?: string[];
   /** Folder to search */
-  folder: string;
+  folderPath: string;
   /** Recursively search for files or not */
   recursive: boolean;
 }

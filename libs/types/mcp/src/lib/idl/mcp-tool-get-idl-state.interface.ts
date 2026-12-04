@@ -16,7 +16,7 @@ export type GetIDLStateAction =
 export interface MCPToolParams_GetIDLState {
   action: GetIDLStateAction;
   // File path required for get-coverage
-  file?: string;
+  filePath?: string;
   // defaults to current frame (0)
   frameId?: number;
 }

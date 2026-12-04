@@ -27,11 +27,13 @@ export function RegisterMCPTool_GetENVIToolParameters(
         IDL_TRANSLATION.mcp.tools.displayNames[
           MCP_TOOL_LOOKUP.GET_ENVI_TOOL_PARAMETERS
         ],
-      description: `Returns the parameters required to run an ENVI Tool. This should *ALWAYS* be used before ${MCP_TOOL_LOOKUP.RUN_ENVI_TOOL}. Here's the process to use these input parameters:\n\n ${ENVI_TOOL_INSTRUCTIONS}`,
+      description: `Returns the input and output parameter schemas, and any additional notes, for one ENVI Tool. This should *ALWAYS* be used before "${MCP_TOOL_LOOKUP.RUN_ENVI_TOOL}". Here's the process to use these input parameters:\n\n ${ENVI_TOOL_INSTRUCTIONS}`,
       inputSchema: {
         toolName: z
           .string()
-          .describe('Specify an ENVI Task to return the parameter schema for'),
+          .describe(
+            `The name of one ENVI Tool to return the parameter schema for. Must come from the tool "${MCP_TOOL_LOOKUP.LIST_ENVI_TOOLS}".`,
+          ),
       },
     },
     async (id, { toolName }) => {

@@ -67,14 +67,16 @@ You have access to comprehensive IDL resources via MCP tools provided by the IDL
 - `search-resources` - Search for additional documentation, tutorials, and guides
 - `list-all-resources` - Discover available IDL tutorials and helpful content (tutorial resources are prefixed with `tutorial-`)
 - `get-resource` - Fetch specific items by name
-- `list-skills` - List available skills and tutorials
+- `list-skills` - List available skills
 - `get-skill` - Retrieve workflow guidance, tutorials, and best practices
 
-**Execute code:**
+**Execute code and work with files:**
 
-- Use `control-idl-and-envi-session` to start an IDL session
-- Use `run-idl-code` to run code and verify solutions
+- IDL starts automatically when you run code; use `control-idl-and-envi-session` only to explicitly start, stop, or restart IDL
+- Use `run-idl-code` to run a string of code and verify solutions
+- Use `run-idl-file` to run an existing `.pro` file (it needs a main-level program)
 - Use `create-idl-notebook` to create `.idlnb` files
+- Use `search-for-files` to find files in a folder and `create-folder` to create folders
 
 **Inspect, change, and debug IDL state (no console output to user):**
 
@@ -85,7 +87,7 @@ You have access to comprehensive IDL resources via MCP tools provided by the IDL
   - `get-stack` — current call stack (traceback)
   - `get-output` — raw captured output from the IDL process
   - `get-errors` — syntax errors tracked by file
-  - `get-coverage` — code coverage for a file (requires `file` param)
+  - `get-coverage` — code coverage for a file (requires `filePath` param)
 - Use `control-idl-debugger` to control the IDL debugger:
   - `set-breakpoint` / `clear-breakpoint` / `clear-all-breakpoints` / `list-breakpoints`
   - `continue` / `step-in` / `step-over` / `step-out`
@@ -100,7 +102,7 @@ You have access to comprehensive IDL resources via MCP tools provided by the IDL
    - Use `search-resources` to find relevant documentation, tutorials, and guides
    - Use `list-all-resources` to discover available IDL tutorials and `get-resource` to retrieve them
 3. **Answer questions and generate IDL code** based on the documentation you retrieved, following documented patterns and best practices
-4. **Optionally execute code** with `control-idl-and-envi-session` and `run-idl-code` to verify the solution works
+4. **Optionally execute code** with `run-idl-code` or `run-idl-file` to verify the solution works
 5. **Offer additional routines** that may help accomplish the user's goal based on what you learned from the resources
 
 ## Accessing Embedded Python

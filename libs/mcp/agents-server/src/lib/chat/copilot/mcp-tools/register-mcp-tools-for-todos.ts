@@ -26,11 +26,11 @@ export const TODO_TOOL_NAMES = new Set([
 export function RegisterMCPToolsForToDos(todos: TodoItem[]): Tool<any>[] {
   const todoCreate = defineTool('todo-create', {
     description:
-      'Add a new to-do item to the task list. Call this once at the start of a multi-step workflow. Returns the full list.',
+      'Creates the to-do list, replacing any existing to-do items with the provided items. Call this once at the start of a multi-step workflow. Returns the full list.',
     parameters: z.object({
       items: z
         .array(z.string())
-        .describe('Short description of the to-do items to track.'),
+        .describe('Short descriptions of the to-do items to track.'),
     }),
     skipPermission: true,
     handler: async ({ items }) => {
