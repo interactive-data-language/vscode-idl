@@ -20,11 +20,11 @@ export const RunMCPTestWorkflowStaticInput: RunnerFunction = async (_init) => {
     {
       id: 'input_params',
       type: 'inputparameters',
-      display_name: 'Input Parameters',
+      displayName: 'Input Parameters',
       parameters: [
         {
           name: 'input_raster',
-          display_name: 'NBR Difference Raster',
+          displayName: 'NBR Difference Raster',
           description:
             'Difference between pre-fire and post-fire Normalized Burn Ratio',
           type: 'ENVIRaster',
@@ -35,33 +35,33 @@ export const RunMCPTestWorkflowStaticInput: RunnerFunction = async (_init) => {
     {
       id: 'threshold',
       type: 'task',
-      display_name: 'Detect Decrease Only',
-      task_name: 'ChangeThresholdClassification',
-      static_input: { increase_threshold: 100, decrease_threshold: -0.1 },
+      displayName: 'Detect Decrease Only',
+      taskName: 'ChangeThresholdClassification',
+      staticInput: { increase_threshold: 100, decrease_threshold: -0.1 },
       comment: 'Step 1: Automatic thresholding for decrease only',
     },
     {
       id: 'sieve',
       type: 'task',
-      display_name: 'Remove Small Clumps',
-      task_name: 'ClassificationSieving',
-      static_input: { minimum_size: 500 },
+      displayName: 'Remove Small Clumps',
+      taskName: 'ClassificationSieving',
+      staticInput: { minimum_size: 500 },
       comment: 'Step 2: Remove clumps ≤500 pixels',
     },
     {
       id: 'to_shapefile',
       type: 'task',
-      display_name: 'Export Decrease Class',
-      task_name: 'ClassificationToShapefile',
-      static_input: { export_classes: ['Decrease'] },
+      displayName: 'Export Decrease Class',
+      taskName: 'ClassificationToShapefile',
+      staticInput: { export_classes: ['Decrease'] },
       comment: 'Step 4: Generate shapefile for Decrease class only',
     },
     {
       id: 'reproject',
       type: 'task',
-      display_name: 'Reproject to Web Mercator',
-      task_name: 'ReprojectVector',
-      static_input: {
+      displayName: 'Reproject to Web Mercator',
+      taskName: 'ReprojectVector',
+      staticInput: {
         coord_sys: { factory: 'CoordSys', coord_sys_code: 3857 },
       },
       comment: 'Step 5: Reproject to EPSG:3857',
@@ -69,65 +69,65 @@ export const RunMCPTestWorkflowStaticInput: RunnerFunction = async (_init) => {
     {
       id: 'smooth',
       type: 'task',
-      display_name: 'Smooth Boundaries',
-      task_name: 'SmoothVector',
-      static_input: { smooth_factor: 15 },
+      displayName: 'Smooth Boundaries',
+      taskName: 'SmoothVector',
+      staticInput: { smooth_factor: 15 },
       comment: 'Step 6: Reduce complexity with factor 15',
     },
     {
       id: 'output_params',
       type: 'outputparameters',
-      display_name: 'Final Outputs',
+      displayName: 'Final Outputs',
     },
     {
       id: 'view_shapefile',
       type: 'view',
-      display_name: 'Display Result',
+      displayName: 'Display Result',
     },
   ];
 
   const edges = [
     {
       from: 'input_params',
-      from_parameters: ['input_raster'],
+      fromParameters: ['input_raster'],
       to: 'threshold',
-      to_parameters: ['input_raster'],
+      toParameters: ['input_raster'],
     },
     {
       from: 'threshold',
-      from_parameters: ['output_raster'],
+      fromParameters: ['output_raster'],
       to: 'sieve',
-      to_parameters: ['input_raster'],
+      toParameters: ['input_raster'],
     },
     {
       from: 'sieve',
-      from_parameters: ['OUTPUT_RASTER'],
+      fromParameters: ['OUTPUT_RASTER'],
       to: 'to_shapefile',
-      to_parameters: ['input_raster'],
+      toParameters: ['input_raster'],
     },
     {
       from: 'to_shapefile',
-      from_parameters: ['output_vector'],
+      fromParameters: ['output_vector'],
       to: 'reproject',
-      to_parameters: ['input_vector'],
+      toParameters: ['input_vector'],
     },
     {
       from: 'reproject',
-      from_parameters: ['output_vector'],
+      fromParameters: ['output_vector'],
       to: 'smooth',
-      to_parameters: ['input_vector'],
+      toParameters: ['input_vector'],
     },
     {
       from: 'smooth',
-      from_parameters: ['output_vector'],
+      fromParameters: ['output_vector'],
       to: 'output_params',
-      to_parameters: [''],
+      toParameters: [''],
     },
     {
       from: 'smooth',
-      from_parameters: ['output_vector'],
+      fromParameters: ['output_vector'],
       to: 'view_shapefile',
-      to_parameters: ['input_vector'],
+      toParameters: ['input_vector'],
     },
   ];
 
@@ -138,7 +138,7 @@ export const RunMCPTestWorkflowStaticInput: RunnerFunction = async (_init) => {
     {
       nodes,
       edges,
-      output_path: outputPath,
+      filePath: outputPath,
     },
   );
 

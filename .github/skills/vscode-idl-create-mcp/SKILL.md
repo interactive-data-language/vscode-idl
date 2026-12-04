@@ -16,7 +16,7 @@ Follow these when defining the tool name, parameters (both the zod schema and th
 
 **Parameter names**
 
-- camelCase for every parameter (`filePath`, `folderPath`, `automaticZoom`). No snake_case, and don't prefix with the tool name. Exception: the ENVI Modeler tool still uses snake_case (`output_path`, `task_name`, and so on) and is pending a rename, so do not copy it
+- camelCase for every parameter (`filePath`, `folderPath`, `automaticZoom`). No snake_case, and don't prefix with the tool name
 - Paths on disk: `filePath` for a file and `folderPath` for a folder. Do not use `uri`, `file`, `folder`, or `path`, because they are ambiguous and can be confused with URIs
 - When a tool takes several of the same kind of thing, use a plural noun (`datasets`)
 - The name of the thing a tool creates or saves is `name` (not `workflowName`, `toolName`, and so on). Use the more specific name only to refer to a different tool or item

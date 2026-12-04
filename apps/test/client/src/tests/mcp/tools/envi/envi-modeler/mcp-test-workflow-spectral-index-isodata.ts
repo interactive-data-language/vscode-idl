@@ -25,19 +25,19 @@ export const RunMCPTestWorkflowSpectralIndexIsodata: RunnerFunction = async (
       parameters: [
         {
           name: 'raster1',
-          display_name: 'Raster 1',
+          displayName: 'Raster 1',
           description: 'First input raster for spectral index computation',
           type: 'ENVIRaster',
         },
         {
           name: 'raster2',
-          display_name: 'Raster 2',
+          displayName: 'Raster 2',
           description: 'Second input raster for spectral index computation',
           type: 'ENVIRaster',
         },
         {
           name: 'raster3',
-          display_name: 'Raster 3',
+          displayName: 'Raster 3',
           description: 'Third input raster for spectral index computation',
           type: 'ENVIRaster',
         },
@@ -46,8 +46,8 @@ export const RunMCPTestWorkflowSpectralIndexIsodata: RunnerFunction = async (
     {
       id: 'si1',
       type: 'task',
-      task_name: 'SpectralIndex',
-      static_input: {
+      taskName: 'SpectralIndex',
+      staticInput: {
         index: 'Normalized Difference Vegetation Index',
       },
       comment: 'Compute NDVI for Raster 1',
@@ -55,8 +55,8 @@ export const RunMCPTestWorkflowSpectralIndexIsodata: RunnerFunction = async (
     {
       id: 'si2',
       type: 'task',
-      task_name: 'SpectralIndex',
-      static_input: {
+      taskName: 'SpectralIndex',
+      staticInput: {
         index: 'Normalized Difference Vegetation Index',
       },
       comment: 'Compute NDVI for Raster 2',
@@ -64,8 +64,8 @@ export const RunMCPTestWorkflowSpectralIndexIsodata: RunnerFunction = async (
     {
       id: 'si3',
       type: 'task',
-      task_name: 'SpectralIndex',
-      static_input: {
+      taskName: 'SpectralIndex',
+      staticInput: {
         index: 'Normalized Difference Vegetation Index',
       },
       comment: 'Compute NDVI for Raster 3',
@@ -73,14 +73,14 @@ export const RunMCPTestWorkflowSpectralIndexIsodata: RunnerFunction = async (
     {
       id: 'layerstack',
       type: 'task',
-      task_name: 'BuildLayerStack',
+      taskName: 'BuildLayerStack',
       comment:
         'Stack all three spectral index rasters into a single multi-band image',
     },
     {
       id: 'isodata',
       type: 'task',
-      task_name: 'ISODATAClassification',
+      taskName: 'ISODATAClassification',
       comment: 'Unsupervised classification of the stacked spectral indices',
     },
     {
@@ -96,57 +96,57 @@ export const RunMCPTestWorkflowSpectralIndexIsodata: RunnerFunction = async (
   const edges = [
     {
       from: 'inputs',
-      from_parameters: ['raster1'],
+      fromParameters: ['raster1'],
       to: 'si1',
-      to_parameters: ['input_raster'],
+      toParameters: ['input_raster'],
     },
     {
       from: 'inputs',
-      from_parameters: ['raster2'],
+      fromParameters: ['raster2'],
       to: 'si2',
-      to_parameters: ['input_raster'],
+      toParameters: ['input_raster'],
     },
     {
       from: 'inputs',
-      from_parameters: ['raster3'],
+      fromParameters: ['raster3'],
       to: 'si3',
-      to_parameters: ['input_raster'],
+      toParameters: ['input_raster'],
     },
     {
       from: 'si1',
-      from_parameters: ['output_raster'],
+      fromParameters: ['output_raster'],
       to: 'layerstack',
-      to_parameters: ['input_rasters'],
+      toParameters: ['input_rasters'],
     },
     {
       from: 'si2',
-      from_parameters: ['output_raster'],
+      fromParameters: ['output_raster'],
       to: 'layerstack',
-      to_parameters: ['input_rasters'],
+      toParameters: ['input_rasters'],
     },
     {
       from: 'si3',
-      from_parameters: ['output_raster'],
+      fromParameters: ['output_raster'],
       to: 'layerstack',
-      to_parameters: ['input_rasters'],
+      toParameters: ['input_rasters'],
     },
     {
       from: 'layerstack',
-      from_parameters: ['output_raster'],
+      fromParameters: ['output_raster'],
       to: 'isodata',
-      to_parameters: ['input_raster'],
+      toParameters: ['input_raster'],
     },
     {
       from: 'isodata',
-      from_parameters: ['output_raster'],
+      fromParameters: ['output_raster'],
       to: 'datamanager',
-      to_parameters: [''],
+      toParameters: [''],
     },
     {
       from: 'isodata',
-      from_parameters: ['output_raster'],
+      fromParameters: ['output_raster'],
       to: 'outputs',
-      to_parameters: [''],
+      toParameters: [''],
     },
   ];
 
@@ -160,7 +160,7 @@ export const RunMCPTestWorkflowSpectralIndexIsodata: RunnerFunction = async (
     {
       nodes,
       edges,
-      output_path: outputPath,
+      filePath: outputPath,
     },
   );
 

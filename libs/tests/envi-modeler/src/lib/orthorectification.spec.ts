@@ -48,13 +48,13 @@ describe(`[auto generated] Generic orthorectification workflow`, () => {
         parameters: [
           {
             name: 'input_raster',
-            display_name: 'Input Raster',
+            displayName: 'Input Raster',
             description: 'RPC-based raster to orthorectify',
             type: 'ENVIRaster',
           },
           {
             name: 'dem_raster',
-            display_name: 'DEM Raster',
+            displayName: 'DEM Raster',
             description: 'Digital elevation model for terrain correction',
             type: 'ENVIRaster',
           },
@@ -63,7 +63,7 @@ describe(`[auto generated] Generic orthorectification workflow`, () => {
       {
         id: 'ortho',
         type: 'task',
-        task_name: 'RPCOrthorectification',
+        taskName: 'RPCOrthorectification',
         comment:
           'Remove terrain-induced distortions using RPC metadata and DEM',
       },
@@ -77,21 +77,21 @@ describe(`[auto generated] Generic orthorectification workflow`, () => {
     const edges: ENVIModelerEdge[] = [
       {
         from: 'inputs',
-        from_parameters: ['input_raster'],
+        fromParameters: ['input_raster'],
         to: 'ortho',
-        to_parameters: ['input_raster'],
+        toParameters: ['input_raster'],
       },
       {
         from: 'inputs',
-        from_parameters: ['dem_raster'],
+        fromParameters: ['dem_raster'],
         to: 'ortho',
-        to_parameters: ['dem_raster'],
+        toParameters: ['dem_raster'],
       },
       {
         from: 'ortho',
-        from_parameters: ['output_raster'],
+        fromParameters: ['output_raster'],
         to: 'outputs',
-        to_parameters: [''],
+        toParameters: [''],
       },
     ];
 

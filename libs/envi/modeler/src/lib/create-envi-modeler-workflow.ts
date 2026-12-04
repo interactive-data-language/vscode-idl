@@ -61,9 +61,9 @@ export function CreateENVIModelerWorkflow(
   // Build edges array
   const modelEdges = injected.edges.map((edge) => ({
     from_node: idMap.get(edge.from) ?? edge.from,
-    from_parameters: edge.from_parameters.map((param) => param.toLowerCase()),
+    from_parameters: edge.fromParameters.map((param) => param.toLowerCase()),
     to_node: idMap.get(edge.to) ?? edge.to,
-    to_parameters: edge.to_parameters.map((param) => param.toLowerCase()),
+    to_parameters: edge.toParameters.map((param) => param.toLowerCase()),
   }));
 
   return {

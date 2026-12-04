@@ -37,7 +37,7 @@ CRITICAL: if any tool fails with an "ENVI Agent license" error, stop work altoge
    If matches exist, fetch them with `get-envi-tool-workflow`.
 3. For each task in the planned chain, call `get-envi-tool-parameters` and note:
    - Which output parameters feed the next task's input.
-   - Which parameters differ from their defaults (only those go into `static_input`).
+   - Which parameters differ from their defaults (only those go into `staticInput`).
    - Which parameters should be exposed to the user (go into `inputparameters` node).
 
 ### Step 3: Review with the user
@@ -55,7 +55,7 @@ CRITICAL: if any tool fails with an "ENVI Agent license" error, stop work altoge
 
 Use `create-envi-modeler-workflow` with:
 
-**output_path**: a fully-qualified path ending in `.model`. Must be unique: the tool fails if the file exists, so use a timestamp or unique identifier when creating multiple workflows.
+**filePath**: a fully-qualified path ending in `.model`. Must be unique: the tool fails if the file exists, so use a timestamp or unique identifier when creating multiple workflows.
 
 **nodes** — ordered left-to-right:
 
@@ -63,9 +63,9 @@ Use `create-envi-modeler-workflow` with:
    - Runtime parameters also include the locations of relevant output products
      Ex: If a raster is an output parameter, the URI/filepath for the location of the raster should be an input parameter. Same for others such as vectors, machine learning models, deep learning models, or output directories.
 2. One `task` node per ENVI Task, in processing order.
-   - `task_name`: exact name from `list-envi-tools`.
-   - `static_input`: ONLY parameters whose value differs from the task default.
-   - `display_name`: a short, readable label.
+   - `taskName`: exact name from `list-envi-tools`.
+   - `staticInput`: ONLY parameters whose value differs from the task default.
+   - `displayName`: a short, readable label.
 3. Optionally `iterator` + `aggregator` nodes for batch/loop processing.
 4. Optionally `arrayvalues` nodes for iterating over literal value lists.
 5. `view` and/or `datamanager` nodes at the end.
@@ -74,9 +74,9 @@ Use `create-envi-modeler-workflow` with:
 
 **edges** — connect outputs to inputs:
 
-- Use `[""]` for both `from_parameters` and `to_parameters` when connecting:
+- Use `[""]` for both `fromParameters` and `toParameters` when connecting:
   - `arrayvalues` → `iterator`
-  - `iterator` → task parameter (the parameter name goes in `to_parameters`)
+  - `iterator` → task parameter (the parameter name goes in `toParameters`)
   - task output → `aggregator`
 - Use named parameters everywhere else.
 

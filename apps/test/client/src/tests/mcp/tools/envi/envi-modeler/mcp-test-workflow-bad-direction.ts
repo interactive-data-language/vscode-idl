@@ -18,17 +18,17 @@ export const RunMCPTestWorkflowBadDirection: RunnerFunction = async (_init) => {
     {
       id: 'input_params',
       type: 'inputparameters',
-      display_name: 'Input Parameters',
+      displayName: 'Input Parameters',
       parameters: [
         {
           name: 'input_raster1',
-          display_name: 'First Input Raster',
+          displayName: 'First Input Raster',
           description: 'First raster for image intersection',
           type: 'ENVIRaster',
         },
         {
           name: 'input_raster2',
-          display_name: 'Second Input Raster',
+          displayName: 'Second Input Raster',
           description: 'Second raster for image intersection',
           type: 'ENVIRaster',
         },
@@ -37,22 +37,22 @@ export const RunMCPTestWorkflowBadDirection: RunnerFunction = async (_init) => {
     {
       id: 'intersection_task',
       type: 'task',
-      display_name: 'Image Intersection',
-      task_name: 'ImageIntersection',
+      displayName: 'Image Intersection',
+      taskName: 'ImageIntersection',
       comment: 'Finds the overlapping area between two input rasters',
     },
     {
       id: 'layerstack_task',
       type: 'task',
-      display_name: 'Build Layer Stack',
-      task_name: 'BuildLayerStack',
+      displayName: 'Build Layer Stack',
+      taskName: 'BuildLayerStack',
       comment:
         'Stacks the two intersection results into a single multi-band raster',
     },
     {
       id: 'output_params',
       type: 'outputparameters',
-      display_name: 'Output Parameters',
+      displayName: 'Output Parameters',
     },
   ];
 
@@ -60,27 +60,27 @@ export const RunMCPTestWorkflowBadDirection: RunnerFunction = async (_init) => {
   const edges = [
     {
       from: 'input_params',
-      from_parameters: ['input_raster1'],
+      fromParameters: ['input_raster1'],
       to: 'intersection_task',
-      to_parameters: ['input_raster1'],
+      toParameters: ['input_raster1'],
     },
     {
       from: 'input_params',
-      from_parameters: ['input_raster2'],
+      fromParameters: ['input_raster2'],
       to: 'intersection_task',
-      to_parameters: ['input_raster2'],
+      toParameters: ['input_raster2'],
     },
     {
       from: 'intersection_task',
-      from_parameters: ['input_raster1'], // Invalid: trying to connect input instead of output
+      fromParameters: ['input_raster1'], // Invalid: trying to connect input instead of output
       to: 'layerstack_task',
-      to_parameters: ['output_raster'], // Invalid: connecting to output instead of input
+      toParameters: ['output_raster'], // Invalid: connecting to output instead of input
     },
     {
       from: 'layerstack_task',
-      from_parameters: ['output_raster'],
+      fromParameters: ['output_raster'],
       to: 'output_params',
-      to_parameters: [''],
+      toParameters: [''],
     },
   ];
 
@@ -91,7 +91,7 @@ export const RunMCPTestWorkflowBadDirection: RunnerFunction = async (_init) => {
     {
       nodes,
       edges,
-      output_path: outputPath,
+      filePath: outputPath,
     },
   );
 

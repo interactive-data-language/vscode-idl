@@ -38,20 +38,20 @@ export function ValidateENVIModelerWorkflow(
     switch (node.type) {
       case 'task':
         // make sure there is a name
-        if (node.task_name) {
+        if (node.taskName) {
           /** Get task information and validate a bit */
-          const info = registry.getTaskDetail(node.task_name);
+          const info = registry.getTaskDetail(node.taskName);
 
           // verify that we have a known task
           if (!info) {
             errors.push(
-              `Node "${node.id}" references an unknown task "${node.task_name}"`,
+              `Node "${node.id}" references an unknown task "${node.taskName}"`,
             );
             continue;
           }
 
           // validate input parameters
-          for (const param of Object.keys(node.static_input || {})) {
+          for (const param of Object.keys(node.staticInput || {})) {
             if (!(param.toLowerCase() in info.structure.meta.props)) {
               errors.push(
                 `Node "${node.id}" has an unknown input parameter of "${param}"`,
@@ -128,22 +128,22 @@ export function ValidateENVIModelerWorkflow(
      */
     if (from.type === 'task') {
       // make sure we have a task name
-      if (from.task_name) {
-        fromInfo = registry.getTaskDetail(from.task_name);
+      if (from.taskName) {
+        fromInfo = registry.getTaskDetail(from.taskName);
       }
 
       // make sure we have info
       if (fromInfo) {
         // validate from parameters
-        for (let j = 0; j < edge.from_parameters.length; j++) {
-          const fromParam = edge.from_parameters[j];
+        for (let j = 0; j < edge.fromParameters.length; j++) {
+          const fromParam = edge.fromParameters[j];
           const fromProp =
             fromInfo.structure.meta.props[fromParam.toLowerCase()];
 
           // make sure it is a real parameter we are coming from
           if (!fromProp) {
             fromErrs.push(
-              `  "${fromParam}" is not a known parameter of "${from.task_name}"`,
+              `  "${fromParam}" is not a known parameter of "${from.taskName}"`,
             );
             unknownParams = true;
             continue;
@@ -170,21 +170,21 @@ export function ValidateENVIModelerWorkflow(
      */
     if (to.type === 'task') {
       // make sure we have a task name
-      if (to.task_name) {
-        toInfo = registry.getTaskDetail(to.task_name);
+      if (to.taskName) {
+        toInfo = registry.getTaskDetail(to.taskName);
       }
 
       // make sure we have info
       if (toInfo) {
         // validate ti parameters
-        for (let j = 0; j < edge.to_parameters.length; j++) {
-          const toParam = edge.to_parameters[j];
+        for (let j = 0; j < edge.toParameters.length; j++) {
+          const toParam = edge.toParameters[j];
           const toProp = toInfo.structure.meta.props[toParam.toLowerCase()];
 
           // make sure it is a real parameter we are coming from
           if (!toProp) {
             toErrors.push(
-              `  "${toParam}" is not a known parameter of "${to.task_name}"`,
+              `  "${toParam}" is not a known parameter of "${to.taskName}"`,
             );
             unknownParams = true;
             continue;
@@ -219,11 +219,11 @@ export function ValidateENVIModelerWorkflow(
            * - ENVIAnnotationSet -> input_annotation_set
            */
 
-          /** Clear to_parameters and rebuild based on types */
-          edge.to_parameters = [];
+          /** Clear toParameters and rebuild based on types */
+          edge.toParameters = [];
 
-          for (let z = 0; z < edge.from_parameters.length; z++) {
-            const fromParam = edge.from_parameters[z];
+          for (let z = 0; z < edge.fromParameters.length; z++) {
+            const fromParam = edge.fromParameters[z];
             const fromProp =
               fromInfo.structure.meta.props[fromParam.toLowerCase()];
 
@@ -245,7 +245,7 @@ export function ValidateENVIModelerWorkflow(
             // check if type is allowed
             if (typeName in DATAMANAGER_TYPE_TO_PARAMETER_MAP) {
               // add the mapped parameter name
-              edge.to_parameters.push(
+              edge.toParameters.push(
                 DATAMANAGER_TYPE_TO_PARAMETER_MAP[typeName],
               );
             } else {
@@ -270,11 +270,11 @@ export function ValidateENVIModelerWorkflow(
            * - Number (Byte, Int, Long, Float, Double, etc.) -> input_number
            */
 
-          /** Clear to_parameters and rebuild based on types */
-          edge.to_parameters = [];
+          /** Clear toParameters and rebuild based on types */
+          edge.toParameters = [];
 
-          for (let z = 0; z < edge.from_parameters.length; z++) {
-            const fromParam = edge.from_parameters[z];
+          for (let z = 0; z < edge.fromParameters.length; z++) {
+            const fromParam = edge.fromParameters[z];
             const fromProp =
               fromInfo.structure.meta.props[fromParam.toLowerCase()];
 
@@ -298,10 +298,10 @@ export function ValidateENVIModelerWorkflow(
 
             switch (true) {
               case typeName in VIEW_TYPE_TO_PARAMETER_MAP:
-                edge.to_parameters.push(VIEW_TYPE_TO_PARAMETER_MAP[typeName]);
+                edge.toParameters.push(VIEW_TYPE_TO_PARAMETER_MAP[typeName]);
                 break;
               case isNumber:
-                edge.to_parameters.push('input_number');
+                edge.toParameters.push('input_number');
                 break;
               default:
                 fromErrs.push(
@@ -319,7 +319,7 @@ export function ValidateENVIModelerWorkflow(
     // format errors
     if (fromErrs.length > 0) {
       errors.push(
-        `The "from_parameters" property on edge node ${i} (zero-based) has problems that need resolved:`,
+        `The "fromParameters" property on edge node ${i} (zero-based) has problems that need resolved:`,
       );
       errors.push(...fromErrs);
     }
@@ -327,7 +327,7 @@ export function ValidateENVIModelerWorkflow(
     // format errors
     if (toErrors.length > 0) {
       errors.push(
-        `The "to_parameters" property on edge node ${i} (zero-based) has problems that need resolved:`,
+        `The "toParameters" property on edge node ${i} (zero-based) has problems that need resolved:`,
       );
       errors.push(...toErrors);
     }
@@ -369,7 +369,7 @@ export function ValidateENVIModelerWorkflow(
 
       // check for multiple connections
       if (connections.length > 1) {
-        const info = registry.getTaskDetail(nodeMap[ids[i]]?.task_name || '');
+        const info = registry.getTaskDetail(nodeMap[ids[i]]?.taskName || '');
         if (info) {
           // check if unknown parameter
           if (!(param in info.structure.meta.props)) {

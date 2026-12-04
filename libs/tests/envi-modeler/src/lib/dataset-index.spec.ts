@@ -48,7 +48,7 @@ describe(`[auto generated] Spectral index computation (dataset index)`, () => {
         parameters: [
           {
             name: 'input_raster',
-            display_name: 'Input Raster',
+            displayName: 'Input Raster',
             description:
               'Multi-spectral or hyperspectral raster with wavelength metadata',
             type: 'ENVIRaster',
@@ -58,8 +58,8 @@ describe(`[auto generated] Spectral index computation (dataset index)`, () => {
       {
         id: 'spectral_index',
         type: 'task',
-        task_name: 'SpectralIndex',
-        static_input: {
+        taskName: 'SpectralIndex',
+        staticInput: {
           index: 'Normalized Difference Vegetation Index',
         },
         comment:
@@ -75,15 +75,15 @@ describe(`[auto generated] Spectral index computation (dataset index)`, () => {
     const edges: ENVIModelerEdge[] = [
       {
         from: 'inputs',
-        from_parameters: ['input_raster'],
+        fromParameters: ['input_raster'],
         to: 'spectral_index',
-        to_parameters: ['input_raster'],
+        toParameters: ['input_raster'],
       },
       {
         from: 'spectral_index',
-        from_parameters: ['output_raster'],
+        fromParameters: ['output_raster'],
         to: 'outputs',
-        to_parameters: [''],
+        toParameters: [''],
       },
     ];
 

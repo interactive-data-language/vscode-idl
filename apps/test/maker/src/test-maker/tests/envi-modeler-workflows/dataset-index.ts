@@ -13,7 +13,7 @@ export const AUTO_ENVI_MODELER_TEST_DATASET_INDEX: IAutoENVIModelerTest = {
           parameters: [
             {
               name: 'input_raster',
-              display_name: 'Input Raster',
+              displayName: 'Input Raster',
               description:
                 'Multi-spectral or hyperspectral raster with wavelength metadata',
               type: 'ENVIRaster',
@@ -23,8 +23,8 @@ export const AUTO_ENVI_MODELER_TEST_DATASET_INDEX: IAutoENVIModelerTest = {
         {
           id: 'spectral_index',
           type: 'task',
-          task_name: 'SpectralIndex',
-          static_input: {
+          taskName: 'SpectralIndex',
+          staticInput: {
             index: 'Normalized Difference Vegetation Index',
           },
           comment:
@@ -38,15 +38,15 @@ export const AUTO_ENVI_MODELER_TEST_DATASET_INDEX: IAutoENVIModelerTest = {
       edges: [
         {
           from: 'inputs',
-          from_parameters: ['input_raster'],
+          fromParameters: ['input_raster'],
           to: 'spectral_index',
-          to_parameters: ['input_raster'],
+          toParameters: ['input_raster'],
         },
         {
           from: 'spectral_index',
-          from_parameters: ['output_raster'],
+          fromParameters: ['output_raster'],
           to: 'outputs',
-          to_parameters: [''],
+          toParameters: [''],
         },
       ],
     },

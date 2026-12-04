@@ -23,14 +23,14 @@ export function ValidateNodeConnection(
     /**
      * Same number of input and output to match 1:1
      */
-    case edge.from_parameters.length === edge.to_parameters.length:
-      for (let z = 0; z < edge.from_parameters.length; z++) {
+    case edge.fromParameters.length === edge.toParameters.length:
+      for (let z = 0; z < edge.fromParameters.length; z++) {
         // extract what we connect from
-        const fromName = edge.from_parameters[z];
+        const fromName = edge.fromParameters[z];
         const fromProp = fromInfo.structure.meta.props[fromName.toLowerCase()];
 
         // extract what we connect to
-        const toName = edge.to_parameters[z];
+        const toName = edge.toParameters[z];
         const toProp = toInfo.structure.meta.props[toName.toLowerCase()];
 
         // validate the types
@@ -43,8 +43,8 @@ export function ValidateNodeConnection(
      *
      * These will have an aggregator automatically connected, but we need to check the type
      */
-    case edge.from_parameters.length > 1 && edge.to_parameters.length === 1: {
-      const toName = edge.to_parameters[0];
+    case edge.fromParameters.length > 1 && edge.toParameters.length === 1: {
+      const toName = edge.toParameters[0];
       const toProp = toInfo.structure.meta.props[toName.toLowerCase()];
 
       // make sure it is an array type
@@ -61,8 +61,8 @@ export function ValidateNodeConnection(
       const typeArgs = IDLTypeHelper.getAllTypeArgs(toProp.type);
 
       // validate all connections are matching type args
-      for (let z = 0; z < edge.from_parameters.length; z++) {
-        const fromName = edge.from_parameters[z];
+      for (let z = 0; z < edge.fromParameters.length; z++) {
+        const fromName = edge.fromParameters[z];
         const fromProp = fromInfo.structure.meta.props[fromName.toLowerCase()];
 
         // validate the types

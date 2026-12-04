@@ -17,7 +17,7 @@ const inputParameterSchema = z.object({
     .describe(
       'Parameter identifier (lowercase recommended, e.g. input_raster)',
     ),
-  display_name: z.string().optional().describe('Human-readable display name'),
+  displayName: z.string().optional().describe('Human-readable display name'),
   description: z
     .string()
     .optional()
@@ -49,13 +49,13 @@ const nodeSchema = z.object({
       'arrayextractor',
     ])
     .describe('The kind of Modeler node to create'),
-  display_name: z
+  displayName: z
     .string()
     .optional()
     .describe(
-      'Human-readable label on the node canvas. Auto-generated from task_name when omitted for task nodes.',
+      'Human-readable label on the node canvas. Auto-generated from taskName when omitted for task nodes.',
     ),
-  task_name: z
+  taskName: z
     .string()
     .optional()
     .describe(
@@ -65,7 +65,7 @@ const nodeSchema = z.object({
     .string()
     .optional()
     .describe('ENVI Task revision string (e.g. "1.0.0"). Omit to use latest.'),
-  static_input: z
+  staticInput: z
     .record(z.string(), z.unknown())
     .optional()
     .describe(
@@ -81,7 +81,7 @@ const nodeSchema = z.object({
   //   .array(z.unknown())
   //   .optional()
   //   .describe("For type='arrayvalues': the literal values in the array."),
-  data_type: z
+  dataType: z
     .string()
     .optional()
     .describe(
@@ -109,13 +109,13 @@ const nodeSchema = z.object({
 
 const edgeSchema = z.object({
   from: z.string().describe('id of the source node'),
-  from_parameters: z
+  fromParameters: z
     .array(z.string())
     .describe(
       'Output parameter names on the source node. Use [""] for non-parameter connections (e.g. into an iterator or aggregator).',
     ),
   to: z.string().describe('id of the target node'),
-  to_parameters: z
+  toParameters: z
     .array(z.string())
     .describe(
       'Input parameter names on the target node. Use [""] for non-parameter connections.',
@@ -129,8 +129,9 @@ const edgeSchema = z.object({
 /**
  * Registers the Create ENVI Modeler Workflow MCP tool.
  *
- * This tool does not require IDL or ENVI — it is a pure file-creation tool
- * that generates a `.model` file from a simple node/edge description.
+ * Writes a `.model` file from a simple node/edge description, then asks IDL
+ * to open it in ENVI. Generating the file does not require IDL or ENVI, but
+ * opening it does.
  */
 export function RegisterMCPTool_CreateENVIModelerWorkflow(
   server: MCPServer,
@@ -149,19 +150,19 @@ export function RegisterMCPTool_CreateENVIModelerWorkflow(
         '## Critical usage rules',
         `- Task names MUST come from the '${MCP_TOOL_LOOKUP.LIST_ENVI_TOOLS}' MCP tool.`,
         `- Task parameter names and defaults MUST be verified via '${MCP_TOOL_LOOKUP.GET_ENVI_TOOL_PARAMETERS}'.`,
-        '- Only include parameters in static_input that DIFFER from their defaults.',
+        '- Only include parameters in staticInput that DIFFER from their defaults.',
         '  Default parameters do NOT need to be specified.',
         '- Every edge from/to value must match an id in the nodes array.',
         '',
         '## Node types',
-        '- task: An ENVI Task. Requires task_name. Optional: revision, static_input.',
+        '- task: An ENVI Task. Requires taskName. Optional: revision, staticInput.',
         '- inputparameters: User-exposed inputs. Requires parameters[].',
         '- outputparameters: Exposes final outputs from the workflow.',
         '- iterator: Loops over an array of values or rasters for batch processing.',
-        '- aggregator: Closes an iterator loop, collecting results into an array. Optional: extract (default 1). When used as edge source, from_parameters is always ["output"].',
-        '- arrayvalues: A static array of literal values. Requires value[]. Optional: data_type.',
-        '- view: SINK node. Displays a raster or value in ENVI. Only appears as edge target, never source. Accepts input_raster or input_string in to_parameters.',
-        '- datamanager: SINK node. Adds a raster to the ENVI Data Manager. Only appears as edge target, never source. Accepts input_raster in to_parameters.',
+        '- aggregator: Closes an iterator loop, collecting results into an array. Optional: extract (default 1). When used as edge source, fromParameters is always ["output"].',
+        '- arrayvalues: A static array of values. Optional: dataType.',
+        '- view: SINK node. Displays a raster or value in ENVI. Only appears as edge target, never source. Accepts input_raster or input_string in toParameters.',
+        '- datamanager: SINK node. Adds a raster to the ENVI Data Manager. Only appears as edge target, never source. Accepts input_raster in toParameters.',
         '- propertyextractor: Extracts named properties from an ENVI object.',
         '- arrayextractor: Extracts elements from an array by index. Requires indices[].',
         '',
@@ -173,16 +174,16 @@ export function RegisterMCPTool_CreateENVIModelerWorkflow(
         '',
         '## Edge source/sink rules',
         '- inputparameters: SOURCE only — always from_node, never to_node.',
-        '- outputparameters: SINK only — always to_node, never from_node. Use [""] for to_parameters.',
+        '- outputparameters: SINK only — always to_node, never from_node. Use [""] for toParameters.',
         '- view: SINK only — always to_node, never from_node.',
         '- datamanager: SINK only — always to_node, never from_node.',
         '',
         '## Other edge connection rules',
-        'Use from_parameters/to_parameters of [""] for connections that carry no named parameter',
+        'Use fromParameters/toParameters of [""] for connections that carry no named parameter',
         '(e.g. arrayvalues→iterator, iterator→task port, task→aggregator).',
       ].join('\n'),
       inputSchema: {
-        output_path: z
+        filePath: z
           .string()
           .describe(
             'Fully-qualified output file path ending in ".model". Example: "C:/Users/me/Documents/MyWorkflow.model"',
@@ -197,7 +198,7 @@ export function RegisterMCPTool_CreateENVIModelerWorkflow(
           .describe('Directed connections between node outputs and inputs.'),
       },
     },
-    async (id, { output_path, nodes, edges }) => {
+    async (id, { filePath, nodes, edges }) => {
       /** Validate the nodes and check for errors */
       const errors = ValidateENVIModelerWorkflow(
         nodes as ENVIModelerNode[],
@@ -219,7 +220,7 @@ export function RegisterMCPTool_CreateENVIModelerWorkflow(
       }
 
       // check if file already exists
-      if (existsSync(output_path)) {
+      if (existsSync(filePath)) {
         return {
           isError: true,
           content: [
@@ -241,8 +242,8 @@ export function RegisterMCPTool_CreateENVIModelerWorkflow(
 
       // ---- write to disk
       try {
-        mkdirSync(dirname(output_path), { recursive: true });
-        writeFileSync(output_path, modelContent, 'utf-8');
+        mkdirSync(dirname(filePath), { recursive: true });
+        writeFileSync(filePath, modelContent, 'utf-8');
       } catch (err) {
         return {
           isError: true,
@@ -259,7 +260,7 @@ export function RegisterMCPTool_CreateENVIModelerWorkflow(
       const resp = await server.sendIDLRequest(
         id,
         MCP_TOOL_LOOKUP.RUN_IDL_CODE,
-        { code: `agent_openENVIModelerWorkflow, '${output_path}'` },
+        { code: `agent_openENVIModelerWorkflow, '${filePath}'` },
       );
 
       let msgAdd = '';
@@ -272,7 +273,7 @@ export function RegisterMCPTool_CreateENVIModelerWorkflow(
         content: [
           {
             type: 'text',
-            text: `ENVI Modeler workflow written to: ${output_path}${msgAdd}`,
+            text: `ENVI Modeler workflow written to: ${filePath}${msgAdd}`,
           },
         ],
       };

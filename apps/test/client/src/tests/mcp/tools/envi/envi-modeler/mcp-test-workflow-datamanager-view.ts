@@ -26,7 +26,7 @@ export const RunMCPTestWorkflowDatamanagerView: RunnerFunction = async (
       parameters: [
         {
           name: 'input_raster',
-          display_name: 'Input Raster',
+          displayName: 'Input Raster',
           description: 'A raster',
           type: 'ENVIRaster',
         },
@@ -35,8 +35,8 @@ export const RunMCPTestWorkflowDatamanagerView: RunnerFunction = async (
     {
       id: 'spectral_index',
       type: 'task',
-      task_name: 'SpectralIndex',
-      static_input: {
+      taskName: 'SpectralIndex',
+      staticInput: {
         index: 'Normalized Difference Vegetation Index',
       },
     },
@@ -49,15 +49,15 @@ export const RunMCPTestWorkflowDatamanagerView: RunnerFunction = async (
   const edges1 = [
     {
       from: 'input_params',
-      from_parameters: ['input_raster'],
+      fromParameters: ['input_raster'],
       to: 'spectral_index',
-      to_parameters: ['input_raster'],
+      toParameters: ['input_raster'],
     },
     {
       from: 'spectral_index',
-      from_parameters: ['output_raster'],
+      fromParameters: ['output_raster'],
       to: 'datamanager',
-      to_parameters: [''],
+      toParameters: [''],
     },
   ];
 
@@ -71,7 +71,7 @@ export const RunMCPTestWorkflowDatamanagerView: RunnerFunction = async (
     {
       nodes: nodes1,
       edges: edges1,
-      output_path: outputPath1,
+      filePath: outputPath1,
     },
   );
 
@@ -94,7 +94,7 @@ export const RunMCPTestWorkflowDatamanagerView: RunnerFunction = async (
       parameters: [
         {
           name: 'input_raster',
-          display_name: 'Input Raster',
+          displayName: 'Input Raster',
           description: 'A raster',
           type: 'ENVIRaster',
         },
@@ -103,8 +103,8 @@ export const RunMCPTestWorkflowDatamanagerView: RunnerFunction = async (
     {
       id: 'spectral_index',
       type: 'task',
-      task_name: 'SpectralIndex',
-      static_input: {
+      taskName: 'SpectralIndex',
+      staticInput: {
         index: 'Normalized Difference Vegetation Index',
       },
     },
@@ -117,15 +117,15 @@ export const RunMCPTestWorkflowDatamanagerView: RunnerFunction = async (
   const edges2 = [
     {
       from: 'input_params',
-      from_parameters: ['input_raster'],
+      fromParameters: ['input_raster'],
       to: 'spectral_index',
-      to_parameters: ['input_raster'],
+      toParameters: ['input_raster'],
     },
     {
       from: 'spectral_index',
-      from_parameters: ['output_raster'],
+      fromParameters: ['output_raster'],
       to: 'view',
-      to_parameters: [''],
+      toParameters: [''],
     },
   ];
 
@@ -139,7 +139,7 @@ export const RunMCPTestWorkflowDatamanagerView: RunnerFunction = async (
     {
       nodes: nodes2,
       edges: edges2,
-      output_path: outputPath2,
+      filePath: outputPath2,
     },
   );
 
