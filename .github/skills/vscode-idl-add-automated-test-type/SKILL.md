@@ -1,8 +1,8 @@
 ---
-agent: 'agent'
+name: vscode-idl-add-automated-test-type
 description: 'Add a new automated test type to the test-server generation framework'
+disable-model-invocation: true
 ---
-
 Your goal is to add a new automated test type to the test-server generation framework in this codebase. The framework auto-generates Jest spec files from declarative test definitions so developers can quickly observe how behavior changes for complex cases.
 
 ## Getting Started

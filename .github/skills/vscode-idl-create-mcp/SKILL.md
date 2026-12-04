@@ -1,8 +1,8 @@
 ---
-agent: 'agent'
+name: vscode-idl-create-mcp
 description: 'Create a boilerplate new MCP tool that sets up the right inputs and outputs'
+disable-model-invocation: true
 ---
-
 Your goal is to create the boilerplate code for a new MCP tool in this code base.
 
 ## Getting Started
