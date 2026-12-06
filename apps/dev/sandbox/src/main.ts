@@ -9,7 +9,8 @@ import { IDLIndex } from '@idl/parsing/index';
 import type { ENVIModelerEdge, ENVIModelerNode } from '@idl/types/envi/modeler';
 import { GLOBAL_TOKEN_TYPES } from '@idl/types/idl-data-types';
 import { DEFAULT_IDL_EXTENSION_CONFIG } from '@idl/vscode/extension-config';
-import { writeFileSync } from 'fs';
+import { existsSync, mkdirSync, writeFileSync } from 'fs';
+import { join } from 'path';
 
 // const parsed2 = IDLTypeHelper.parseIDLType(serialize);
 
@@ -209,6 +210,27 @@ async function Main() {
     index.globalIndex.globalTokensByTypeByName[GLOBAL_TOKEN_TYPES.FUNCTION],
     index.globalIndex.globalTokensByTypeByName[GLOBAL_TOKEN_TYPES.STRUCTURE],
   );
+
+  const tasks = Object.keys(await registry.list());
+
+  const outDir = join(process.cwd(), 'dist', 'task-export');
+  if (!existsSync(outDir)) {
+    mkdirSync(outDir, { recursive: true });
+  }
+
+  for (let i = 0; i < tasks.length; i++) {
+    const tInfo = registry.getTaskDetail(tasks[i]);
+    if (!tInfo) {
+      continue;
+    }
+
+    writeFileSync(
+      join(outDir, `${tasks[i]}.json`),
+      JSON.stringify(tInfo.inputParameters, undefined, 2),
+    );
+  }
+
+  return;
 
   const info = registry.getTaskDetail('SARsBasicMultilooking');
 
