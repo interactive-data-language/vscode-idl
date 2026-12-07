@@ -116,6 +116,7 @@ export function ENVITaskToGlobal(
     );
     if (areWePaired !== undefined) {
       meta.default = '!';
+      meta.pairedParm = areWePaired.name.toLowerCase();
 
       /** Create type for the paired parameter */
       const pairedType = TaskTypeToIDLType(
@@ -135,9 +136,12 @@ export function ENVITaskToGlobal(
       // check if we know what the file extension should be
       if (checkTypeString in ENVI_FILE_EXTENSION_LOOKUP) {
         meta.autoExtension = ENVI_FILE_EXTENSION_LOOKUP[checkTypeString];
-        meta.pairedParm = areWePaired.name.toLowerCase();
-        meta.isVirtual = VIRTUAL_URI_REGEX.test(param.type);
       }
+    }
+
+    // check for virtual
+    if (VIRTUAL_URI_REGEX.test(param.type)) {
+      meta.isVirtual = true;
     }
 
     // save our property
