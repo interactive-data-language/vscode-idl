@@ -63,6 +63,8 @@ The MCP tool "get-idl-state" will now start IDL when called, if IDL is not runni
 
 Resolved a problem converting older ENVI Task files to the right schema for agents to run.
 
+Migrated documentation lookup to IDL 9.3 and ENVI 6.3.
+
 ## 6.2.2 - September 2026
 
 Fixed an issue with parsing multi-byte characters from the IDL Machine which caused them to not display correctly.
