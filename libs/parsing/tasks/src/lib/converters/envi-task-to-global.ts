@@ -19,7 +19,7 @@ import type {
   IGlobalsToTrack,
 } from '@idl/types/tasks';
 
-import { TaskTypeToIDLType } from './task-type-to-idl-type';
+import { TaskTypeToIDLType, VIRTUAL_URI_REGEX } from './task-type-to-idl-type';
 
 /**
  * Converts an ENVI Task to global tokens for auto-complete
@@ -135,9 +135,8 @@ export function ENVITaskToGlobal(
       // check if we know what the file extension should be
       if (checkTypeString in ENVI_FILE_EXTENSION_LOOKUP) {
         meta.autoExtension = ENVI_FILE_EXTENSION_LOOKUP[checkTypeString];
-
-        // clean the docs to save some space
-        param.description = `Specify fully-qualified path for "${areWePaired.name.toLowerCase()}".`;
+        meta.pairedParm = areWePaired.name.toLowerCase();
+        meta.isVirtual = VIRTUAL_URI_REGEX.test(param.type);
       }
     }
 

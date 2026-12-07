@@ -278,10 +278,18 @@ export interface IDLDataTypeBaseMetadata {
   isFolder?: boolean;
   /** If we have a string, is it a URI/filepath */
   isUri?: boolean;
+  /**
+   * if we are a URI parameter, are we virtual
+   */
+  isVirtual?: boolean;
   /** If number, what is the max value? */
   max?: number;
   /** If number, what is the min value? */
   min?: number;
+  /**
+   * If we are a URI parameter, what is the name of the property we are paired to
+   */
+  pairedParm?: string;
   /** Field to store information about properties - used for "Structure" types */
   properties?: IPropertyLookup;
 }

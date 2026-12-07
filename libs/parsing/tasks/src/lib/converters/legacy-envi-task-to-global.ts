@@ -138,6 +138,7 @@ export function LegacyENVITaskToGlobal(
       const pairedMeta: IDLDataTypeBaseMetadata = {
         default: '!',
         autoExtension,
+        pairedParm: param.name.toLowerCase(),
       };
 
       props[uriName] = {
