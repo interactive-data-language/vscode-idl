@@ -163,7 +163,13 @@ function MergeEntries(
       override[useName]?.type === undefined
     ) {
       startType = TypeGuess(params[name] || '');
-      jsonOverride[useName].type = startType;
+      if (!(useName in jsonOverride)) {
+        jsonOverride[useName] = {
+          type: startType,
+        };
+      } else {
+        jsonOverride[useName].type = startType;
+      }
     }
 
     // make the metadata for our structure and merge with overrides
