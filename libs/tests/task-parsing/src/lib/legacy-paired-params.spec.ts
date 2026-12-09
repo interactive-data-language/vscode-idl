@@ -26,7 +26,7 @@ describe(`[auto generated] Correctly parse task and make paired parameters`, () 
         meta: {
           display: 'ENVILegacyOutputParametersTask',
           source: 'user',
-          docs: "\nfoo\n\n### Syntax\n\n```idl\n;+\n; :Returns: ENVITask<LegacyOutputParameters>\n;-\nmyTask = ENVITask('LegacyOutputParameters')\n\n; set input parameters\nmyTask.output_raster_uri = value\nmyTask.output_raster_array_uri = value\nmyTask.output_vector_uri = value\nmyTask.output_vector_array_uri = value\n\n; run the task\nmyTask.execute\n\n; get output parameters\noutput_raster = myTask.output_raster\noutput_raster_array = myTask.output_raster_array\noutput_vector = myTask.output_vector\noutput_vector_array = myTask.output_vector_array\n\n```\n\n\n### Input Parameters\n\n- **output_raster_uri**: String\n\n  Optional URI to write the data for OUTPUT_RASTER to disk\n\n- **output_raster_array_uri**: Array\\<String\\>\n\n  Optional URI to write the data for OUTPUT_RASTER_ARRAY to disk\n\n- **output_vector_uri**: String\n\n  Optional URI to write the data for OUTPUT_VECTOR to disk\n\n- **output_vector_array_uri**: Array\\<String\\>\n\n  Optional URI to write the data for OUTPUT_VECTOR_ARRAY to disk\n\n\n\n### Output Parameters\n\n- **output_raster**: ENVIRaster\n\n  foo\n\n- **output_raster_array**: Array\\<ENVIRaster\\>\n\n  foo\n\n- **output_vector**: ENVIVector\n\n  foo\n\n- **output_vector_array**: Array\\<ENVIVector\\>\n\n  foo\n\n",
+          docs: '\nfoo\n\n### Syntax\n\n```idl\n;+\n; :Returns: ENVITask<LegacyOutputParameters>\n;-\nmyTask = ENVITask(\'LegacyOutputParameters\')\n\n; set input parameters\nmyTask.output_raster_uri = value\nmyTask.output_raster_array_uri = value\nmyTask.output_vector_uri = value\nmyTask.output_vector_array_uri = value\n\n; run the task\nmyTask.execute\n\n; get output parameters\noutput_raster = myTask.output_raster\noutput_raster_array = myTask.output_raster_array\noutput_vector = myTask.output_vector\noutput_vector_array = myTask.output_vector_array\n\n```\n\n\n### Input Parameters\n\n- **output_raster_uri**: String\n\n  Specify fully-qualified path for "output_raster".\n\n- **output_raster_array_uri**: Array\\<String\\>\n\n  Specify fully-qualified path for "output_raster_array".\n\n- **output_vector_uri**: String\n\n  Specify fully-qualified path for "output_vector".\n\n- **output_vector_array_uri**: Array\\<String\\>\n\n  Specify fully-qualified path for "output_vector_array".\n\n\n\n### Output Parameters\n\n- **output_raster**: ENVIRaster\n\n  foo\n\n- **output_raster_array**: Array\\<ENVIRaster\\>\n\n  foo\n\n- **output_vector**: ENVIVector\n\n  foo\n\n- **output_vector_array**: Array\\<ENVIVector\\>\n\n  foo\n\n',
           private: false,
           returns: [
             {
@@ -60,7 +60,7 @@ describe(`[auto generated] Correctly parse task and make paired parameters`, () 
         meta: {
           display: 'ENVILegacyOutputParametersTask',
           source: 'user',
-          docs: 'foo\n\n\n### Properties\n\n- **output_raster**: ENVIRaster\n\n  foo\n\n- **output_raster_uri**: String\n\n  Optional URI to write the data for OUTPUT_RASTER to disk\n\n- **output_raster_array**: Array\\<ENVIRaster\\>\n\n  foo\n\n- **output_raster_array_uri**: Array\\<String\\>\n\n  Optional URI to write the data for OUTPUT_RASTER_ARRAY to disk\n\n- **output_vector**: ENVIVector\n\n  foo\n\n- **output_vector_uri**: String\n\n  Optional URI to write the data for OUTPUT_VECTOR to disk\n\n- **output_vector_array**: Array\\<ENVIVector\\>\n\n  foo\n\n- **output_vector_array_uri**: Array\\<String\\>\n\n  Optional URI to write the data for OUTPUT_VECTOR_ARRAY to disk\n\n',
+          docs: 'foo\n\n\n### Properties\n\n- **output_raster**: ENVIRaster\n\n  foo\n\n- **output_raster_uri**: String\n\n  Specify fully-qualified path for "output_raster".\n\n- **output_raster_array**: Array\\<ENVIRaster\\>\n\n  foo\n\n- **output_raster_array_uri**: Array\\<String\\>\n\n  Specify fully-qualified path for "output_raster_array".\n\n- **output_vector**: ENVIVector\n\n  foo\n\n- **output_vector_uri**: String\n\n  Specify fully-qualified path for "output_vector".\n\n- **output_vector_array**: Array\\<ENVIVector\\>\n\n  foo\n\n- **output_vector_array_uri**: Array\\<String\\>\n\n  Specify fully-qualified path for "output_vector_array".\n\n',
           readableName: 'SARscape Geocoding and Radiometric Calibration',
           private: false,
           inherits: ['envitask'],
@@ -92,14 +92,19 @@ describe(`[auto generated] Correctly parse task and make paired parameters`, () 
               direction: 'in',
               private: false,
               display: 'output_raster_uri',
-              docs: 'Optional URI to write the data for OUTPUT_RASTER to disk',
+              docs: 'Specify fully-qualified path for "output_raster".',
               type: [
                 {
                   name: 'String',
                   display: 'String',
                   serialized: 'String',
                   args: [],
-                  meta: { default: '!', autoExtension: '.dat', isUri: true },
+                  meta: {
+                    default: '!',
+                    autoExtension: '.dat',
+                    pairedParm: 'output_raster',
+                    isUri: true,
+                  },
                 },
               ],
               req: false,
@@ -140,7 +145,7 @@ describe(`[auto generated] Correctly parse task and make paired parameters`, () 
               direction: 'in',
               private: false,
               display: 'output_raster_array_uri',
-              docs: 'Optional URI to write the data for OUTPUT_RASTER_ARRAY to disk',
+              docs: 'Specify fully-qualified path for "output_raster_array".',
               type: [
                 {
                   name: 'Array',
@@ -156,6 +161,7 @@ describe(`[auto generated] Correctly parse task and make paired parameters`, () 
                         meta: {
                           default: '!',
                           autoExtension: '.dat',
+                          pairedParm: 'output_raster_array',
                           isUri: true,
                         },
                       },
@@ -192,14 +198,19 @@ describe(`[auto generated] Correctly parse task and make paired parameters`, () 
               direction: 'in',
               private: false,
               display: 'output_vector_uri',
-              docs: 'Optional URI to write the data for OUTPUT_VECTOR to disk',
+              docs: 'Specify fully-qualified path for "output_vector".',
               type: [
                 {
                   name: 'String',
                   display: 'String',
                   serialized: 'String',
                   args: [],
-                  meta: { default: '!', autoExtension: '.shp', isUri: true },
+                  meta: {
+                    default: '!',
+                    autoExtension: '.shp',
+                    pairedParm: 'output_vector',
+                    isUri: true,
+                  },
                 },
               ],
               req: false,
@@ -240,7 +251,7 @@ describe(`[auto generated] Correctly parse task and make paired parameters`, () 
               direction: 'in',
               private: false,
               display: 'output_vector_array_uri',
-              docs: 'Optional URI to write the data for OUTPUT_VECTOR_ARRAY to disk',
+              docs: 'Specify fully-qualified path for "output_vector_array".',
               type: [
                 {
                   name: 'Array',
@@ -256,6 +267,7 @@ describe(`[auto generated] Correctly parse task and make paired parameters`, () 
                         meta: {
                           default: '!',
                           autoExtension: '.shp',
+                          pairedParm: 'output_vector_array',
                           isUri: true,
                         },
                       },

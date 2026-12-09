@@ -1,6 +1,7 @@
 import { stringify } from 'himalaya';
 import { NodeHtmlMarkdown } from 'node-html-markdown';
 
+import type { IDocsContext } from './docs-context.interface';
 import type { IParsedHTML } from './parser.interface';
 import { ReplaceLinks } from './replace-links';
 
@@ -19,19 +20,27 @@ export function HTMLToMarkdownBasic(html: IParsedHTML[]) {
 /**
  * Converts parsed HTML elements to Markdown
  */
-export function HTMLToMarkdown(html: IParsedHTML[], folder: string) {
+export function HTMLToMarkdown(
+  html: IParsedHTML[],
+  folder: string,
+  context: IDocsContext,
+) {
   // get the single markdown line
   const md = NHM.translate(stringify(html));
 
-  return ReplaceLinks(md, folder);
+  return ReplaceLinks(md, folder, context);
 }
 
 /**
  * Converts a string to markdown
  */
-export function StringToMarkdown(content: string, folder: string) {
+export function StringToMarkdown(
+  content: string,
+  folder: string,
+  context: IDocsContext,
+) {
   // get the single markdown line
   const md = NHM.translate(content);
 
-  return ReplaceLinks(md, folder);
+  return ReplaceLinks(md, folder, context);
 }

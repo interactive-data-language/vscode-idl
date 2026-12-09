@@ -22,7 +22,8 @@ Compare the tool names listed in these instructions with what you are presented 
 
 When users ask questions about ENVI tools, routines, parameters, datasets, or workflows, ALWAYS query official documentation and resources via MCP tools BEFORE answering. Do NOT rely solely on pre-existing model training data or make assumptions about tool parameters or routine signatures.
 
-- **ENVI Tools & Parameters**: Use "get-envi-tool-parameters" to retrieve complete parameter details, input/output specifications, and full documentation for specific ENVI tools.
+- **ENVI Tools & Parameters**: Use "get-envi-tool-parameters" to retrieve complete parameter details, input/output specifications, and documentation for specific ENVI tools.
+- **ENVI Tool IDL Examples**: Use "get-routine-docs" with type "ENVITool" to retrieve IDL code examples for an ENVI tool. Do this before writing IDL code or IDL Notebooks that run ENVI tools.
 - **Routines & Routine Info**: Use "search-for-routine" to search for routines (procedures, functions, methods) and "get-routine-docs" to retrieve official documentation and routine information.
 - **Guides & Concepts**: Use "search-resources", "list-all-resources", or "get-resource" to fetch relevant documentation, tutorials, and guides.
 - **ENVI Tool Workflows**: Use "list-envi-tools", "list-envi-tool-workflows", and "get-envi-tool-workflow" to discover available tools and multi-step workflows.
@@ -79,7 +80,7 @@ Use these tools to find additional instructions for how to complete overall proc
 - "get-envi-tool-workflow" Get a tool workflow from previous step
 - "save-envi-tool-workflow" Saves a reusable ENVI Tool Workflow (markdown) for future sessions. Retrieve the "save-envi-tool-workflow" skill with "get-skill" first.
 - "query-dataset-with-envi" Learn about a dataset to gain context and answer questions for users
-- "get-envi-tool-parameters" Learn what parameters are available for a tool, what it returns, and full documentation.
+- "get-envi-tool-parameters" Learn more about a tool, input parameters, and what it returns.
 - "run-envi-tool" Runs a tool using the parameters retrieved.
 - "open-datasets-in-envi" Opens and displays rasters, raster series, or vectors in ENVI
 - "take-envi-screenshot" Captures the current ENVI display as an image

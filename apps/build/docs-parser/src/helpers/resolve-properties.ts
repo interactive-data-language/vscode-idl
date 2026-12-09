@@ -1,7 +1,7 @@
 import { MatchGlobal } from '@idl/shared/extension';
 
-import { IDL_DIR } from '../idl-dir.interface';
 import type { IRoutineDocs } from '../main.interface';
+import type { IDocsContext } from './docs-context.interface';
 import { ParseDocsHTML } from './docs-parser';
 import { HTMLToMarkdown } from './html-to-markdown';
 import type { IParsedHTML } from './parser.interface';
@@ -16,12 +16,13 @@ export async function ResolveProperties(
   routineDocs: IRoutineDocs,
   methodHTML: IParsedHTML[],
   dir: string,
+  context: IDocsContext,
 ) {
   // track the links to process
   const toProcess: [string, string][] = [];
 
   // convert to string
-  const strung = HTMLToMarkdown(methodHTML, dir);
+  const strung = HTMLToMarkdown(methodHTML, dir, context);
 
   /** Current matches */
   let match: null | RegExpExecArray = MatchGlobal(strung, LINK_REGEX, true);
@@ -52,9 +53,7 @@ export async function ResolveProperties(
     if (docsLink.startsWith('IDL_DOCS')) {
       // skip
       const docsUri = decodeURI(
-        docsLink
-          .split('#')[0]
-          .replace('IDL_DOCS/..', `${IDL_DIR}/help/online_help`),
+        docsLink.split('#')[0].replace('IDL_DOCS/..', context.onlineHelpDir),
       );
 
       // skip if we already processed this file
@@ -72,7 +71,7 @@ export async function ResolveProperties(
       if (className in parsedFile) {
         const helper = parsedFile[className];
         routineDocs.properties = {
-          ...(await ProcessParameters(helper.properties, docsUri)),
+          ...(await ProcessParameters(helper.properties, docsUri, context)),
           ...routineDocs.properties,
         };
       }

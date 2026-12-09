@@ -228,6 +228,14 @@ describe(`[auto generated] Correctly exclude keywords`, () => {
         command: { title: 'Cursor Adjust', command: 'cursorLeft' },
       },
       {
+        label: 'IDL_Number::randomness()',
+        insertText: 'randomness()',
+        kind: 2,
+        sortText: '40',
+        detail: 'Function Method',
+        command: { title: 'Cursor Adjust', command: 'cursorLeft' },
+      },
+      {
         label: 'IDL_Number::real()',
         insertText: 'real()',
         kind: 2,
@@ -443,14 +451,6 @@ describe(`[auto generated] Correctly exclude keywords`, () => {
         detail: 'Function Method',
         command: { title: 'Cursor Adjust', command: 'cursorLeft' },
       },
-      {
-        label: 'IDL_Variable::toInteger()',
-        insertText: 'toInteger()',
-        kind: 2,
-        sortText: '40',
-        detail: 'Function Method',
-        command: { title: 'Cursor Adjust', command: 'cursorLeft' },
-      },
     ];
 
     // verify results
@@ -584,7 +584,7 @@ describe(`[auto generated] Correctly exclude keywords`, () => {
         documentation: {
           kind: 'markdown',
           value:
-            'Set this keyword to show current function key definitions as set by DEFINE\\_ KEY. Under UNIX, definitions for those function keys that are currently programmed to perform a function are displayed. Under Windows, definitions for all function keys are displayed. (Under UNIX, use the FULL keyword to display every available key, whether or not it is currently defined.) \n\nIf no arguments are supplied, information on all function keys is displayed. If arguments are provided, they must be scalar strings containing the names of function keys, and information on the specified keys is given. ',
+            'Set this keyword to show current function key definitions as set by DEFINE\\_ KEY. Under UNIX, definitions for those function keys that are currently programmed to perform a function are displayed. Under Windows, definitions for all function keys are displayed. (Under UNIX, use the FULL keyword to display every available key, whether or not it is currently defined.) \n\nIf no arguments are supplied, information on all function keys is displayed. If arguments are provided, they must be scalar strings containing the names of function keys, and information on the specified keys is given.',
         },
       },
       {
@@ -752,7 +752,7 @@ describe(`[auto generated] Correctly exclude keywords`, () => {
         documentation: {
           kind: 'markdown',
           value:
-            'Set this keyword to display information about all current shared memory and memory mapped file segments mapped into the current IDL process via the [SHMMAP](command:idl.docs.openLink?%7B%22link%22:%22IDL_DOCS/../Subsystems/idl/Content/Reference%20Material/S/SHMMAP.htm%22%7D) procedure. ',
+            'Set this keyword to display information about all current shared memory and memory mapped file segments mapped into the current IDL process via the [SHMMAP](command:idl.docs.openLink?%7B%22link%22:%22IDL_DOCS/../Subsystems/idl/Content/Reference%20Material/S/SHMMAP.htm%22%7D) procedure.',
         },
       },
       {
@@ -838,23 +838,48 @@ describe(`[auto generated] Correctly exclude keywords`, () => {
         detail: 'Variable',
         documentation: '',
       },
-      { label: '!x', kind: 21, sortText: '90', detail: 'System Variable' },
-      { label: '!y', kind: 21, sortText: '90', detail: 'System Variable' },
-      { label: '!z', kind: 21, sortText: '90', detail: 'System Variable' },
       { label: '!c', kind: 21, sortText: '90', detail: 'System Variable' },
-      { label: '!d', kind: 21, sortText: '90', detail: 'System Variable' },
-      { label: '!order', kind: 21, sortText: '90', detail: 'System Variable' },
-      { label: '!p', kind: 21, sortText: '90', detail: 'System Variable' },
       { label: '!color', kind: 21, sortText: '90', detail: 'System Variable' },
       { label: '!const', kind: 21, sortText: '90', detail: 'System Variable' },
+      { label: '!cpu', kind: 21, sortText: '90', detail: 'System Variable' },
+      { label: '!d', kind: 21, sortText: '90', detail: 'System Variable' },
+      {
+        label: '!debug_process_events',
+        kind: 21,
+        sortText: '90',
+        detail: 'System Variable',
+      },
+      { label: '!dir', kind: 21, sortText: '90', detail: 'System Variable' },
+      {
+        label: '!dlm_path',
+        kind: 21,
+        sortText: '90',
+        detail: 'System Variable',
+      },
       { label: '!dpi', kind: 21, sortText: '90', detail: 'System Variable' },
       { label: '!dtor', kind: 21, sortText: '90', detail: 'System Variable' },
+      {
+        label: '!edit_input',
+        kind: 21,
+        sortText: '90',
+        detail: 'System Variable',
+      },
+      { label: '!err', kind: 21, sortText: '90', detail: 'System Variable' },
+      {
+        label: '!err_string',
+        kind: 21,
+        sortText: '90',
+        detail: 'System Variable',
+      },
+      { label: '!error', kind: 21, sortText: '90', detail: 'System Variable' },
+      {
+        label: '!error_state',
+        kind: 21,
+        sortText: '90',
+        detail: 'System Variable',
+      },
+      { label: '!except', kind: 21, sortText: '90', detail: 'System Variable' },
       { label: '!false', kind: 21, sortText: '90', detail: 'System Variable' },
-      { label: '!map', kind: 21, sortText: '90', detail: 'System Variable' },
-      { label: '!null', kind: 21, sortText: '90', detail: 'System Variable' },
-      { label: '!pi', kind: 21, sortText: '90', detail: 'System Variable' },
-      { label: '!radeg', kind: 21, sortText: '90', detail: 'System Variable' },
-      { label: '!true', kind: 21, sortText: '90', detail: 'System Variable' },
     ];
 
     // verify results

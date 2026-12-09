@@ -1,23 +1,16 @@
-import type {
-  GlobalDisplayNameLookup,
-  IGlobalFromIDL,
-} from '@idl/parsing/routines';
+import type { GlobalDisplayNameLookup } from '@idl/parsing/routines';
 import { MatchGlobal } from '@idl/shared/extension';
 import { GLOBAL_TOKEN_TYPES } from '@idl/types/idl-data-types';
+import { relative } from 'path';
 
-import { IDL_DIR } from '../idl-dir.interface';
 import type { IDocsByRoutine } from '../main.interface';
 import { ClassDisplayName, MethodDisplayName } from './display-names';
+import type { IDocsContext, IDocsParserState } from './docs-context.interface';
 import { ParseDocsHTML } from './docs-parser';
 import { HTMLToMarkdown } from './html-to-markdown';
 import type { IParsedHTML } from './parser.interface';
 import { LINK_REGEX } from './replace-links';
 import { UnescapeMarkdown } from './unescape-markdown';
-
-/**
- * Additional methods that we need to resolve
- */
-export const RESOLVED_METHODS: IGlobalFromIDL[] = [];
 
 /**
  * uses the "Methods" section of docs to fully resolve any other
@@ -35,6 +28,8 @@ export async function ResolveMethods(
   methodHTML: IParsedHTML[],
   dir: string,
   lookup: GlobalDisplayNameLookup,
+  context: IDocsContext,
+  state: IDocsParserState,
 ) {
   // get the class name we use
   const useClass = className.toLowerCase();
@@ -52,7 +47,7 @@ export async function ResolveMethods(
   const toProcess: [string, string][] = [];
 
   // convert to string
-  const strung = HTMLToMarkdown(methodHTML, dir);
+  const strung = HTMLToMarkdown(methodHTML, dir, context);
 
   /** Current matches */
   let match: null | RegExpExecArray = MatchGlobal(strung, LINK_REGEX, true);
@@ -84,7 +79,7 @@ export async function ResolveMethods(
     if (docsLink.startsWith('IDL_DOCS') && !docsLink.includes('#')) {
       // skip
       const docsUri = decodeURI(
-        docsLink.replace('IDL_DOCS/..', `${IDL_DIR}/help/online_help`),
+        docsLink.replace('IDL_DOCS/..', context.onlineHelpDir),
       );
 
       /** Class and method name */
@@ -113,7 +108,7 @@ export async function ResolveMethods(
 
           // check if we have syntax example to get out type
           if ('Syntax' in docs) {
-            const syntax = HTMLToMarkdown(docs['Syntax'], dir);
+            const syntax = HTMLToMarkdown(docs['Syntax'], dir, context);
 
             // eslint-disable-next-line no-useless-escape
             const isFunction = new RegExp(
@@ -135,18 +130,18 @@ export async function ResolveMethods(
               compareLookup[wholeName] = `${useClass}::${methodName}`;
 
               // save
-              RESOLVED_METHODS.push({
-                type: isFunction
-                  ? GLOBAL_TOKEN_TYPES.FUNCTION_METHOD
-                  : GLOBAL_TOKEN_TYPES.PROCEDURE_METHOD,
-                name: MethodDisplayName(
-                  `${ClassDisplayName(className)}::${methodName}`,
-                ),
-                source: 'internal',
-                link: docsUri.replace(
-                  `${IDL_DIR}/help/online_help/Subsystems`,
-                  '',
-                ),
+              state.resolvedMethods.push({
+                context,
+                routine: {
+                  type: isFunction
+                    ? GLOBAL_TOKEN_TYPES.FUNCTION_METHOD
+                    : GLOBAL_TOKEN_TYPES.PROCEDURE_METHOD,
+                  name: MethodDisplayName(
+                    `${ClassDisplayName(className)}::${methodName}`,
+                  ),
+                  source: context.source,
+                  link: `/${relative(context.helpDir, docsUri).replace(/\\/g, '/')}`,
+                },
               });
             }
           }

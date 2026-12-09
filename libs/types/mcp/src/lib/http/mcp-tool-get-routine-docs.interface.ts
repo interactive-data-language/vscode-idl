@@ -10,6 +10,12 @@ export type GetRoutineDocsRoutineType =
   | 'SystemVariable';
 
 /**
+ * Routine type to look up an ENVI Tool by its name (e.g. "ISODataClassification")
+ * instead of the "ENVI<Name>Task" function
+ */
+export type ENVIToolRoutineType = 'ENVITool';
+
+/**
  * Search global tokens for routine
  */
 export type MCPTool_GetRoutineDocs = 'get-routine-docs';
@@ -19,5 +25,8 @@ export type MCPTool_GetRoutineDocs = 'get-routine-docs';
  */
 export interface MCPToolParams_GetRoutineDocs {
   /** Routines to return */
-  routines: { name: string; type: GetRoutineDocsRoutineType }[];
+  routines: {
+    name: string;
+    type: ENVIToolRoutineType | GetRoutineDocsRoutineType;
+  }[];
 }

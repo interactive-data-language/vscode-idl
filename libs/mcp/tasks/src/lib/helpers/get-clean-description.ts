@@ -15,9 +15,16 @@ const PARAMETER_SYNTAX =
 const CUSTOM_TASK_SYNTAX = /###\s*Syntax[\s\S]*?```[\s\S]*?```/gim;
 
 /**
- * Regex to find text where examples happen
+ * Regex to find markdown headings where examples start (not URL anchors)
  */
-const EXAMPLES_REGEX = /#+\s*example/im;
+const EXAMPLES_REGEX = /^[ \t]*#+\s*example/im;
+
+/**
+ * Regex to remove boilerplate about which virtual raster a task maps to,
+ * including trailing blank lines so paragraph spacing stays consistent
+ */
+const VIRTUAL_RASTER_REGEX =
+  /^[ \t]*The virtual raster associated with this task is \S+\.[ \t]*(?:\r?\n)*/gim;
 
 /**
  * Wrapper to remove markdonw
@@ -33,11 +40,14 @@ export function StripMarkdown(markdown: string) {
  * so that we have smaller payloads for tools
  *
  * Turns markdown into plain text and completely removes links
+ *
+ * Examples are always removed. When `limit` is set, the result is also trimmed
+ * to the first paragraph (max 1000 characters) for a short summary.
  */
 export function GetCleanDescription(description: string, limit = true) {
   /** Strip out examples since they are code */
   const exMatch = EXAMPLES_REGEX.exec(description);
-  if (exMatch !== null && limit) {
+  if (exMatch !== null) {
     description = description.substring(0, exMatch.index - 1);
   }
 
@@ -49,6 +59,9 @@ export function GetCleanDescription(description: string, limit = true) {
 
   // convert to text
   description = StripMarkdown(description);
+
+  /** Strip sentences that don't help with running tools */
+  description = description.replace(VIRTUAL_RASTER_REGEX, '');
 
   /**
    * Reasync move task syntax block

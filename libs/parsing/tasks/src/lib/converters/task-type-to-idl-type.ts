@@ -15,7 +15,7 @@ const CLEAN_URI_REGEX = /enviuri|ENVIVirtualizableURI/i;
 /**
  * Regex to detect virtual URI which must always have default value set
  */
-const VIRTUAL_URI_REGEX = /ENVIVirtualizableURI/i;
+export const VIRTUAL_URI_REGEX = /ENVIVirtualizableURI/i;
 
 /**
  * Gets array values or keys for a choice list in a task parameter

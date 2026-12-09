@@ -1,9 +1,11 @@
-import { GetExtensionPath } from '@idl/idl/files';
 import { PopulateReserved } from '@idl/parsing/routines';
-import type { GlobalTokens } from '@idl/types/idl-data-types';
-import { readFileSync } from 'fs';
+import type {
+  GlobalTokens,
+  GlobalTokenSource,
+} from '@idl/types/idl-data-types';
 
 import { IDL_INDEX_OPTIONS } from '../idl-index.interface';
+import { LoadGlobalModules } from './load-global-modules';
 import { ReduceGlobals } from './reduce-globals';
 
 /**
@@ -15,26 +17,17 @@ export let IDL_GLOBAL_TOKENS: GlobalTokens = [];
  * Function that loads global tokens as a helper method to reduce memory footprint
  * and only store what we need
  */
-export function LoadGlobal(okToLoad?: { [key: string]: any }) {
+export function LoadGlobal(
+  okToLoad?: Partial<Record<GlobalTokenSource, unknown>>,
+): void {
   // if test, check if we have loaded already
   if (IDL_INDEX_OPTIONS.IS_TEST && IDL_GLOBAL_TOKENS.length > 0) {
     return;
   }
 
-  /** Load from disk */
-  const fromDisk: GlobalTokens = JSON.parse(
-    readFileSync(GetExtensionPath('resources/idl/routines/global.json'), {
-      encoding: 'utf-8',
-    }),
-  ) as GlobalTokens;
-
-  // load tokens and filter ones we shouldnt have
-  const loaded =
-    IDL_INDEX_OPTIONS.IS_TEST || okToLoad === undefined
-      ? fromDisk
-      : fromDisk.filter((item) =>
-          !item.meta.source ? true : item.meta.source in okToLoad,
-        );
+  const loaded = LoadGlobalModules(
+    IDL_INDEX_OPTIONS.IS_TEST ? undefined : okToLoad,
+  );
 
   /**
    * If we are not the main thread, then reduce all globals before filtering

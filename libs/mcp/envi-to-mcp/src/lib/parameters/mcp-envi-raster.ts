@@ -6,6 +6,7 @@ import { FACTORY_LOOKUP } from '../fix-envi-factory';
 FACTORY_LOOKUP['urlraster'] = 'URLRaster';
 
 ENVI_FILE_EXTENSION_LOOKUP['urlraster'] = '.dat';
+ENVI_FILE_EXTENSION_LOOKUP['enviraster'] = '.dat';
 
 /**
  * Returns an ENVI Raster task parameter for an ENVI Task MCP
@@ -17,7 +18,7 @@ export function MCP_ENVIRaster() {
     url: z
       .string()
       .describe(
-        `Provide a fully-qualified filepath to the dataset on disk.\n\nCommon extensions to use: .dat, .img, .hsi, .tif, .nitf, .ntf. For complex file formats, this should likely be the metadata file itself and not individual image files which ENVI supports.\n\nSee the documentation for what files should be the primary URL https://www.nv5geospatialsoftware.com/docs/SupportedFormats.html.`,
+        `Provide a fully-qualified filepath to the dataset on disk. Common extensions to use: .dat, .img, .hsi, .tif, .nitf, .ntf. For complex file formats (Sentinel 2, Landsat), retrieve the IDL resource "resource-raster-formats" for more information.`,
       ),
     auxiliary_url: z
       .array(z.string())

@@ -19,7 +19,7 @@ import type {
   IGlobalsToTrack,
 } from '@idl/types/tasks';
 
-import { TaskTypeToIDLType } from './task-type-to-idl-type';
+import { TaskTypeToIDLType, VIRTUAL_URI_REGEX } from './task-type-to-idl-type';
 
 /**
  * Converts an ENVI Task to global tokens for auto-complete
@@ -116,6 +116,7 @@ export function ENVITaskToGlobal(
     );
     if (areWePaired !== undefined) {
       meta.default = '!';
+      meta.pairedParm = areWePaired.name.toLowerCase();
 
       /** Create type for the paired parameter */
       const pairedType = TaskTypeToIDLType(
@@ -136,6 +137,11 @@ export function ENVITaskToGlobal(
       if (checkTypeString in ENVI_FILE_EXTENSION_LOOKUP) {
         meta.autoExtension = ENVI_FILE_EXTENSION_LOOKUP[checkTypeString];
       }
+    }
+
+    // check for virtual
+    if (VIRTUAL_URI_REGEX.test(param.type)) {
+      meta.isVirtual = true;
     }
 
     // save our property

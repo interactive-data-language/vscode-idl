@@ -30,13 +30,15 @@ end
 ;     Placeholder docs for argument, keyword, or property
 ;
 ; :Keywords:
+;   catalog_source: in, optional, String
+;     Source catalog, used to distinguish IDL task names from ENVI task names.
 ;   method: bidirectional, optional, any
 ;     Placeholder docs for argument, keyword, or property
 ;   type: bidirectional, optional, any
 ;     Placeholder docs for argument, keyword, or property
 ;
 ;-
-pro catalog_to_json_extract_items, mainKey, item, nProcessed, allItems, allNames, tooltips, method = method, type = type
+pro catalog_to_json_extract_items, mainKey, item, nProcessed, allItems, allNames, tooltips, method = method, type = type, catalog_source = catalog_source
   compile_opt idl2, hidden
 
   ; flag if we can use this routine or not
@@ -47,7 +49,13 @@ pro catalog_to_json_extract_items, mainKey, item, nProcessed, allItems, allNames
 
   ; check if we have a task and need to clean it up
   if ~name.contains('::') and name.endsWith('Task') then begin
-    if ~name.startsWith('ENVI') and ~name.startsWith('IDL') and ~name.startsWith('ESE') then name = 'ENVI' + name
+    if ~name.startsWith('ENVI') and ~name.startsWith('IDL') and ~name.startsWith('ESE') then begin
+      prefix = 'ENVI'
+      if n_elements(catalog_source) gt 0 then begin
+        if catalog_source eq 'idl' then prefix = 'IDL'
+      endif
+      name = prefix + name
+    endif
     name = name.replace(' Task', 'Task')
     item['%name'] = name
   endif
@@ -243,7 +251,7 @@ pro catalog_to_json_extract_items, mainKey, item, nProcessed, allItems, allNames
       init_method['%object creation'] = !true
 
       ; add new item for this
-      catalog_to_json_extract_items, mainKey, init_method, nProcessed, allItems, allNames, tooltips, type = 'f', method = method
+      catalog_to_json_extract_items, mainKey, init_method, nProcessed, allItems, allNames, tooltips, type = 'f', method = method, catalog_source = catalog_source
     endif
   endif
 
@@ -257,7 +265,7 @@ pro catalog_to_json_extract_items, mainKey, item, nProcessed, allItems, allNames
 
     ; recurse!
     foreach method, methods do begin
-      catalog_to_json_extract_items, mainKey, method, nProcessed, allItems, allNames, tooltips, method = item
+      catalog_to_json_extract_items, mainKey, method, nProcessed, allItems, allNames, tooltips, method = item, catalog_source = catalog_source
     endforeach
   endif
 end

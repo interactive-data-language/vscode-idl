@@ -6,6 +6,7 @@ import { FACTORY_LOOKUP } from '../fix-envi-factory';
 FACTORY_LOOKUP['deeplearningkerasmodel'] = 'DeepLearningKerasModel';
 
 ENVI_FILE_EXTENSION_LOOKUP['deeplearningkerasmodel'] = '.h5';
+ENVI_FILE_EXTENSION_LOOKUP['envideeplearningkerasmodel'] = '.h5';
 
 /**
  * Returns an ENVI Deep Learning Keras Model parameter

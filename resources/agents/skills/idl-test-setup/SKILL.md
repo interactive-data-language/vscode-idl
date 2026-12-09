@@ -5,13 +5,11 @@ description: Set up a repository so it can write and run IDL tests with IDLTestF
 
 # Setting up a repository for IDL tests
 
-IDLTestFramework is the test framework (`idltestframework()`), IDLTestRunner is the runner (`idltestrunner()`). Both are IDL code, so the folder containing them must be on IDL's path.
+IDLTestFramework is the test framework (`IDLTestFramework()`), IDLTestRunner is the runner (`IDLTestRunner()`).
 
 ## Steps
 
-1. **Put IDLTestFramework and IDLTestRunner on IDL's path.** Add the `src` folder of the sol-and-luna repo (or the installed package) to `IDL_PATH` or the workspace's IDL path settings. Check that `idltestframework()` and `idltestrunner()` compile.
-
-2. **Choose a test layout.** Spec files end in `.spec.pro` and live next to the code or in a `test` folder:
+1. **Choose a test layout.** Spec files end in `.spec.pro` and live next to the code or in a `test` folder:
 
    ```
    my-repo/
@@ -24,7 +22,7 @@ IDLTestFramework is the test framework (`idltestframework()`), IDLTestRunner is 
 
    Use one spec file per routine or per expectation group. Each spec file is a main-level program, so it can't define routines.
 
-3. **Create `idltest.json` at the repository root.** Every option is optional. The file is only read, never written. Paths are relative to the file and support `*`, `?` and `**`.
+2. **Create `idltest.json` at the repository root.** Every option is optional. The file is only read, never written. Paths are relative to the file and support `*`, `?` and `**`.
 
    ```json
    {
@@ -48,19 +46,19 @@ IDLTestFramework is the test framework (`idltestframework()`), IDLTestRunner is 
    - `debug`: stop on errors and keep child process output in `idltestrunner.log` and `idltestframework.log`.
    - There is no `idl.package.json` fallback. `idltest.json` is the only configuration file.
 
-4. **Create `run-tests.pro` next to `idltest.json`:**
+3. **Create `run-tests.pro` next to `idltest.json`:**
 
    ```idl
    compile_opt idl2
 
    ; create test runner
-   s = IDLTestRunner()
+   r = IDLTestRunner()
 
    ; run all tests
-   status = s.runTests()
+   status = r.runTests()
 
    ; save summary to disk
-   s.generateTestSummary
+   r.generateTestSummary
 
    end
    ```
@@ -73,9 +71,9 @@ IDLTestFramework is the test framework (`idltestframework()`), IDLTestRunner is 
 
    Set `IDL_PATH` (for example `+C:\path\to\src;<IDL_DEFAULT>`) so the child processes find your code. Restart IDL after adding new files.
 
-5. **Add a first spec**, then run everything. See the `idl-write-tests` skill for how to write it.
+4. **Add a first spec**, then run everything. See the `idl-write-tests` skill for how to write it.
 
-6. **Ignore generated files.** Add these to `.gitignore`:
+5. **Ignore generated files.** Add these to `.gitignore`:
    ```
    *.spec.pro.log
    idltest.log
@@ -86,11 +84,11 @@ IDLTestFramework is the test framework (`idltestframework()`), IDLTestRunner is 
 ## Running tests with IDLTestRunner
 
 ```idl
-s = IDLTestRunner('C:\path\to\repo')                        ; only specify repo path if not next to idltest.json
-passed = s.runTests()
-passed = s.runTests(filter = 'strings')           ; only specs with "strings" in the path
-result = s.runFile('C:\path\to\a.spec.pro')       ; one file
-s.writeReport, 'results.xml'                      ; JUnit XML, or .json
+r = IDLTestRunner('C:\path\to\repo')                        ; only specify repo path if not next to idltest.json
+passed = r.runTests()
+passed = r.runTests(filter = 'strings')           ; only specs with "strings" in the path
+result = r.runFile('C:\path\to\a.spec.pro')       ; one file
+r.writeReport, 'results.xml'                      ; JUnit XML, or .json
 ```
 
 - A passing file prints one line: `Processed file N of M in X.X s (relative/path.spec.pro)`.

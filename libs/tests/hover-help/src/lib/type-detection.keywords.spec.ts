@@ -91,18 +91,18 @@ describe(`[auto generated] Correctly provide hover help for keywords`, () => {
 
     // define expected token we extract
     const expectedFound_2: string[] = [
-      'A variable of type _Undefined_. The value of !NULL can be:',
+      'A variable of type _Undefined_. The value of !NULL can be: ',
       '',
       '* Assigned to another variable: `var = !NULL`',
       '* Used to test whether a variable exists: `IF var NE !NULL THEN...`',
       '',
-      'In addition, variables with the value !NULL are ignored when added to an array. That is:',
+      'In addition, variables with the value !NULL are ignored when added to an array. That is: ',
       '',
       '```idl',
       '  array = [1, !null, 2, !null, 3]',
       '```',
       '',
-      'is the same as',
+      'is the same as ',
       '',
       '```idl',
       '  array = [1, 2, 3]',

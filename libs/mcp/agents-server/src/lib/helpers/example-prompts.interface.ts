@@ -194,4 +194,11 @@ export const EXAMPLE_PROMPTS: ExamplePrompt[] = [
   `Can you explain how SARscape detects oil spills?`,
   `How does ship detection work in SARscape?`,
   `Can you explain how to generate a stereo DEM in SARscape?`,
+
+  // ENVI agent app questions
+  'How do I use ENVI Agent?',
+  'How do I search for imagery?',
+  'How do I preview an image or view its metadata?',
+  'How do I check the progress of my downloads?',
+  'How do I analyze downloaded data with ENVI Agent?',
 ];

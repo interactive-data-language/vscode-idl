@@ -296,5 +296,11 @@ export const OPENAPI_SCHEMAS: OpenAPIObject = {
       ['id', 'title', 'description', 'enabled'],
     ),
   },
-  ListIDLLocationsResponse: { type: 'array', items: Ref('ListItem') },
+  ListIDLLocationsResponse: {
+    type: 'array',
+    items: Obj({ name: STRING, enabled: { type: 'boolean' } }, [
+      'name',
+      'enabled',
+    ]),
+  },
 };

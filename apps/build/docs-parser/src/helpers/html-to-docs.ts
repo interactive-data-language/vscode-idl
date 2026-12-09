@@ -1,12 +1,12 @@
 import type { GlobalDisplayNameLookup } from '@idl/parsing/routines';
 import { basename, dirname } from 'path';
 
-import { IDL_DIR } from '../idl-dir.interface';
 import type {
   IDocsByRoutine,
   IHTMLByRoutine,
   IRoutineDocs,
 } from '../main.interface';
+import type { IDocsContext, IDocsParserState } from './docs-context.interface';
 import { HTMLToMarkdown } from './html-to-markdown';
 import { ProcessParameters } from './process-parameters';
 import { ResolveMethods } from './resolve-methods';
@@ -31,6 +31,8 @@ export async function HTMLToDocs(
   html: IHTMLByRoutine,
   file: string,
   lookup: GlobalDisplayNameLookup,
+  context: IDocsContext,
+  state: IDocsParserState,
 ): Promise<IDocsByRoutine> {
   // get the directory for our file
   const dir = dirname(file);
@@ -50,7 +52,7 @@ export async function HTMLToDocs(
     const routineDocs: IRoutineDocs = {
       name: routine.name,
       link: `${dir
-        .replace(`${IDL_DIR}\\help\\online_help`, 'IDL_DOCS/..')
+        .replace(context.onlineHelpDir, 'IDL_DOCS/..')
         .replace(/\\/g, '/')}/${encodeURI(basename(file))}`,
       docs: {},
       args: {},
@@ -70,6 +72,8 @@ export async function HTMLToDocs(
               routine.docs[sections[j]],
               dir,
               lookup,
+              context,
+              state,
             );
             break;
           case 'Properties':
@@ -77,10 +81,16 @@ export async function HTMLToDocs(
               routineDocs,
               routine.docs[sections[j]],
               dir,
+              context,
             );
             break;
           case 'Superclasses':
-            ResolveSuperclasses(routine.name, routine.docs[sections[j]], dir);
+            ResolveSuperclasses(
+              routine.name,
+              routine.docs[sections[j]],
+              dir,
+              context,
+            );
             break;
           default:
             break;
@@ -90,18 +100,24 @@ export async function HTMLToDocs(
       routineDocs.docs[sections[j]] = HTMLToMarkdown(
         routine.docs[sections[j]],
         dir,
+        context,
       );
     }
 
     // process our parameters
-    routineDocs.args = await await ProcessParameters(routine.args, file);
+    routineDocs.args = await await ProcessParameters(
+      routine.args,
+      file,
+      context,
+    );
     routineDocs.keywords = await await ProcessParameters(
       routine.keywords,
       file,
+      context,
     );
     routineDocs.properties = {
       ...routineDocs.properties,
-      ...(await await ProcessParameters(routine.properties, file)),
+      ...(await await ProcessParameters(routine.properties, file, context)),
     };
 
     // save output

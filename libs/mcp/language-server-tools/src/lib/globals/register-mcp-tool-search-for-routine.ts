@@ -9,6 +9,10 @@ import { MCP_TOOL_LOOKUP } from '@idl/types/mcp';
 import { z } from 'zod';
 
 import {
+  ENVI_TOOL_ROUTINE_TYPE,
+  SPECIAL_ROUTINE_TYPES,
+} from './register-mcp-tool-get-routine-docs.interface';
+import {
   mappedNames,
   reverseMap,
   SEARCH_FOR_ROUTINE_DESCRIPTION,
@@ -48,9 +52,12 @@ export function RegisterMCPTool_ResourcesSearchForRoutine(
                   'ProcedureMethod',
                   'StructureOrClassDefinition',
                   'SystemVariable',
+                  ENVI_TOOL_ROUTINE_TYPE,
                 ])
                 .default('All')
-                .describe('The type of routine to search for.'),
+                .describe(
+                  `The type of routine to search for. "${ENVI_TOOL_ROUTINE_TYPE}" returns ENVI Tool names (not IDL routine names).`,
+                ),
             }),
           )
           .describe(
@@ -81,6 +88,25 @@ export function RegisterMCPTool_ResourcesSearchForRoutine(
 
         /** init results */
         const queryResults: { [key: string]: string[] } = {};
+
+        // ENVI Tools are task functions, return the tool names
+        if (routineType === ENVI_TOOL_ROUTINE_TYPE) {
+          const special = SPECIAL_ROUTINE_TYPES[routineType];
+
+          // search all functions, then filter to tasks and apply our limit
+          queryResults[ENVI_TOOL_ROUTINE_TYPE] = index.globalIndex
+            .findMatchingGlobalToken(special.type, name, {
+              fuzzy: true,
+              fuzzyLimit: Number.MAX_SAFE_INTEGER,
+              workspaceFilter: getWorkspacesCallback(),
+            })
+            .map((g) => special.toolName(g.meta.display))
+            .filter((toolName) => toolName !== undefined)
+            .slice(0, limit);
+
+          response.push(queryResults);
+          continue;
+        }
 
         /**
          * Get the types we search for

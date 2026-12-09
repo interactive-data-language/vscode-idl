@@ -1,0 +1,37 @@
+{
+  "installations": {
+    "envi63": {
+      "idlDir": "C:\\Program Files\\NV5\\ENVI63\\IDL93"
+    },
+    "envi62": {
+      "idlDir": "C:\\Program Files\\NV5\\ENVI62\\IDL92"
+    }
+  },
+  "modules": {
+    "idl": {
+      "installation": "envi63",
+      "catalog": "help\\idl_catalog.xml",
+      "subsystem": "idl"
+    },
+    "envi": {
+      "installation": "envi63",
+      "catalog": "help\\envi_catalog.xml",
+      "subsystem": "envi"
+    },
+    "envi-dl": {
+      "installation": "envi62",
+      "catalog": "help\\deeplearning_catalog.xml",
+      "subsystem": "deep_learning"
+    },
+    "envi-ml": {
+      "installation": "envi63",
+      "catalog": "help\\machinelearning_catalog.xml",
+      "subsystem": "machine_learning"
+    },
+    "envi-fa": {
+      "installation": "envi63",
+      "catalog": "help\\online_help\\Subsystems\\feature_assistant\\featureassistant_catalog.xml",
+      "subsystem": "feature_assistant"
+    }
+  }
+}

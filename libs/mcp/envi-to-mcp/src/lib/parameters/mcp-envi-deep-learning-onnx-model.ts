@@ -6,6 +6,7 @@ import { FACTORY_LOOKUP } from '../fix-envi-factory';
 FACTORY_LOOKUP['deeplearningonnxmodel'] = 'DeepLearningONNXModel';
 
 ENVI_FILE_EXTENSION_LOOKUP['deeplearningonnxmodel'] = '.envi.onnx';
+ENVI_FILE_EXTENSION_LOOKUP['envideeplearningonnxmodel'] = '.envi.onnx';
 
 /**
  * Returns an ENVI Deep Learning ONNX Model parameter

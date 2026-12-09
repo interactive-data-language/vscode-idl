@@ -79,7 +79,7 @@ describe(`[auto generated] Correctly provides hover help for`, () => {
 
     // define expected token we extract
     const expectedFound_2: string[] = [
-      '[Online Docs](https://www.nv5geospatialsoftware.com/docs/IDL_String.html#kanchor4412) | [Open Examples in Notebook](command:idl.notebooks.helpAsNotebook?%7B%22type%22:%22fm%22,%22name%22:%22IDL_String::contains%22%7D)',
+      '[Online Docs](https://www.nv5geospatialsoftware.com/docs/IDL_String.html#kanchor4417) | [Open Examples in Notebook](command:idl.notebooks.helpAsNotebook?%7B%22type%22:%22fm%22,%22name%22:%22IDL_String::contains%22%7D)',
       '',
       '```idl',
       ';+',
@@ -105,12 +105,6 @@ describe(`[auto generated] Correctly provides hover help for`, () => {
       '- **fold_case**: bidirectional, optional, Boolean',
       '',
       '    Set this keyword to ignore case when doing comparisons.',
-      '    ',
-      '    None',
-      '    ',
-      '    None',
-      '    ',
-      '    None',
       '',
       '',
       '',
@@ -194,6 +188,7 @@ describe(`[auto generated] Correctly provides hover help for`, () => {
       '| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |',
       '| \\[XYZ\\]COLOR             | A string or RGB vector containing the axis color.                                                                                                                                                                                                                                                                                                                                                                      |',
       '| \\[XYZ\\]GRIDSTYLE         | A string, integer, or 2-element vector giving the linestyle for tickmarks.                                                                                                                                                                                                                                                                                                                                             |',
+      '| \\[XYZ\\]LINTHRESH         | A float giving the cutoff where a symmetric log axis changes from linear to logarithmic. The default is 1.0.                                                                                                                                                                                                                                                                                                           |',
       '| \\[XYZ\\]LOG               | Set to 1 if the axis is logarithmic. The minimum value of the axis range must be greater than zero.                                                                                                                                                                                                                                                                                                                    |',
       '| \\[XYZ\\]MAJOR             | The number of major tick marks. Set to -1 to auto-compute, set to 0 to suppress.                                                                                                                                                                                                                                                                                                                                       |',
       '| \\[XYZ\\]MINOR             | The number of minor tick marks. Set to -1 to auto-compute, set to 0 to suppress.                                                                                                                                                                                                                                                                                                                                       |',
@@ -201,6 +196,7 @@ describe(`[auto generated] Correctly provides hover help for`, () => {
       '| \\[XYZ\\]SHOWTEXT          | Set to 1 to show text labels or 0 to hide the text labels.                                                                                                                                                                                                                                                                                                                                                             |',
       '| \\[XYZ\\]STYLE             | The axis range style. The valid values are: (0) Nice range. Default for all graphics except Image, Barplot, and Map. (1) Force the exact data range. Default for Image, Barplot, and Map. (2) Pad the axes slightly beyond the nice range. (3) Pad the axes slightly beyond the exact data range. The \\[XYZ\\]RANGE takes precedence over this property.                                                                |',
       '| \\[XYZ\\]SUBTICKLEN        | The ratio of the minor tick length to the major tick length. The default is 0.5.                                                                                                                                                                                                                                                                                                                                       |',
+      '| \\[XYZ\\]SYMLOG            | Set to 1 for symmetric logarithmic axis. Also see the \\[XYZ\\]LINTHRESH property.                                                                                                                                                                                                                                                                                                                                       |',
       '| \\[XYZ\\]TEXT\\_COLOR       | A string or RGB vector containing the axis text color.                                                                                                                                                                                                                                                                                                                                                                 |',
       '| \\[XYZ\\]TEXT\\_ORIENTATION | The angle (in degrees) of the tick mark labels.                                                                                                                                                                                                                                                                                                                                                                        |',
       '| \\[XYZ\\]TEXTPOS           | Set to 1 to position text above the axis. The default is 0, below the axis.                                                                                                                                                                                                                                                                                                                                            |',

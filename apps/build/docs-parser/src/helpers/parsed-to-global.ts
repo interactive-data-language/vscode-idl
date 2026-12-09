@@ -1,12 +1,21 @@
 import type { IGlobalFromIDL } from '@idl/parsing/routines';
 import { DocsToMarkdown, MARKDOWN_TYPE_LOOKUP } from '@idl/parsing/syntax-tree';
-import type { GlobalTokens, IRoutineMetadata } from '@idl/types/idl-data-types';
-import { existsSync, readFileSync } from 'fs';
+import {
+  GLOBAL_DOCS_MODULES,
+  type GlobalTokens,
+  type GlobalTokenSource,
+  type IRoutineMetadata,
+} from '@idl/types/idl-data-types';
 import progressBar from 'progress';
 
+import type { IDocsParserInput } from '../docs-parser-config.interface';
+import { ADD_STRUCTURES } from '../overrides/detail/structures.interface';
 import { BorrowKeywordsFrom } from './borrow-keywords-from';
+import type {
+  IContextualRoutine,
+  IDocsParserState,
+} from './docs-context.interface';
 import { GlobalFromIDLToDisplayNames } from './global-to-display-names';
-import { RESOLVED_METHODS } from './resolve-methods';
 import {
   RoutineToGlobal,
   RoutineToGlobalAddMissingStructures,
@@ -18,25 +27,32 @@ import { SetKeywordsFromProperties } from './set-keywords-from-properties';
  * into our index for use like any other routine
  */
 export async function ParsedToGlobal(
-  jsonUri: string,
-  helpDir: string,
+  inputs: IDocsParserInput[],
 ): Promise<GlobalTokens> {
-  // verify that our help folder is present
-  if (!existsSync(jsonUri)) {
-    throw new Error(
-      `Pre-parsed JSON help content does not exist where expected`,
-    );
-  }
-
-  // verify that our help folder is present
-  if (!existsSync(helpDir)) {
-    throw new Error(`IDL's help content folder does not exist where expected'`);
-  }
-
-  /** Parsed routines */
-  const parsedRoutines: IGlobalFromIDL[] = JSON.parse(
-    readFileSync(jsonUri, { encoding: 'utf-8' }),
+  const contextualRoutines: IContextualRoutine[] = inputs.flatMap((input) =>
+    input.routines.map((routine) => ({
+      routine,
+      context: { ...input.context, source: routine.source },
+    })),
   );
+  const parsedRoutines: IGlobalFromIDL[] = contextualRoutines.map(
+    (item) => item.routine,
+  );
+  const selectedSources = new Set(
+    GLOBAL_DOCS_MODULES.filter((definition) =>
+      inputs.some((input) => input.module === definition.module),
+    ).flatMap<GlobalTokenSource>((definition) => definition.sources),
+  );
+  const state: IDocsParserState = {
+    docs: {},
+    structures: {},
+    missingStructures: Object.fromEntries(
+      Object.entries(ADD_STRUCTURES)
+        .filter(([, structure]) => selectedSources.has(structure.source))
+        .map(([name, structure]) => [name, { ...structure }]),
+    ),
+    resolvedMethods: [],
+  };
 
   /**
    * Display names for our routines from IDL, to track what we have initially
@@ -73,11 +89,17 @@ export async function ParsedToGlobal(
     });
 
     // convert our parsed content to global entries
-    await RoutineToGlobal(r, helpDir, global, parsedDisplay);
+    await RoutineToGlobal(
+      r,
+      contextualRoutines[i].context,
+      global,
+      parsedDisplay,
+      state,
+    );
   }
 
   // add missing structures
-  RoutineToGlobalAddMissingStructures(global);
+  RoutineToGlobalAddMissingStructures(global, state);
 
   // finish our progress bar
   bar.complete = true;
@@ -85,14 +107,14 @@ export async function ParsedToGlobal(
 
   //  create progress bar
   const bar2 = new progressBar('Resolving methods [:bar] :etas :title', {
-    total: RESOLVED_METHODS.length,
+    total: state.resolvedMethods.length,
     width: 25,
   });
 
   // process all of our parsed routines
-  for (let i = 0; i < RESOLVED_METHODS.length; i++) {
+  for (let i = 0; i < state.resolvedMethods.length; i++) {
     // get the parsed routine
-    const r = RESOLVED_METHODS[i];
+    const { routine: r, context } = state.resolvedMethods[i];
 
     // increment our progress bar
     bar2.tick({
@@ -100,11 +122,11 @@ export async function ParsedToGlobal(
     });
 
     // convert our parsed content to global entries
-    await RoutineToGlobal(r, helpDir, global, parsedDisplay);
+    await RoutineToGlobal(r, context, global, parsedDisplay, state);
   }
 
   // add missing structures
-  RoutineToGlobalAddMissingStructures(global);
+  RoutineToGlobalAddMissingStructures(global, state);
 
   // add missing keywords
   SetKeywordsFromProperties(global);
@@ -138,7 +160,7 @@ export async function ParsedToGlobal(
   }
 
   // finish our progress bar
-  if (RESOLVED_METHODS.length > 0) {
+  if (state.resolvedMethods.length > 0) {
     bar2.complete = true;
     bar2.render();
   }

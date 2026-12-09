@@ -51,8 +51,6 @@ import { RunMCPTestQueryDatasetWithENVI_Raster } from './tools/envi/query-datase
 import { RunMCPTestQueryDatasetWithENVI_ROI } from './tools/envi/query-dataset/mcp-test-query-dataset-with-envi-roi';
 import { RunMCPTestQueryDatasetWithENVI_SpectralLibrary } from './tools/envi/query-dataset/mcp-test-query-dataset-with-envi-spectral-library';
 import { RunMCPTestQueryDatasetWithENVI_Vector } from './tools/envi/query-dataset/mcp-test-query-dataset-with-envi-vector';
-import { RunMCPTestGetENVIToolParametersRegression } from './tools/envi/regression-tests/mcp-test-get-envi-tool-parameters-regression';
-import { RunMCPTestListENVIToolsRegression } from './tools/envi/regression-tests/mcp-test-list-envi-tools-regression';
 import { RunMCPTestControlIDLAndENVISession } from './tools/mcp-test-control-idl-and-envi-session';
 
 /*
@@ -375,21 +373,4 @@ MCP_ENVI_TEST_RUNNER.addTest({
       architecture: ['arm', 'arm64'],
     },
   ],
-});
-
-/**
- * =======================================================================
- * Regression tests
- * =======================================================================
- */
-MCP_ENVI_TEST_RUNNER.addTest({
-  fn: RunMCPTestListENVIToolsRegression,
-  name: 'List ENVI Tools regression test',
-  excludeOS: ENVI_TEST_EXCLUDE_OS,
-});
-
-MCP_ENVI_TEST_RUNNER.addTest({
-  fn: RunMCPTestGetENVIToolParametersRegression,
-  name: 'Get ENVI Tool Parameters regression test',
-  excludeOS: ENVI_TEST_EXCLUDE_OS,
 });

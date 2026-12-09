@@ -4,7 +4,7 @@ import { MCP_TOOL_LOOKUP } from '@idl/types/mcp';
 export const SEARCH_FOR_ROUTINE_DESCRIPTION = `
 Used to search for known IDL routines that you can use to retrieve documentation/more information about.
 
-You can search for one or more of functions, procedures, function methods, procedure methods, structures, and system variables.
+You can search for one or more of functions, procedures, function methods, procedure methods, structures, system variables, and ENVI Tools.
 
 To retrieve more detailed information (i.e. docs), use the returned names with the "${MCP_TOOL_LOOKUP.GET_ROUTINE_DOCS}" tool.
 
@@ -13,8 +13,8 @@ Examples:
 - Searching for function with plot in the name:
   {"routines":[{"name":"plot", "type":"Function"}]}
 
-- Searching for the ENVI Tool/Task "ISODataClassification":
-  {"routines":[{"name":"ISODataClassification", "type":"Function"}]}
+- Searching for the ENVI Tool "ISODataClassification":
+  {"routines":[{"name":"ISODataClassification", "type":"ENVITool"}]}
 
 - Searching for all methods for the ENVIRaster class
   {"routines":[{"name":"enviraster::", "type":"FunctionMethod"}, {"name":"enviraster::", "type":"ProcedureMethod"}]}

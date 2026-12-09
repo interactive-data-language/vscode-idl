@@ -13,7 +13,7 @@ import type { IParsed } from '@idl/types/syntax-tree';
 
 import { Combiner } from './combiner/combiner';
 import { CombinerBasic } from './combiner/combiner-basic';
-import { IndentSpec } from './helpers/indent-spec';
+import { IndentSpecFile } from './helpers/indent-spec-file';
 
 /**
  * Assembles code back together and applies formatting.
@@ -77,7 +77,7 @@ export function Assembler<T extends FormatterType>(
 
       // nest suites and tests for spec files
       if (useOptions.isSpec) {
-        strings = IndentSpec(
+        strings = IndentSpecFile(
           strings,
           useOptions.tabWidth,
           useOptions.spaceOffset,

@@ -31,6 +31,7 @@ import { IDL_TRANSLATION } from '@idl/translation';
 import {
   GLOBAL_TOKEN_SOURCE_LOOKUP,
   type GlobalTokens,
+  type GlobalTokenSource,
   type GlobalTokenType,
 } from '@idl/types/idl-data-types';
 import {
@@ -1139,7 +1140,7 @@ export class IDLIndex {
    * ONLY USE THIS IF NOT LOADING FROM CACHE IN INIT
    */
   loadGlobalTokens(config: IDLExtensionConfig) {
-    const okToLoad: { [key: string]: any } = {};
+    const okToLoad: Partial<Record<GlobalTokenSource, boolean>> = {};
     okToLoad[GLOBAL_TOKEN_SOURCE_LOOKUP.USER] = true;
     okToLoad[GLOBAL_TOKEN_SOURCE_LOOKUP.INTERNAL] = true;
 

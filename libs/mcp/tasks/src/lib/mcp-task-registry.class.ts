@@ -32,6 +32,7 @@ import { toJSONSchema, z } from 'zod';
 import { FilterMCPENVITasks } from './helpers/filter-mcp-envi-tasks';
 import { GetCleanDescription } from './helpers/get-clean-description';
 import { SanitizeInputUriParameters } from './helpers/sanitize-input-uri-parameters';
+import { SimplifyToolJSONSchema } from './helpers/simplify-tool-json-schema';
 import { StrictCheck } from './helpers/strict-check';
 import type {
   IMCPTaskRegistryOptions,
@@ -345,20 +346,12 @@ export class MCPTaskRegistry {
     }
 
     // create input parameters schema
-    const inputSchema = z
-      .strictObject(inputArgs)
-      .describe(
-        `Inputs for running the tool. These *MUST* be specified based on the schema. Summary:\n\n${fullDescription}`,
-      );
-    const inputParameters = toJSONSchema(inputSchema);
+    const inputSchema = z.strictObject(inputArgs).describe(fullDescription);
+    const inputParameters = SimplifyToolJSONSchema(toJSONSchema(inputSchema));
 
     // create output parameters schema
-    const outputParameters = toJSONSchema(
-      z
-        .object(outputArgs)
-        .describe(
-          'Outputs from running the tool. These should *NEVER* be specified and are returned.',
-        ),
+    const outputParameters = SimplifyToolJSONSchema(
+      toJSONSchema(z.object(outputArgs).describe('Outputs, never specify')),
     );
 
     // use the location we were given, or create metadata if we have a file

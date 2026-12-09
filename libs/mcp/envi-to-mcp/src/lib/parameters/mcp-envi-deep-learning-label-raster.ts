@@ -6,6 +6,7 @@ import { FACTORY_LOOKUP } from '../fix-envi-factory';
 FACTORY_LOOKUP['deeplearninglabelraster'] = 'DeepLearningLabelRaster';
 
 ENVI_FILE_EXTENSION_LOOKUP['deeplearninglabelraster'] = '.dat';
+ENVI_FILE_EXTENSION_LOOKUP['envideeplearninglabelraster'] = '.dat';
 
 /**
  * Returns an ENVI Deep Learning Label Raster task parameter for an ENVI Task MCP

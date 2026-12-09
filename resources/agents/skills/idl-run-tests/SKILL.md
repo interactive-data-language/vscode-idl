@@ -12,7 +12,7 @@ Prefer the IDL MCP tools over spawning `idl` from a shell. They manage the IDL s
 Use `run-idl-file` with the full path of the spec:
 
 ```
-run-idl-file  filePath: C:\path\to\repo\src\my_routine.spec.pro
+run-idl-file  uri: C:\path\to\repo\src\my_routine.spec.pro
 ```
 
 - The spec is a main-level program (`f = IDLTestFramework()` ... `end`), so it runs as is.
@@ -24,15 +24,15 @@ run-idl-file  filePath: C:\path\to\repo\src\my_routine.spec.pro
 Run the repository's runner (`run-tests.pro`, see `idl-test-setup`) with `run-idl-file`:
 
 ```
-run-idl-file  filePath: C:\path\to\repo\run-tests.pro
+run-idl-file  uri: C:\path\to\repo\run-tests.pro
 ```
 
 To filter or customize, use `run-idl-code`:
 
 ```idl
-s = IDLTestRunner('C:\path\to\repo')
-passed = s.runTests(filter = 'strings')
-s.generateTestSummary
+r = IDLTestRunner('C:\path\to\repo')
+passed = r.runTests(filter = 'strings')
+r.generateTestSummary
 ```
 
 ```
@@ -52,7 +52,7 @@ IDLTestRunner prints one line per spec file (`Processed file N of M in X.X s (pa
 
 1. Read the `%FAILED%` block: the expectation, `Expected:`/`Received:`, the code snippet (`>` marks the line) and `at file:line`.
 2. `get-idl-state` with `get-output` returns the raw captured output if the result was truncated. `get-errors` lists syntax errors by file.
-3. `get-idl-state` with `get-coverage` and a `filePath` shows code coverage of a source file after a run.
+3. `get-idl-state` with `get-coverage` and a `file` shows code coverage of a source file after a run.
 4. If there is a `.spec.pro.log` next to the spec, open it for the full report and coverage analysis. It is only written when a test fails or the spec can't be run.
 5. Fix the code or spec, then re-run just that spec file.
 

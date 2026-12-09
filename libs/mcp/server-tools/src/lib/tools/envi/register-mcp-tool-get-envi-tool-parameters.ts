@@ -1,5 +1,9 @@
 import type { MCPServer } from '@idl/mcp/server';
-import type { MCPTaskRegistry } from '@idl/mcp/tasks';
+import {
+  GetTaskParametersContent,
+  type ITaskInformation,
+  type MCPTaskRegistry,
+} from '@idl/mcp/tasks';
 import { IDL_TRANSLATION } from '@idl/translation';
 import { MCP_TOOL_LOOKUP } from '@idl/types/mcp';
 import { z } from 'zod';
@@ -26,7 +30,7 @@ export function RegisterMCPTool_GetENVIToolParameters(
         IDL_TRANSLATION.mcp.tools.displayNames[
           MCP_TOOL_LOOKUP.GET_ENVI_TOOL_PARAMETERS
         ],
-      description: `Returns the input and output parameter schemas, and any additional notes, for one ENVI Tool. The ENVI Tool name comes from "${MCP_TOOL_LOOKUP.LIST_ENVI_TOOLS}". This should *ALWAYS* be used before "${MCP_TOOL_LOOKUP.RUN_ENVI_TOOL}". Do not guess parameters.`,
+      description: `Returns the input parameter JSON schema (with a summary of the tool), the output parameter JSON schema, and any additional notes, for one ENVI Tool. The ENVI Tool name comes from "${MCP_TOOL_LOOKUP.LIST_ENVI_TOOLS}". This should *ALWAYS* be used before "${MCP_TOOL_LOOKUP.RUN_ENVI_TOOL}". Inputs *MUST* follow the schema; outputs are returned and must *NEVER* be specified. Do not guess parameters. For IDL code examples, use "${MCP_TOOL_LOOKUP.GET_ROUTINE_DOCS}" with type "ENVITool".`,
       inputSchema: {
         toolName: z
           .string()
@@ -80,32 +84,14 @@ export function RegisterMCPTool_GetENVIToolParameters(
       }
 
       /** Get detail for our task */
-      const detail = registry.getTaskDetail(toolName);
+      const detail = registry.getTaskDetail(toolName) as ITaskInformation;
 
-      // create content
-      const content = [
-        {
-          type: 'text',
-          text: JSON.stringify(detail.inputParameters),
-        },
-        {
-          type: 'text',
-          text: JSON.stringify(detail.outputParameters),
-        },
-      ];
-
-      // check for notes
-      if (Array.isArray(detail.notes)) {
-        content.push({
-          type: 'text',
-          text: `Additional notes: ${JSON.stringify(detail.notes)}`,
-        });
-      }
-
-      // override type, gets mad with the extra push
       return {
         isError: false,
-        content: content as any,
+        content: GetTaskParametersContent(detail).map((text) => ({
+          type: 'text',
+          text,
+        })),
       };
     },
   );

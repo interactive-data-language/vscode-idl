@@ -2,6 +2,7 @@ import { MatchGlobal } from '@idl/shared/extension';
 
 import { INHERITANCE_OVERRIDE } from '../overrides/detail/inheritance-override.interface';
 import { SmartMerge } from '../type-guess/inheritance-guess';
+import type { IDocsContext } from './docs-context.interface';
 import { HTMLToMarkdown } from './html-to-markdown';
 import type { IParsedHTML } from './parser.interface';
 import { LINK_REGEX } from './replace-links';
@@ -14,6 +15,7 @@ export function ResolveSuperclasses(
   className: string,
   superHTML: IParsedHTML[],
   dir: string,
+  context: IDocsContext,
 ) {
   // get the class name that we use
   const useClass = className.toLowerCase();
@@ -31,7 +33,7 @@ export function ResolveSuperclasses(
   const inheritance: string[] = [];
 
   // convert to string
-  const strung = HTMLToMarkdown(superHTML, dir);
+  const strung = HTMLToMarkdown(superHTML, dir, context);
 
   /** Current matches */
   let match: null | RegExpExecArray = MatchGlobal(strung, LINK_REGEX, true);

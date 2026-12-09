@@ -43,14 +43,22 @@ async function Main() {
 
   // call a tool
   console.log(
-    await CallMCPTool(MCP_TOOL_LOOKUP.RUN_ENVI_TOOL, {
-      toolName: 'ISODataClassification',
-      inputParameters: {
-        input_raster: ENVITestDatasets.raster(),
-        output_raster_uri: fileName,
-      },
-      interactive: false,
+    await CallMCPTool(MCP_TOOL_LOOKUP.GET_ROUTINE_DOCS, {
+      routines: [
+        {
+          name: 'ISODataClassification',
+          type: 'ENVITool',
+        },
+      ],
     }),
+    //   await CallMCPTool(MCP_TOOL_LOOKUP.RUN_ENVI_TOOL, {
+    //     toolName: 'ISODataClassification',
+    //     inputParameters: {
+    //       input_raster: ENVITestDatasets.raster(),
+    //       output_raster_uri: fileName,
+    //     },
+    //     interactive: false,
+    //   }),
   );
 }
 

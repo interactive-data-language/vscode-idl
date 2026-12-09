@@ -103,8 +103,11 @@ function IDLParameterToMCPParameter_Recurser(
        */
       case currentType.meta.isUri:
         res = MCP_ENVIURI();
+        if (currentType.meta.pairedParm) {
+          docsOverride = `Specify fully-qualified path for '${currentType.meta.pairedParm}'.`;
+        }
         if (currentType.meta.autoExtension) {
-          docsOverride = `${cleanDocs}. The file extension should match ${currentType.meta.autoExtension}`;
+          docsOverride = `${docsOverride || cleanDocs}\n\nThe file extension should match '${currentType.meta.autoExtension}'`;
         }
         break;
 

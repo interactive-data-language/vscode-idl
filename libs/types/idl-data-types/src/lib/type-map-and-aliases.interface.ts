@@ -64,6 +64,8 @@ export const TYPE_MAP_AND_ALIASES: { [key: string]: IDLTypes } = {
 
   envigeojson: 'ENVIGeoJSON',
 
+  envigltrasterspatialref: 'ENVIGLTRasterSpatialRef',
+
   envigriddefinition: 'ENVIGridDefinition',
 
   envimachinelearningmodel: 'ENVIMachineLearningModel',
@@ -79,6 +81,8 @@ export const TYPE_MAP_AND_ALIASES: { [key: string]: IDLTypes } = {
   envipseudorasterspatialref: 'ENVIPseudoRasterSpatialref',
 
   enviraster: 'ENVIRaster',
+
+  envirastermetadata: 'ENVIRasterMetadata',
 
   envirasterseries: 'ENVIRasterSeries',
 
@@ -103,6 +107,8 @@ export const TYPE_MAP_AND_ALIASES: { [key: string]: IDLTypes } = {
   envitiepointset: 'ENVITiePointSet',
 
   envitime: 'ENVITime',
+
+  enviui: 'ENVIUI',
 
   enviuri: 'ENVIURI',
 

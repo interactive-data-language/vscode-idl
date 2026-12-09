@@ -14,7 +14,7 @@ import {
  * Every time this is called, it updates the name. This means if there are problems
  * and duplicate global routines, the last one found will win.
  */
-export function SaveGlobalDisplayNames(global: GlobalTokens) {
+export function SaveGlobalDisplayNames(global: GlobalTokens): void {
   // process all global routines
   for (let i = 0; i < global.length; i++) {
     IDL_DISPLAY_NAMES[global[i].type][global[i].name] = global[i].meta.display;

@@ -7,5 +7,7 @@
  *
  * This is primarily for display and AutoDoc to have formatting
  * be consistent.
+ *
+ * If there are core structures, they should be added to TYPE_MAP_AND_ALIASES next to this file
  */
 export const CUSTOM_TYPE_DISPLAY_NAMES: { [key: string]: string } = {};

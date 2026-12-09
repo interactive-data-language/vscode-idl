@@ -6,6 +6,7 @@ import { FACTORY_LOOKUP } from '../fix-envi-factory';
 FACTORY_LOOKUP['urlvector'] = 'URLVector';
 
 ENVI_FILE_EXTENSION_LOOKUP['urlvector'] = '.shp';
+ENVI_FILE_EXTENSION_LOOKUP['envivector'] = '.shp';
 
 /**
  * Returns an ENVI Raster task parameter for an ENVI Task MCP

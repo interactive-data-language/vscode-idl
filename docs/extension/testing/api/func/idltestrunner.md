@@ -35,14 +35,14 @@ creates an `idltestframework` object, which holds suites (`idltestframework.suit
 
 ```idl
 ; create the runner (uses idltest.json in this file's folder)
-s = IDLTestRunner()
+r = IDLTestRunner()
 
 ; run every spec file and print/write the summary
-passed = s.runTests()
-s.generateTestSummary
+passed = r.runTests()
+r.generateTestSummary
 
 ; or run only the specs whose path contains 'strings'
-passed = s.runTests(filter = 'strings')
+passed = r.runTests(filter = 'strings')
 ```
 
 

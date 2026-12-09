@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "module": "idl",
+      "sources": [
+        "idl",
+        "internal"
+      ],
+      "file": "global-idl.json",
+      "tokenCount": 3733,
+      "installation": "envi63",
+      "idlDir": "C:\\Program Files\\NV5\\ENVI63\\IDL93",
+      "catalog": "help\\idl_catalog.xml",
+      "subsystem": "idl"
+    },
+    {
+      "module": "envi",
+      "sources": [
+        "envi"
+      ],
+      "file": "global-envi.json",
+      "tokenCount": 2363,
+      "installation": "envi63",
+      "idlDir": "C:\\Program Files\\NV5\\ENVI63\\IDL93",
+      "catalog": "help\\envi_catalog.xml",
+      "subsystem": "envi"
+    },
+    {
+      "module": "envi-dl",
+      "sources": [
+        "envi-dl"
+      ],
+      "file": "global-envi-dl.json",
+      "tokenCount": 179,
+      "installation": "envi62",
+      "idlDir": "C:\\Program Files\\NV5\\ENVI62\\IDL92",
+      "catalog": "help\\deeplearning_catalog.xml",
+      "subsystem": "deep_learning"
+    },
+    {
+      "module": "envi-ml",
+      "sources": [
+        "envi-ml"
+      ],
+      "file": "global-envi-ml.json",
+      "tokenCount": 75,
+      "installation": "envi63",
+      "idlDir": "C:\\Program Files\\NV5\\ENVI63\\IDL93",
+      "catalog": "help\\machinelearning_catalog.xml",
+      "subsystem": "machine_learning"
+    },
+    {
+      "module": "envi-fa",
+      "sources": [
+        "envi-fa"
+      ],
+      "file": "global-envi-fa.json",
+      "tokenCount": 12,
+      "installation": "envi63",
+      "idlDir": "C:\\Program Files\\NV5\\ENVI63\\IDL93",
+      "catalog": "help\\online_help\\Subsystems\\feature_assistant\\featureassistant_catalog.xml",
+      "subsystem": "feature_assistant"
+    },
+    {
+      "module": "sar-e",
+      "sources": [
+        "sar-e"
+      ],
+      "file": "global-sar-e.json",
+      "tokenCount": 0
+    }
+  ]
+}
