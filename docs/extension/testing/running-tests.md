@@ -34,11 +34,11 @@ Use **Compile + Run** on the spec file in IDL for VSCode. Depending on your sett
 `IDLTestRunner` finds the specs in a folder (using `idltest.json` when present), runs each one in a clean IDL process, and summarizes the results.
 
 ```idl
-s = IDLTestRunner('C:\path\to\repo')              ; only needed if not next to idltest.json
-passed = s.runTests()                             ; returns true if everything passed
-passed = s.runTests(filter = 'strings')           ; only specs with "strings" in the path
-result = s.runFile('C:\path\to\a.spec.pro')       ; one file
-s.writeReport, 'results.xml'                      ; JUnit XML, or use .json
+r = IDLTestRunner('C:\path\to\repo')              ; only needed if not next to idltest.json
+passed = r.runTests()                             ; returns true if everything passed
+passed = r.runTests(filter = 'strings')           ; only specs with "strings" in the path
+result = r.runFile('C:\path\to\a.spec.pro')       ; one file
+r.writeReport, 'results.xml'                      ; JUnit XML, or use .json
 ```
 
 - A passing file prints `Processed file N of M in X.X s (path)`
