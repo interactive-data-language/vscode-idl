@@ -5,38 +5,29 @@ import { AddStructureDocs } from './helpers/add-structure-docs';
 import { CreateGetSetPropertyMethods } from './helpers/create-get-set-property-methods';
 import { ParsedToGlobal } from './helpers/parsed-to-global';
 import { SetTaskTypes } from './helpers/set-task-types';
-import { IDL_DIR } from './idl-dir.interface';
+import { WriteGlobalArtifacts } from './helpers/write-global-artifacts';
+import { LoadDocsParserInputs } from './load-docs-parser-inputs';
 import { MergeGlobalsForTypes } from './overrides/globals-for-types';
 import { UNKNOWN_GUESSES } from './type-guess/type-guess';
 
 async function Main() {
-  /**
-   * Folder with all of the help content
-   */
-  const helpDir = `${IDL_DIR}/help/online_help/Subsystems`;
-
-  /** JSON file that was generated in IDL */
-  const jsonUri = join(
-    process.cwd(),
-    `resources`,
-    `idl`,
-    `routines`,
-    `routines.json`,
-  );
+  const inputs = LoadDocsParserInputs(process.cwd());
 
   console.log();
   console.log(
-    'Running this app requires ENVI, IDL, and ENVI Deep Learning be installed in order to run',
+    'Parsing documentation from the catalogs and installations in docs-parser.config.json',
   );
 
   /** Get our global tokens to store in the language server */
-  const global = await ParsedToGlobal(jsonUri, helpDir);
+  const global = await ParsedToGlobal(inputs);
 
   // marge manual entries for types
-  MergeGlobalsForTypes(global);
+  if (inputs.some((input) => input.module === 'idl')) {
+    MergeGlobalsForTypes(global);
+  }
 
   // properly handle all task files
-  await SetTaskTypes(global);
+  await SetTaskTypes(global, inputs);
 
   // set all get/set property methods
   CreateGetSetPropertyMethods(global);
@@ -45,9 +36,10 @@ async function Main() {
   AddStructureDocs(global);
 
   // write to disk
-  writeFileSync(
-    join(process.cwd(), 'resources/idl/routines/global.json'),
-    JSON.stringify(global),
+  WriteGlobalArtifacts(
+    global,
+    join(process.cwd(), 'resources', 'idl', 'routines'),
+    inputs,
   );
 
   /**

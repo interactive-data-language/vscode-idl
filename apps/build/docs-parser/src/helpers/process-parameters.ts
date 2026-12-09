@@ -1,5 +1,6 @@
 import { dirname } from 'path';
 
+import type { IDocsContext } from './docs-context.interface';
 import { HTMLToMarkdown } from './html-to-markdown';
 import { JoinCode } from './join-code';
 import type {
@@ -13,6 +14,7 @@ import type {
 export async function ProcessParameters(
   params: IParameterHTML,
   file: string,
+  context: IDocsContext,
 ): Promise<IParameterDocs> {
   // get folder our file lives in
   const dir = dirname(file);
@@ -32,7 +34,7 @@ export async function ProcessParameters(
     await JoinCode(res);
 
     // convert the rest to markdown and save
-    docs[keys[j]] = HTMLToMarkdown(res, dir);
+    docs[keys[j]] = HTMLToMarkdown(res, dir, context);
   }
 
   return docs;

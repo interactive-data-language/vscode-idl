@@ -16,15 +16,19 @@ Important to know since we will be changing our URL here shortly.
 >
 > This needs to be manual for now as it requires you to have our core software installed locally.
 
-1. Install the latest ENVI and IDL
+1. Install the ENVI and IDL versions that supply the catalogs you want to document.
 
-2. Install the latest ENVI Deep Learning
+2. Install any modules you want to document in their corresponding installations.
 
-3. If there are any new modules that include routines and their docs that are not a part of the above, also install them
+3. Edit `docs-parser.config.json` at the repository root to select each module's
+   installation and catalog.
 
-4. From IDL, compile and run `tools/idl/catalog_to_json.pro` to update a JSON file containing the internal routines from "\_catalog.xml" files
+4. From **each selected version of IDL**, compile and run
+   `tools/idl/catalog_to_json.pro`. It reads the shared config and updates only
+   the routine snapshots for modules assigned to that running installation.
 
-5. Run `nx serve build-docs-parser` to process the JSON file from step 4. This will:
+5. From the repository root, run `npx nx serve build-docs-parser` to process the
+   snapshots from step 4. This will:
 
 - Find the actual docs HTML files in the ENVI and IDL installation for every routine
 
@@ -34,4 +38,78 @@ Important to know since we will be changing our URL here shortly.
 
 - Saves as JSON to disk
 
-- At runtime, this JSON file is parsed and added to the global lookup to support hover help and, eventually, autocomplete
+- At runtime, the manifest's enabled module files are parsed and added to the
+  global lookup to support hover help and autocomplete
+
+## Catalog and Installation Selection
+
+`docs-parser.config.json` separates installation aliases (`installations`) from
+module selections (`modules`). Each installation has an absolute `idlDir`.
+Each module selects an installation alias, a catalog path relative to that IDL
+directory, and the name of its owned HTML `subsystem` (for example,
+`deep_learning`). Catalogs can include references to core routines; only entries
+whose resolved links belong to the configured subsystem are exported.
+
+The initial config selects IDL, ENVI, Machine Learning, and Feature Assistant
+from ENVI 6.3 / IDL 9.3, and Deep Learning from ENVI 6.2 / IDL 9.2. Feature
+Assistant's catalog is nested under its HTML subsystem rather than directly
+under `help`.
+
+Omit a module from `modules` to disable it. Its global artifact will be empty.
+Configured catalogs are required: a missing catalog or snapshot fails explicitly,
+without falling back to another installation or the old combined `routines.json`.
+SAR Essentials extraction remains unsupported; do not select its catalog yet.
+
+The IDL exporter writes `routines-<module>.json` snapshots directly under the
+repository's ignored `tmp` folder. These are intermediate parser inputs, not
+runtime resources. The parser reads them only from `tmp`, without falling back
+to old resource-folder snapshots. Each snapshot contains `version: 1`, `module`,
+`installation`, `idlDir`, `catalog`, `subsystem`, and a `routines` array. The parser
+verifies that the snapshot matches the current selection, including its token sources.
+After changing a selection, refresh its snapshot in the corresponding IDL
+runtime before parsing. Running the exporter in an older installation does not
+overwrite snapshots assigned to a newer one.
+If `tmp` is cleaned, regenerate the selected snapshots in IDL before parsing.
+
+HTML, linked methods/properties, and task definitions use the selected
+installation for their module. IDL tasks retain the `IDL` prefix; ENVI task
+discovery excludes IDL's task directory to avoid same-name schema collisions.
+Shared enrichment still operates on the combined
+selected token set before output is partitioned. Automatically launching IDL to
+refresh snapshots is intentionally deferred; extraction is still manual.
+
+## Generated Global Artifacts
+
+The docs parser still processes and enriches the complete token set before
+writing outputs to `resources/idl/routines`.
+
+- `global-idl.json` contains both `idl` and `internal` sources.
+- `global-envi.json`, `global-envi-dl.json`, `global-envi-ml.json`,
+  `global-envi-fa.json`, and `global-sar-e.json` contain their matching sources.
+- `global-manifest.json` lists module names, owned sources, relative filenames,
+  and token counts. Selected modules also include their `installation`, `idlDir`,
+  `catalog`, and `subsystem` provenance. Its `version` is the manifest format
+  version, not an IDL, ENVI, or module release version.
+
+Each module file uses the existing `GlobalTokens` array format and preserves the
+relative order of its tokens. Every token must belong to exactly one module;
+unmapped sources fail the build before any artifacts are written. Empty modules
+are written as `[]`, replacing any content from an earlier build. In particular,
+the SAR Essentials file can be empty because its catalog is currently skipped.
+
+Programmatic consumers can read the manifest's `modules` array and load each
+`file` relative to the manifest directory. Use this explicit inventory rather
+than loading unrelated or stale files with a broad glob. Combining module arrays
+preserves token contents and relative order within each module. The manifest
+defines the inter-module loading order.
+
+The runtime loader uses this manifest, not a combined `global.json`; the docs
+parser no longer generates that aggregate. Existing consumers of
+`IDL_GLOBAL_TOKENS` continue to receive one in-memory array. Developer preferences
+skip disabled module files, while the shared IDL file is filtered by source so
+native `internal` tokens remain available when IDL library tokens are disabled.
+Worker threads still strip documentation after loading, and tests still load
+all modules once. Missing enabled files, invalid manifests, token count
+mismatches, and foreign token sources fail explicitly without an aggregate
+fallback. Unlisted files are ignored. The manifest and all module files are
+included in the extension package.

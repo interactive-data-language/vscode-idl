@@ -2,7 +2,7 @@ import { MatchGlobal } from '@idl/shared/extension';
 import { existsSync } from 'fs';
 import { basename, dirname } from 'path';
 
-import { IDL_DIR } from '../idl-dir.interface';
+import type { IDocsContext } from './docs-context.interface';
 import { ResolveLinks } from './resovle-links';
 
 /**
@@ -33,7 +33,11 @@ const IMAGE_REGEX = /\.(png|jpeg|jpg|tif|tiff|gif)/i;
  * TODO: We could maybe try to have file URLs or links to our online docs
  * instead.
  */
-export function ReplaceLinks(mdStrings: string, folder: string) {
+export function ReplaceLinks(
+  mdStrings: string,
+  folder: string,
+  context: IDocsContext,
+) {
   /** Current matches */
   let match: null | RegExpExecArray = MatchGlobal(mdStrings, LINK_REGEX, true);
 
@@ -71,7 +75,7 @@ export function ReplaceLinks(mdStrings: string, folder: string) {
         if (existsSync(imFile)) {
           // get a new link to our hosted docs
           newLink = `[${front}](${imFile
-            .replace(IDL_DIR, 'IDL_DIR')
+            .replace(context.idlDir, 'IDL_DIR')
             .replace(/\\/g, '/')})`;
         } else {
           console.log('');
@@ -102,7 +106,7 @@ export function ReplaceLinks(mdStrings: string, folder: string) {
             // get the folder path for local docs, can translate to online
             // help at click-time
             const dir = `${dirname(imFile)
-              .replace(`${IDL_DIR}\\help\\online_help`, 'IDL_DOCS/..')
+              .replace(context.onlineHelpDir, 'IDL_DOCS/..')
               .replace(/\\/g, '/')}`;
 
             // get a new link to our hosted docs

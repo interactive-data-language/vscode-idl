@@ -1,25 +1,45 @@
 compile_opt idl2
 
-; build the output directory, which lives at idl/routines from the repo root
+; Intermediate catalog snapshots live in the repository's ignored tmp folder.
 repoRoot = file_dirname(file_dirname(file_dirname(routine_filepath())))
-outDir = repoRoot + path_sep() + 'resources' + path_sep() + 'idl' + path_sep() + 'routines'
-
-; track all of the names
-allNames = orderedhash(/fold_case)
-
-; search for the data catalog files
-files = file_search(!dir + path_sep() + 'help', '*_catalog.xml', count = nFiles)
-
-; make sure that we found file
-if ~nFiles then begin
-  message, 'No files found where expected!'
-endif
+outDir = repoRoot + path_sep() + 'tmp'
 
 ; source map
 sourceMap = getSourceMap()
 
 ; source maps to skip
 skipSourceMaps = getSkipSourceMaps()
+
+; Only extract modules assigned to this running version of IDL.
+configFile = repoRoot + path_sep() + 'docs-parser.config.json'
+config = json_parse(configFile)
+installations = config['installations']
+modules = config['modules']
+selectedModules = orderedhash()
+files = list()
+foreach moduleName, modules.keys() do begin
+  selection = modules[moduleName]
+  if ~selection.hasKey('subsystem') then message, 'Missing help subsystem for module: ' + moduleName
+  installationName = selection['installation']
+  if ~installations.hasKey(installationName) then message, 'Unknown installation: ' + installationName
+  installation = installations[installationName]
+  if strlowcase(file_expand_path(installation['idlDir'])) ne strlowcase(file_expand_path(!dir)) then continue
+
+  catalogFile = !dir + path_sep() + selection['catalog']
+  if ~file_test(catalogFile, /regular) then message, 'Configured catalog does not exist: ' + catalogFile
+  subsystemDir = strjoin([!dir, 'help', 'online_help', 'Subsystems', selection['subsystem']], path_sep())
+  if ~file_test(subsystemDir, /directory) then message, 'Configured HTML subsystem does not exist: ' + subsystemDir
+  baseFile = file_basename(catalogFile)
+  if ~sourceMap.hasKey(baseFile) then message, 'Unknown catalog source: ' + baseFile
+  if sourceMap[baseFile] ne moduleName then message, 'Catalog does not match module: ' + moduleName
+  if skipSourceMaps.hasKey(baseFile) then message, 'Configured catalog is currently unsupported: ' + baseFile
+  files.add, catalogFile
+  selectedModules[moduleName] = selection
+endforeach
+if files.length eq 0 then message, 'No catalogs are assigned to this IDL installation in docs-parser.config.json'
+
+; track all of the names
+allNames = orderedhash(/fold_case)
 
 ;+ internal procedures
 internalPro = routine_info(/system)
@@ -41,13 +61,8 @@ for i = 0, n_elements(internalFunc) - 1 do internalFuncHash[internalFunc[i]] = !
 ; files = files[idxKeep]
 ; endif
 
-; parse files if we have not already
-; this is a main level program to store the results in memory
-; because they are large XML files to parse
-; idl-disable-next-line var-use-before-def
-if ~isa(parsedFiles, 'hash') then begin
-  parsedFiles = orderedhash()
-endif
+; A manual refresh must not reuse XML parsed by an earlier run.
+parsedFiles = orderedhash()
 
 ; track number of processed items
 nProcessed = 0
@@ -56,7 +71,7 @@ nProcessed = 0
 allItems = list()
 
 ; add a few manual items that are missing from the XML files
-allItems.add, hash('name', 'CLI_Progress::Initialize', 'link', 'CLI_Progress.htm#Initialize', 'type', 'pm', 'source', 'idl')
+if selectedModules.hasKey('idl') then allItems.add, hash('name', 'CLI_Progress::Initialize', 'link', 'CLI_Progress.htm#Initialize', 'type', 'pm', 'source', 'idl')
 
 ; type overrides for routine types
 typeOverride = getTypeOverrides()
@@ -66,6 +81,8 @@ nameOverride = getNameOverrides()
 
 ; process each file
 foreach file, files do begin
+  ; Catalogs contain references to other modules; do not deduplicate across them.
+  allNames = orderedhash(/fold_case)
   ;+ base file
   baseFile = file_basename(file)
 
@@ -100,7 +117,7 @@ foreach file, files do begin
       lastCount = allItems.length
 
       ; extract items from our catalog entry
-      catalog_to_json_extract_items, mainKey, item, nProcessed, allItems, allNames, tooltips
+      catalog_to_json_extract_items, mainKey, item, nProcessed, allItems, allNames, tooltips, catalog_source = source
 
       ; skip if nothing new
       if (allItems.length eq lastCount) then continue
@@ -213,14 +230,6 @@ foreach item, allItems do begin
   ; get duplicate name
   dupName = item['name'] + ' ' + item['type']
 
-  ; skip if duplicate
-  if processed.hasKey(dupName) then begin
-    continue
-  endif
-
-  ; save as processed
-  processed[dupName] = !true
-
   ; validate type
   if ~item.hasKey('type') || item['type'] eq 'populate' then begin
     autoOverride.add, 'typeOverride["' + itemName + '"] = "populate"'
@@ -249,6 +258,14 @@ foreach item, allItems do begin
     message, 'Missing file for item "' + item['name'] + '"'
   endelse
 
+  ; Ignore cross-references that belong to another help subsystem.
+  moduleName = item['source'] eq 'internal' ? 'idl' : item['source']
+  selection = selectedModules[moduleName]
+  if ~item['link'].startsWith('/' + selection['subsystem'] + '/') then continue
+  processedName = moduleName + ':' + dupName
+  if processed.hasKey(processedName) then continue
+  processed[processedName] = !true
+
   ; check if we have properties
   if item.hasKey('properties') then begin
     ; get the docs file we need
@@ -272,13 +289,23 @@ endforeach
 ; stop if types are not perfect
 if typeStahp then message, 'Missing types detected, see above for details and please correct'
 
-; write to a file on disk
+; Write selected modules only; snapshots from other installations are untouched.
 print, 'Exporting to disk'
-str = json_serialize(saveItems)
-
-; write to disk
-openw, lun, outDir + path_sep() + 'routines.json', lun, /get_lun
-printf, lun, str
-free_lun, lun
+file_mkdir, outDir
+foreach moduleName, selectedModules.keys() do begin
+  moduleItems = list()
+  foreach item, saveItems do begin
+    source = item['source']
+    if (source eq moduleName) || ((moduleName eq 'idl') && (source eq 'internal')) then moduleItems.add, item
+  endforeach
+  selection = selectedModules[moduleName]
+  snapshot = hash('version', 1, 'module', moduleName, 'installation', selection['installation'], $
+    'idlDir', !dir, 'catalog', selection['catalog'], 'subsystem', selection['subsystem'], 'routines', moduleItems)
+  outputFile = outDir + path_sep() + 'routines-' + moduleName + '.json'
+  openw, lun, outputFile, /get_lun
+  printf, lun, json_serialize(snapshot)
+  free_lun, lun
+  print, 'Saved: ' + outputFile
+endforeach
 
 end

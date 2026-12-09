@@ -13,6 +13,7 @@ import { basename, join } from 'path';
 
 import type { IHTMLByRoutine, IRoutineHTML } from '../main.interface';
 import { InheritanceGuess } from '../type-guess/inheritance-guess';
+import type { IDocsContext, IDocsParserState } from './docs-context.interface';
 import { ElementsToText } from './elements-to-text';
 import { HTMLToDocs } from './html-to-docs';
 import { HTMLToMarkdownBasic } from './html-to-markdown';
@@ -426,7 +427,9 @@ export async function ParseDocsHTML(docsFile: string) {
 export async function DocsParser(
   file: string,
   lookup: GlobalDisplayNameLookup,
+  context: IDocsContext,
+  state: IDocsParserState,
 ) {
   // convert all to HTML and return
-  return HTMLToDocs(await ParseDocsHTML(file), file, lookup);
+  return HTMLToDocs(await ParseDocsHTML(file), file, lookup, context, state);
 }

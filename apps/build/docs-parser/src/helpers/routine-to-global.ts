@@ -30,10 +30,7 @@ import { FUNCTION_METHOD_OVERRIDE } from '../overrides/detail/function-methods.i
 import { FUNCTION_OVERRIDE } from '../overrides/detail/functions.interface';
 import { PROCEDURE_METHOD_OVERRIDE } from '../overrides/detail/procedure-methods.interface';
 import { PROCEDURE_OVERRIDE } from '../overrides/detail/procedures.interface';
-import {
-  ADD_STRUCTURES,
-  STRUCTURE_OVERRIDE,
-} from '../overrides/detail/structures.interface';
+import { STRUCTURE_OVERRIDE } from '../overrides/detail/structures.interface';
 import { HAS_EXTRA_KEYWORDS } from '../overrides/properties-and-keywords/has-extra-keywords';
 import { KEYWORD_ARE_PROPS } from '../overrides/properties-and-keywords/keywords-are-props';
 import { PROPERTIES_ARE_KEYWORDS } from '../overrides/properties-and-keywords/properties-are-keywords';
@@ -56,24 +53,13 @@ import type { IParameterOverride } from '../overrides/types/types.interface';
 import { InheritanceGuess } from '../type-guess/inheritance-guess';
 import { TypeGuess } from '../type-guess/type-guess';
 import { MethodDisplayName, StructureDisplayName } from './display-names';
+import type { IDocsContext, IDocsParserState } from './docs-context.interface';
 import { DocsParser } from './docs-parser';
 import type { IParameterDocs } from './process-parameters.interface';
 import { SKIP_GLOBAL } from './skip-routines.interface';
 
-/**
- * Lookup of read + processed files for quick access + parsing later if we
- * have multiple entries int he same file
- */
-const LOOKUP: { [key: string]: IDocsByRoutine } = {};
-
 // /** Default source for our routines */
 // const SOURCE = GLOBAL_TOKEN_SOURCE_LOOKUP.INTERNAL;
-
-/**
- * Track the names of struct we have processed already
- * so we don't duplicate effort
- */
-const STRUCTURES: { [key: string]: boolean } = {};
 
 /** Default dir for parameters */
 const DEFAULT_DIRECTION: ParameterDirection = 'bidirectional';
@@ -205,9 +191,10 @@ function MergeEntries(
  */
 export async function RoutineToGlobal(
   r: IGlobalFromIDL,
-  helpDir: string,
+  context: IDocsContext,
   global: GlobalTokens,
   lookup: GlobalDisplayNameLookup,
+  state: IDocsParserState,
 ) {
   /** Type of global token we got from IDL */
   let type = r.type;
@@ -240,33 +227,40 @@ export async function RoutineToGlobal(
   const link = split.length > 1 ? split[1] : '';
 
   // make the path to the file
-  const path = join(`${helpDir}${file}`);
+  const path = join(`${context.helpDir}${file}`);
 
   /** Docs parsed for our file */
   let parsed: IDocsByRoutine;
   try {
     // check if in our lookup otherwise parse
-    if (file in LOOKUP) {
-      parsed = LOOKUP[file];
+    if (path in state.docs) {
+      parsed = state.docs[path];
     } else {
-      parsed = await DocsParser(path, lookup);
+      parsed = await DocsParser(path, lookup, context, state);
 
       // save in our lookup
-      LOOKUP[file] = parsed;
+      state.docs[path] = parsed;
     }
   } catch (err) {
     console.log('');
     console.log(`Error while processing file: ${JSON.stringify(path)}`);
     console.log(err);
-    process.exit(1);
+    throw err;
   }
 
   // extra cases for our use name
   let keyName = useName;
   if (!(keyName in parsed)) {
     // handle a few edge cases with ENVI Deep learning
-    if (keyName.startsWith('envi') && keyName.endsWith('task')) {
-      keyName = keyName.substring(4, keyName.length - 4) + ' task';
+    if (
+      (keyName.startsWith('envi') || keyName.startsWith('idl')) &&
+      keyName.endsWith('task')
+    ) {
+      keyName =
+        keyName.substring(
+          keyName.startsWith('envi') ? 4 : 3,
+          keyName.length - 4,
+        ) + ' task';
     }
 
     // edge cases with typos
@@ -297,7 +291,7 @@ export async function RoutineToGlobal(
       console.log(
         'See if we need a new entry around line 475 in catalog_to_json.pro, re-run that, and try this again',
       );
-      process.exit(1);
+      throw new Error(`Routine "${keyName}" is missing from "${path}".`);
     }
   }
 
@@ -520,8 +514,8 @@ export async function RoutineToGlobal(
         }
 
         // save to revisit if needed
-        if (!(splitName[0] in STRUCTURES)) {
-          ADD_STRUCTURES[splitName[0]] = {
+        if (!(splitName[0] in state.structures)) {
+          state.missingStructures[splitName[0]] = {
             display: name.split('::')[0],
             source,
           };
@@ -716,8 +710,8 @@ export async function RoutineToGlobal(
       }
 
       // save to revisit if needed
-      if (!(splitName[0] in STRUCTURES)) {
-        ADD_STRUCTURES[splitName[0]] = {
+      if (!(splitName[0] in state.structures)) {
+        state.missingStructures[splitName[0]] = {
           display: name.split('::')[0],
           source,
         };
@@ -808,7 +802,10 @@ export async function RoutineToGlobal(
    * Check for structure definition as well (i.e. we parsed properties) from the same file which
    * is primarily a pattern for the ENVI API
    */
-  if ((hasProps && !(useName in STRUCTURES)) || inheritanceGuess.length > 0) {
+  if (
+    (hasProps && !(useName in state.structures)) ||
+    inheritanceGuess.length > 0
+  ) {
     // populate function values in type overrides
     if (!(useName in IDL_STRUCTURE_TYPE_OVERRIDES)) {
       IDL_STRUCTURE_TYPE_OVERRIDES[useName] = {
@@ -853,10 +850,10 @@ export async function RoutineToGlobal(
       global.push(struct);
 
       // save that we processed this structure already
-      STRUCTURES[useName] = true;
+      state.structures[useName] = true;
 
       // clean up that we have added our structure
-      delete ADD_STRUCTURES[useName];
+      delete state.missingStructures[useName];
     }
   }
 }
@@ -865,12 +862,15 @@ export async function RoutineToGlobal(
  * Adds any missing struct to our global lookup where we don't
  * have hard-coded docs, but we found methods for the class
  */
-export function RoutineToGlobalAddMissingStructures(global: GlobalTokens) {
+export function RoutineToGlobalAddMissingStructures(
+  global: GlobalTokens,
+  state: IDocsParserState,
+) {
   const funcs = global.filter(
     (item) => item.type === GLOBAL_TOKEN_TYPES.FUNCTION,
   ) as IGlobalIndexedToken<GlobalFunctionToken>[];
 
-  const keys = Object.keys(ADD_STRUCTURES);
+  const keys = Object.keys(state.missingStructures);
   for (let i = 0; i < keys.length; i++) {
     // skip if not a real structure
     if (keys[i].includes('::')) {
@@ -886,10 +886,10 @@ export function RoutineToGlobalAddMissingStructures(global: GlobalTokens) {
       pos: [0, 0, 0],
       meta: {
         display: StructureDisplayName(
-          ADD_STRUCTURES[keys[i]].display,
+          state.missingStructures[keys[i]].display,
           STRUCTURE_OVERRIDE[keys[i]] || {},
         ),
-        source: ADD_STRUCTURES[keys[i]].source,
+        source: state.missingStructures[keys[i]].source,
         docs: '',
         inherits: InheritanceGuess(keys[i]),
         props: Object.assign(
@@ -908,9 +908,9 @@ export function RoutineToGlobalAddMissingStructures(global: GlobalTokens) {
     global.push(struct);
 
     // save that we processed this structure already
-    STRUCTURES[keys[i]] = true;
+    state.structures[keys[i]] = true;
 
     // clean up that we have added our structure
-    delete ADD_STRUCTURES[keys[i]];
+    delete state.missingStructures[keys[i]];
   }
 }

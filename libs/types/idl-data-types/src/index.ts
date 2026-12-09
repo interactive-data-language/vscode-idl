@@ -1,4 +1,5 @@
 export * from './lib/custom-type-display-names.interface';
+export * from './lib/global-docs.interface';
 export * from './lib/global-types.interface';
 export * from './lib/idl-data-types.interface';
 export * from './lib/idl-type-constants.interface';
