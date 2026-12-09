@@ -80,6 +80,8 @@ export const TYPE_MAP_AND_ALIASES: { [key: string]: IDLTypes } = {
 
   enviraster: 'ENVIRaster',
 
+  envirastermetadata: 'ENVIRasterMetadata',
+
   envirasterseries: 'ENVIRasterSeries',
 
   enviroi: 'ENVIROI',
@@ -103,6 +105,8 @@ export const TYPE_MAP_AND_ALIASES: { [key: string]: IDLTypes } = {
   envitiepointset: 'ENVITiePointSet',
 
   envitime: 'ENVITime',
+
+  enviui: 'ENVIUI',
 
   enviuri: 'ENVIURI',
 

@@ -108,10 +108,11 @@ parser no longer generates that aggregate. Existing consumers of
 `IDL_GLOBAL_TOKENS` continue to receive one in-memory array. Developer preferences
 skip disabled module files, while the shared IDL file is filtered by source so
 native `internal` tokens remain available when IDL library tokens are disabled.
-When indexing globals, class display names are registered before embedded
-property, parameter, return, and system-variable types are refreshed. This
-preserves canonical casing in live hover help even when stored type metadata
-was generated before its class display name was available.
+Known, static type names are normalized through `TYPE_MAP_AND_ALIASES` in
+`libs/types/idl-data-types/src/lib/type-map-and-aliases.interface.ts`.
+The custom display-name lookup supports user-defined types; registering display
+names must not rewrite routine type metadata. After adding static aliases,
+regenerate documentation artifacts to refresh stored type names.
 Worker threads still strip documentation after loading, and tests still load
 all modules once. Missing enabled files, invalid manifests, token count
 mismatches, and foreign token sources fail explicitly without an aggregate
