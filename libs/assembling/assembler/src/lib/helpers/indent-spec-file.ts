@@ -25,7 +25,7 @@ const END_REGEX = /^end\s*(;.*)?$/i;
  * Expects lines that have already been formatted (i.e. routine bodies
  * are indented so `end` for routines is the only `end` at the base indent).
  */
-export function IndentSpec(
+export function IndentSpecFile(
   lines: string[],
   tabWidth: number,
   spaceOffset = 0,

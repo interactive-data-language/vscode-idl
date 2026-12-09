@@ -112,13 +112,13 @@ A small main-level program next to `idltest.json` that runs every test.
 compile_opt idl2
 
 ; create test class - next to idltest.json
-s = sol()
+r = IDLTestRunner()
 
 ; run all tests
-status = s.runTests()
+status = r.runTests()
 
 ; write summary to disk
-s.generateTestSummary
+r .generateTestSummary
 
 end
 ```
