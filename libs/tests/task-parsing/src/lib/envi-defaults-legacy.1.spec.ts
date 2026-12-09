@@ -406,7 +406,7 @@ describe(`[auto generated] Correctly parse URI parameters and set defaults`, () 
                   display: 'String',
                   serialized: 'String',
                   args: [],
-                  meta: { isUri: true },
+                  meta: { default: '!', isUri: true },
                 },
               ],
               req: false,

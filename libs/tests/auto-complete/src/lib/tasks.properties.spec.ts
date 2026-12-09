@@ -38,7 +38,7 @@ describe(`[auto generated] Task auto complete`, () => {
         documentation: {
           kind: 'markdown',
           value:
-            'A Boolean that returns `true` if the task was aborted during Execute. Not all tasks support aborting; in these cases the property always returns `false`. ',
+            'A Boolean that returns `true` if the task was aborted during Execute. Not all tasks support aborting; in these cases the property always returns `false`.',
         },
       },
       {

@@ -168,14 +168,19 @@ describe(`[auto generated] Custom block auto-complete`, () => {
         sortText: '90',
         detail: 'System Variable',
       },
-      { label: 'printf', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'openu', kind: 3, sortText: '40', detail: 'Procedure' },
       {
-        label: 'ENVITensorBoard',
+        label: 'ENVIPointCloudMetadata',
         kind: 3,
         sortText: '40',
         detail: 'Procedure',
       },
-      { label: 'openr', kind: 3, sortText: '40', detail: 'Procedure' },
+      {
+        label: 'ENVICalibrateRaster',
+        kind: 3,
+        sortText: '40',
+        detail: 'Procedure',
+      },
     ];
 
     // verify results
@@ -330,14 +335,19 @@ describe(`[auto generated] Custom block auto-complete`, () => {
         sortText: '90',
         detail: 'System Variable',
       },
-      { label: 'printf', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'openu', kind: 3, sortText: '40', detail: 'Procedure' },
       {
-        label: 'ENVITensorBoard',
+        label: 'ENVIPointCloudMetadata',
         kind: 3,
         sortText: '40',
         detail: 'Procedure',
       },
-      { label: 'openr', kind: 3, sortText: '40', detail: 'Procedure' },
+      {
+        label: 'ENVICalibrateRaster',
+        kind: 3,
+        sortText: '40',
+        detail: 'Procedure',
+      },
     ];
 
     // verify results

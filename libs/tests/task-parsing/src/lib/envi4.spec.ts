@@ -1183,7 +1183,11 @@ describe(`[auto generated] Correctly parse task file`, () => {
                   display: 'String',
                   serialized: 'String',
                   args: [],
-                  meta: { default: '!', isUri: true },
+                  meta: {
+                    default: '!',
+                    pairedParm: 'output_raster',
+                    isUri: true,
+                  },
                 },
               ],
               req: false,

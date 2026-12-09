@@ -109,7 +109,7 @@ describe(`[auto generated] Basic checks for call_procedure hover help`, () => {
       '    ',
       '    ```',
       '    ',
-      '    On input, IDL can recognize any of these, but on output, it uses the same standard representation on all platforms. This promotes cross-platform consistency. To cause IDL to use the system C library `sprintf()` function to format such values, yielding the native representation for that platform, set the STDIO\\_NON\\_FINITE keyword. ',
+      '    On input, IDL can recognize any of these, but on output, it uses the same standard representation on all platforms. This promotes cross-platform consistency. To cause IDL to use the system C library `sprintf()` function to format such values, yielding the native representation for that platform, set the STDIO\\_NON\\_FINITE keyword.',
       '',
       '',
       '',

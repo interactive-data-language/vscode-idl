@@ -138,7 +138,7 @@ describe(`[auto generated] Correctly find find definition from obj new`, () => {
       '',
       '    Set this keyword as a placeholder for a color table that will be used when you display a single band from a raster. The color table is a two-dimensional byte array of 3 x _n_Colors, where _n_Colors is typically 256\\. The default color table scale ramp is from 0 to 255\\. See [ENVIColorMap](command:idl.docs.openLink?%7B%22link%22:%22IDL_DOCS/../Subsystems/envi/Content/ExtendCustomize/ENVIColorMap.htm%22%7D) for details.',
       '    ',
-      '    The color table is not applicable when displaying an RGB three-band image or a classification image. ',
+      '    The color table is not applicable when displaying an RGB three-band image or a classification image.',
       '',
       '- **coord_sys**: in, optional, ENVICoordSys',
       '',

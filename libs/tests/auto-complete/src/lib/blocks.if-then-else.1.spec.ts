@@ -179,15 +179,16 @@ describe(`[auto generated] Custom block auto-complete`, () => {
         detail: 'System Variable',
       },
       {
-        label: "ENVITask('PublishENVIDeepLearningOnnxModel')",
-        insertText: "ENVITask('PublishENVIDeepLearningOnnxModel')",
+        label: 'ENVIStretchParameters()',
+        insertText: 'ENVIStretchParameters()',
         kind: 3,
         sortText: '40',
         detail: 'Function',
+        command: { title: 'Cursor Adjust', command: 'cursorLeft' },
       },
       {
-        label: "ENVITask('ExtractDeepLearningKerasModelFromFile')",
-        insertText: "ENVITask('ExtractDeepLearningKerasModelFromFile')",
+        label: "ENVITask('ImageToImageRegistration')",
+        insertText: "ENVITask('ImageToImageRegistration')",
         kind: 3,
         sortText: '40',
         detail: 'Function',
@@ -357,15 +358,16 @@ describe(`[auto generated] Custom block auto-complete`, () => {
         detail: 'System Variable',
       },
       {
-        label: "ENVITask('PublishENVIDeepLearningOnnxModel')",
-        insertText: "ENVITask('PublishENVIDeepLearningOnnxModel')",
+        label: 'ENVIStretchParameters()',
+        insertText: 'ENVIStretchParameters()',
         kind: 3,
         sortText: '40',
         detail: 'Function',
+        command: { title: 'Cursor Adjust', command: 'cursorLeft' },
       },
       {
-        label: "ENVITask('ExtractDeepLearningKerasModelFromFile')",
-        insertText: "ENVITask('ExtractDeepLearningKerasModelFromFile')",
+        label: "ENVITask('ImageToImageRegistration')",
+        insertText: "ENVITask('ImageToImageRegistration')",
         kind: 3,
         sortText: '40',
         detail: 'Function',
@@ -526,22 +528,23 @@ describe(`[auto generated] Custom block auto-complete`, () => {
         detail: 'System Variable',
       },
       {
-        label: "ENVITask('PublishENVIDeepLearningOnnxModel')",
-        insertText: "ENVITask('PublishENVIDeepLearningOnnxModel')",
+        label: 'ENVIStretchParameters()',
+        insertText: 'ENVIStretchParameters()',
+        kind: 3,
+        sortText: '40',
+        detail: 'Function',
+        command: { title: 'Cursor Adjust', command: 'cursorLeft' },
+      },
+      {
+        label: "ENVITask('ImageToImageRegistration')",
+        insertText: "ENVITask('ImageToImageRegistration')",
         kind: 3,
         sortText: '40',
         detail: 'Function',
       },
       {
-        label: "ENVITask('ExtractDeepLearningKerasModelFromFile')",
-        insertText: "ENVITask('ExtractDeepLearningKerasModelFromFile')",
-        kind: 3,
-        sortText: '40',
-        detail: 'Function',
-      },
-      {
-        label: "ENVITask('BuildObjectDetectionRasterFromAnnotation')",
-        insertText: "ENVITask('BuildObjectDetectionRasterFromAnnotation')",
+        label: "ENVITask('BuildRasterPyramids')",
+        insertText: "ENVITask('BuildRasterPyramids')",
         kind: 3,
         sortText: '40',
         detail: 'Function',
@@ -702,22 +705,23 @@ describe(`[auto generated] Custom block auto-complete`, () => {
         detail: 'System Variable',
       },
       {
-        label: "ENVITask('PublishENVIDeepLearningOnnxModel')",
-        insertText: "ENVITask('PublishENVIDeepLearningOnnxModel')",
+        label: 'ENVIStretchParameters()',
+        insertText: 'ENVIStretchParameters()',
+        kind: 3,
+        sortText: '40',
+        detail: 'Function',
+        command: { title: 'Cursor Adjust', command: 'cursorLeft' },
+      },
+      {
+        label: "ENVITask('ImageToImageRegistration')",
+        insertText: "ENVITask('ImageToImageRegistration')",
         kind: 3,
         sortText: '40',
         detail: 'Function',
       },
       {
-        label: "ENVITask('ExtractDeepLearningKerasModelFromFile')",
-        insertText: "ENVITask('ExtractDeepLearningKerasModelFromFile')",
-        kind: 3,
-        sortText: '40',
-        detail: 'Function',
-      },
-      {
-        label: "ENVITask('BuildObjectDetectionRasterFromAnnotation')",
-        insertText: "ENVITask('BuildObjectDetectionRasterFromAnnotation')",
+        label: "ENVITask('BuildRasterPyramids')",
+        insertText: "ENVITask('BuildRasterPyramids')",
         kind: 3,
         sortText: '40',
         detail: 'Function',
@@ -890,15 +894,20 @@ describe(`[auto generated] Custom block auto-complete`, () => {
         sortText: '90',
         detail: 'System Variable',
       },
-      { label: 'printf', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'openu', kind: 3, sortText: '40', detail: 'Procedure' },
       {
-        label: 'ENVITensorBoard',
+        label: 'ENVIPointCloudMetadata',
         kind: 3,
         sortText: '40',
         detail: 'Procedure',
       },
-      { label: 'openr', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'openu', kind: 3, sortText: '40', detail: 'Procedure' },
+      {
+        label: 'ENVICalibrateRaster',
+        kind: 3,
+        sortText: '40',
+        detail: 'Procedure',
+      },
+      { label: 'class_doit', kind: 3, sortText: '40', detail: 'Procedure' },
     ];
 
     // verify results
@@ -1046,15 +1055,20 @@ describe(`[auto generated] Custom block auto-complete`, () => {
         sortText: '90',
         detail: 'System Variable',
       },
-      { label: 'printf', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'openu', kind: 3, sortText: '40', detail: 'Procedure' },
       {
-        label: 'ENVITensorBoard',
+        label: 'ENVIPointCloudMetadata',
         kind: 3,
         sortText: '40',
         detail: 'Procedure',
       },
-      { label: 'openr', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'openu', kind: 3, sortText: '40', detail: 'Procedure' },
+      {
+        label: 'ENVICalibrateRaster',
+        kind: 3,
+        sortText: '40',
+        detail: 'Procedure',
+      },
+      { label: 'class_doit', kind: 3, sortText: '40', detail: 'Procedure' },
     ];
 
     // verify results
@@ -1214,7 +1228,7 @@ describe(`[auto generated] Custom block auto-complete`, () => {
         documentation: {
           kind: 'markdown',
           value:
-            'Set this keyword to allow the writing of data files readable by C or FORTRAN programs on a given platform; it is otherwise unnecessary.The various systems supported by IDL differ widely in the representation used for non-finite floating point values (i.e., NaN and Infinity). Consider that the following are all possible representations for NaN on at least one IDL platform:\n\n```idl\n  NaN, NanQ, ? .0000, nan0x2, nan0x7, 1. # QNAN, -1. # IND0.\n```\n\nAnd the following are considered to be Infinity:\n\n```idl\nInf, Infinity, ++.0000, ----.0000, 1.#INF\n\n```\n\nOn input, IDL can recognize any of these, but on output, it uses the same standard representation on all platforms. This promotes cross-platform consistency. To cause IDL to use the system C library `sprintf()` function to format such values, yielding the native representation for that platform, set the STDIO\\_NON\\_FINITE keyword. ',
+            'Set this keyword to allow the writing of data files readable by C or FORTRAN programs on a given platform; it is otherwise unnecessary.The various systems supported by IDL differ widely in the representation used for non-finite floating point values (i.e., NaN and Infinity). Consider that the following are all possible representations for NaN on at least one IDL platform:\n\n```idl\n  NaN, NanQ, ? .0000, nan0x2, nan0x7, 1. # QNAN, -1. # IND0.\n```\n\nAnd the following are considered to be Infinity:\n\n```idl\nInf, Infinity, ++.0000, ----.0000, 1.#INF\n\n```\n\nOn input, IDL can recognize any of these, but on output, it uses the same standard representation on all platforms. This promotes cross-platform consistency. To cause IDL to use the system C library `sprintf()` function to format such values, yielding the native representation for that platform, set the STDIO\\_NON\\_FINITE keyword.',
         },
       },
       {
@@ -1476,15 +1490,20 @@ describe(`[auto generated] Custom block auto-complete`, () => {
         sortText: '90',
         detail: 'System Variable',
       },
-      { label: 'printf', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'openu', kind: 3, sortText: '40', detail: 'Procedure' },
       {
-        label: 'ENVITensorBoard',
+        label: 'ENVIPointCloudMetadata',
         kind: 3,
         sortText: '40',
         detail: 'Procedure',
       },
-      { label: 'openr', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'openu', kind: 3, sortText: '40', detail: 'Procedure' },
+      {
+        label: 'ENVICalibrateRaster',
+        kind: 3,
+        sortText: '40',
+        detail: 'Procedure',
+      },
+      { label: 'class_doit', kind: 3, sortText: '40', detail: 'Procedure' },
     ];
 
     // verify results
@@ -1632,15 +1651,20 @@ describe(`[auto generated] Custom block auto-complete`, () => {
         sortText: '90',
         detail: 'System Variable',
       },
-      { label: 'printf', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'openu', kind: 3, sortText: '40', detail: 'Procedure' },
       {
-        label: 'ENVITensorBoard',
+        label: 'ENVIPointCloudMetadata',
         kind: 3,
         sortText: '40',
         detail: 'Procedure',
       },
-      { label: 'openr', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'openu', kind: 3, sortText: '40', detail: 'Procedure' },
+      {
+        label: 'ENVICalibrateRaster',
+        kind: 3,
+        sortText: '40',
+        detail: 'Procedure',
+      },
+      { label: 'class_doit', kind: 3, sortText: '40', detail: 'Procedure' },
     ];
 
     // verify results

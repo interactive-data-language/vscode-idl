@@ -139,18 +139,38 @@ describe(`[auto generated] Add names of procedures that we can auto-complete`, (
         sortText: '90',
         detail: 'System Variable',
       },
-      { label: 'printf', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'openu', kind: 3, sortText: '40', detail: 'Procedure' },
       {
-        label: 'ENVITensorBoard',
+        label: 'ENVIPointCloudMetadata',
         kind: 3,
         sortText: '40',
         detail: 'Procedure',
       },
-      { label: 'openr', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'openu', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'openw', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'print', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'read', kind: 3, sortText: '40', detail: 'Procedure' },
+      {
+        label: 'ENVICalibrateRaster',
+        kind: 3,
+        sortText: '40',
+        detail: 'Procedure',
+      },
+      { label: 'class_doit', kind: 3, sortText: '40', detail: 'Procedure' },
+      {
+        label: 'ENVIFirstOrderEntropyTextureRaster',
+        kind: 3,
+        sortText: '40',
+        detail: 'Procedure',
+      },
+      {
+        label: 'ENVILabelEntropyTextureRaster',
+        kind: 3,
+        sortText: '40',
+        detail: 'Procedure',
+      },
+      {
+        label: 'ENVIRankStrengthTextureRaster',
+        kind: 3,
+        sortText: '40',
+        detail: 'Procedure',
+      },
     ];
 
     // verify results
@@ -168,19 +188,7 @@ describe(`[auto generated] Add names of procedures that we can auto-complete`, (
 
     // define expected token we extract
     const expectedFound_1: CompletionItem[] = [
-      { label: 'printf', kind: 3, sortText: '40', detail: 'Procedure' },
-      {
-        label: 'ENVITensorBoard',
-        kind: 3,
-        sortText: '40',
-        detail: 'Procedure',
-      },
-      { label: 'openr', kind: 3, sortText: '40', detail: 'Procedure' },
       { label: 'openu', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'openw', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'print', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'read', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'readf', kind: 3, sortText: '40', detail: 'Procedure' },
       {
         label: 'ENVIPointCloudMetadata',
         kind: 3,
@@ -212,6 +220,7 @@ describe(`[auto generated] Add names of procedures that we can auto-complete`, (
         sortText: '40',
         detail: 'Procedure',
       },
+      { label: 'read', kind: 3, sortText: '40', detail: 'Procedure' },
       {
         label: 'ENVILayerStackRaster',
         kind: 3,
@@ -225,6 +234,11 @@ describe(`[auto generated] Add names of procedures that we can auto-complete`, (
         detail: 'Procedure',
       },
       { label: 'ENVITime', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'openr', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'openw', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'print', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'printf', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'readf', kind: 3, sortText: '40', detail: 'Procedure' },
       {
         label: 'cw_light_editor_set',
         kind: 3,
@@ -308,6 +322,7 @@ describe(`[auto generated] Add names of procedures that we can auto-complete`, (
         sortText: '40',
         detail: 'Procedure',
       },
+      { label: 'hdf_sd_end', kind: 3, sortText: '40', detail: 'Procedure' },
     ];
 
     // verify results
@@ -325,19 +340,7 @@ describe(`[auto generated] Add names of procedures that we can auto-complete`, (
 
     // define expected token we extract
     const expectedFound_2: CompletionItem[] = [
-      { label: 'printf', kind: 3, sortText: '40', detail: 'Procedure' },
-      {
-        label: 'ENVITensorBoard',
-        kind: 3,
-        sortText: '40',
-        detail: 'Procedure',
-      },
-      { label: 'openr', kind: 3, sortText: '40', detail: 'Procedure' },
       { label: 'openu', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'openw', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'print', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'read', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'readf', kind: 3, sortText: '40', detail: 'Procedure' },
       {
         label: 'ENVIPointCloudMetadata',
         kind: 3,
@@ -369,6 +372,7 @@ describe(`[auto generated] Add names of procedures that we can auto-complete`, (
         sortText: '40',
         detail: 'Procedure',
       },
+      { label: 'read', kind: 3, sortText: '40', detail: 'Procedure' },
       {
         label: 'ENVILayerStackRaster',
         kind: 3,
@@ -382,6 +386,11 @@ describe(`[auto generated] Add names of procedures that we can auto-complete`, (
         detail: 'Procedure',
       },
       { label: 'ENVITime', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'openr', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'openw', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'print', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'printf', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'readf', kind: 3, sortText: '40', detail: 'Procedure' },
       {
         label: 'cw_light_editor_set',
         kind: 3,
@@ -465,6 +474,7 @@ describe(`[auto generated] Add names of procedures that we can auto-complete`, (
         sortText: '40',
         detail: 'Procedure',
       },
+      { label: 'hdf_sd_end', kind: 3, sortText: '40', detail: 'Procedure' },
     ];
 
     // verify results
@@ -482,19 +492,7 @@ describe(`[auto generated] Add names of procedures that we can auto-complete`, (
 
     // define expected token we extract
     const expectedFound_3: CompletionItem[] = [
-      { label: 'printf', kind: 3, sortText: '40', detail: 'Procedure' },
-      {
-        label: 'ENVITensorBoard',
-        kind: 3,
-        sortText: '40',
-        detail: 'Procedure',
-      },
-      { label: 'openr', kind: 3, sortText: '40', detail: 'Procedure' },
       { label: 'openu', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'openw', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'print', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'read', kind: 3, sortText: '40', detail: 'Procedure' },
-      { label: 'readf', kind: 3, sortText: '40', detail: 'Procedure' },
       {
         label: 'ENVIPointCloudMetadata',
         kind: 3,
@@ -526,6 +524,7 @@ describe(`[auto generated] Add names of procedures that we can auto-complete`, (
         sortText: '40',
         detail: 'Procedure',
       },
+      { label: 'read', kind: 3, sortText: '40', detail: 'Procedure' },
       {
         label: 'ENVILayerStackRaster',
         kind: 3,
@@ -539,6 +538,11 @@ describe(`[auto generated] Add names of procedures that we can auto-complete`, (
         detail: 'Procedure',
       },
       { label: 'ENVITime', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'openr', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'openw', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'print', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'printf', kind: 3, sortText: '40', detail: 'Procedure' },
+      { label: 'readf', kind: 3, sortText: '40', detail: 'Procedure' },
       {
         label: 'cw_light_editor_set',
         kind: 3,
@@ -622,6 +626,7 @@ describe(`[auto generated] Add names of procedures that we can auto-complete`, (
         sortText: '40',
         detail: 'Procedure',
       },
+      { label: 'hdf_sd_end', kind: 3, sortText: '40', detail: 'Procedure' },
     ];
 
     // verify results

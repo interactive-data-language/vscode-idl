@@ -228,6 +228,14 @@ describe(`[auto generated] Correctly exclude keywords`, () => {
         command: { title: 'Cursor Adjust', command: 'cursorLeft' },
       },
       {
+        label: 'IDL_Number::randomness()',
+        insertText: 'randomness()',
+        kind: 2,
+        sortText: '40',
+        detail: 'Function Method',
+        command: { title: 'Cursor Adjust', command: 'cursorLeft' },
+      },
+      {
         label: 'IDL_Number::real()',
         insertText: 'real()',
         kind: 2,
@@ -443,14 +451,6 @@ describe(`[auto generated] Correctly exclude keywords`, () => {
         detail: 'Function Method',
         command: { title: 'Cursor Adjust', command: 'cursorLeft' },
       },
-      {
-        label: 'IDL_Variable::toInteger()',
-        insertText: 'toInteger()',
-        kind: 2,
-        sortText: '40',
-        detail: 'Function Method',
-        command: { title: 'Cursor Adjust', command: 'cursorLeft' },
-      },
     ];
 
     // verify results
@@ -584,7 +584,7 @@ describe(`[auto generated] Correctly exclude keywords`, () => {
         documentation: {
           kind: 'markdown',
           value:
-            'Set this keyword to show current function key definitions as set by DEFINE\\_ KEY. Under UNIX, definitions for those function keys that are currently programmed to perform a function are displayed. Under Windows, definitions for all function keys are displayed. (Under UNIX, use the FULL keyword to display every available key, whether or not it is currently defined.) \n\nIf no arguments are supplied, information on all function keys is displayed. If arguments are provided, they must be scalar strings containing the names of function keys, and information on the specified keys is given. ',
+            'Set this keyword to show current function key definitions as set by DEFINE\\_ KEY. Under UNIX, definitions for those function keys that are currently programmed to perform a function are displayed. Under Windows, definitions for all function keys are displayed. (Under UNIX, use the FULL keyword to display every available key, whether or not it is currently defined.) \n\nIf no arguments are supplied, information on all function keys is displayed. If arguments are provided, they must be scalar strings containing the names of function keys, and information on the specified keys is given.',
         },
       },
       {
@@ -752,7 +752,7 @@ describe(`[auto generated] Correctly exclude keywords`, () => {
         documentation: {
           kind: 'markdown',
           value:
-            'Set this keyword to display information about all current shared memory and memory mapped file segments mapped into the current IDL process via the [SHMMAP](command:idl.docs.openLink?%7B%22link%22:%22IDL_DOCS/../Subsystems/idl/Content/Reference%20Material/S/SHMMAP.htm%22%7D) procedure. ',
+            'Set this keyword to display information about all current shared memory and memory mapped file segments mapped into the current IDL process via the [SHMMAP](command:idl.docs.openLink?%7B%22link%22:%22IDL_DOCS/../Subsystems/idl/Content/Reference%20Material/S/SHMMAP.htm%22%7D) procedure.',
         },
       },
       {

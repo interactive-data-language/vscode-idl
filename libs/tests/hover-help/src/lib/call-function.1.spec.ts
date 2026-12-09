@@ -49,7 +49,7 @@ describe(`[auto generated] Basic checks for call_function() hover help`, () => {
       '',
       'The ENVI function launches the ENVI application and returns an object reference to the application.',
       '',
-      '_Note:_ The ENVI interface and ENVI Classic interface should not be started within the same IDL session. ',
+      '_Note:_ The ENVI interface and ENVI Classic interface should not be started within the same IDL session.',
       '',
       '',
       '### Keywords',
