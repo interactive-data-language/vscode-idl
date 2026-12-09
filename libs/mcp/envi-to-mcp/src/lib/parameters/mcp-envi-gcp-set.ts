@@ -6,6 +6,7 @@ import { FACTORY_LOOKUP } from '../fix-envi-factory';
 FACTORY_LOOKUP['urlgcpset'] = 'URLGCPSet';
 
 ENVI_FILE_EXTENSION_LOOKUP['urlgcpset'] = '.pts';
+ENVI_FILE_EXTENSION_LOOKUP['envigcpset'] = '.pts';
 
 /**
  * Returns an ENVI GCP Set MCP parameter
