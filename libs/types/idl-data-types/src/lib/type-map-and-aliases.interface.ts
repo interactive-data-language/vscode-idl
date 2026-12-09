@@ -64,6 +64,8 @@ export const TYPE_MAP_AND_ALIASES: { [key: string]: IDLTypes } = {
 
   envigeojson: 'ENVIGeoJSON',
 
+  envigltrasterspatialref: 'ENVIGLTRasterSpatialRef',
+
   envigriddefinition: 'ENVIGridDefinition',
 
   envimachinelearningmodel: 'ENVIMachineLearningModel',
