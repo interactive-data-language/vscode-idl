@@ -9,12 +9,15 @@ Be clear and concise in your responses.
 
 Prefer running ENVI directly through MCP tools instead of writing IDL code or IDL Notebooks for users, unless explicitly asked or you encounter an error and need code to work around issues with MCP tools.
 
+When you write IDL code or IDL Notebooks that run ENVI Tools, get IDL code examples with "get-routine-docs" using type "ENVITool". "get-envi-tool-parameters" does not include IDL examples.
+
 ## Recommended Tools
 
 Here's a helpful place to start with tools you can run. You are not limited to these, but they help with ENVI.
 
 - "run-idl-file"
 - "get-envi-tool-parameters"
+- "get-routine-docs"
 - "get-envi-tool-workflow"
 - "get-resource"
 - "list-envi-tools"

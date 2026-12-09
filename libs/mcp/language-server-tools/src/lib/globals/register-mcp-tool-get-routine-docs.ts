@@ -5,8 +5,10 @@ import { MCP_TOOL_LOOKUP } from '@idl/types/mcp';
 import { z } from 'zod';
 
 import {
+  ENVI_TOOL_ROUTINE_TYPE,
   GET_ROUTINE_DOCS_DESCRIPTION,
   NO_MATCHES,
+  SPECIAL_ROUTINE_TYPES,
 } from './register-mcp-tool-get-routine-docs.interface';
 import { reverseMap } from './register-mcp-tool-search-for-routine.interface';
 
@@ -45,8 +47,9 @@ export function RegisterMCPTool_GetRoutineDocs(
                   'ProcedureMethod',
                   'StructureOrClassDefinition',
                   'SystemVariable',
+                  ENVI_TOOL_ROUTINE_TYPE,
                 ])
-                .describe('The type of routine to search for.'),
+                .describe(`The type of routine to search for.`),
             }),
           )
           .describe(
@@ -66,10 +69,19 @@ export function RegisterMCPTool_GetRoutineDocs(
         /** Get search routine type */
         const routineType = routines[i].type;
 
+        /** Check for types that map to a different global token and name */
+        const special =
+          routineType === ENVI_TOOL_ROUTINE_TYPE
+            ? SPECIAL_ROUTINE_TYPES[routineType]
+            : undefined;
+
         // save results for this query
         response.push(
           index.globalIndex
-            .findMatchingGlobalToken(reverseMap[routineType], name)
+            .findMatchingGlobalToken(
+              special?.type || reverseMap[routineType],
+              special?.name(name) || name,
+            )
             .slice(0, 1)
             .map((g) => {
               return {

@@ -1,3 +1,4 @@
+import { ENVI_TOOL_ROUTINE_TYPE } from '@idl/mcp/language-server-tools';
 import { MCP_TOOL_LOOKUP } from '@idl/types/mcp';
 import expect from 'expect';
 
@@ -174,4 +175,81 @@ export const RunMCPTestSearchForRoutineLimit: RunnerFunction = async (init) => {
   expect(largerMatches[0]['Function'].length).toBeGreaterThan(
     limitedMatches[0]['Function'].length,
   );
+};
+
+/**
+ * Makes sure we can search for ENVI Tools by name and get tool names back
+ */
+export const RunMCPTestSearchForRoutineENVITool: RunnerFunction = async (
+  init,
+) => {
+  // Call a tool
+  const search = await CallMCPTool(MCP_TOOL_LOOKUP.SEARCH_FOR_ROUTINE, {
+    routines: [{ name: 'ISODataClassification', type: ENVI_TOOL_ROUTINE_TYPE }],
+  });
+
+  // make sure the tool runs
+  expect(search.isError).toBeFalsy();
+
+  const matches: { [key: string]: string[] }[] = JSON.parse(
+    GetTextContent(search.content),
+  );
+
+  // verify only ENVI Tools are returned
+  expect(matches.length).toEqual(1);
+  expect(Object.keys(matches[0])).toEqual([ENVI_TOOL_ROUTINE_TYPE]);
+
+  /** Lower case names for comparison */
+  const names = matches[0][ENVI_TOOL_ROUTINE_TYPE].map((item) =>
+    item.toLowerCase(),
+  );
+
+  // tool name returned without the "ENVI" prefix and "Task" suffix
+  expect(names).toContain('isodataclassification');
+  expect(names.every((item) => !/^envi|task$/.test(item))).toBeTruthy();
+};
+
+/**
+ * Makes sure we can get docs, including IDL examples, for an ENVI Tool by
+ * its plain name using the "ENVITool" routine type
+ */
+export const RunMCPTestGetRoutineDocsENVITool: RunnerFunction = async (
+  init,
+) => {
+  // Call a tool
+  const routineDocs = await CallMCPTool(MCP_TOOL_LOOKUP.GET_ROUTINE_DOCS, {
+    routines: [
+      {
+        name: 'ISODataClassification',
+        type: ENVI_TOOL_ROUTINE_TYPE,
+      },
+    ],
+  });
+
+  // make sure the tool runs
+  expect(routineDocs.isError).toBeFalsy();
+
+  // verify we get one block of content back
+  expect(routineDocs.content.length).toEqual(1);
+
+  // init variable
+  let docs!: { [key: string]: any }[];
+
+  // attempt to parse
+  try {
+    docs = JSON.parse(GetTextContent(routineDocs.content));
+  } catch (err) {
+    // do nothing
+  }
+
+  // make sure we parsed
+  expect(docs).toBeTruthy();
+
+  // verify one match returned and that it is the task function
+  expect(docs.length).toEqual(1);
+  expect(typeof docs[0]).toEqual('object');
+  expect(docs[0].name).toEqual('enviisodataclassificationtask');
+
+  // verify docs include the IDL example that we strip from tool parameters
+  expect(docs[0].docs).toMatch(/#+\s*example/i);
 };

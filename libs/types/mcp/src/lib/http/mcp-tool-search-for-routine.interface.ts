@@ -1,4 +1,7 @@
-import type { GetRoutineDocsRoutineType } from './mcp-tool-get-routine-docs.interface';
+import type {
+  ENVIToolRoutineType,
+  GetRoutineDocsRoutineType,
+} from './mcp-tool-get-routine-docs.interface';
 
 /**
  * Find matching routine names
@@ -13,5 +16,8 @@ export interface MCPToolParams_SearchForRoutine {
   limit?: number;
 
   /** Routines to search for */
-  routines: { name: string; type: 'All' | GetRoutineDocsRoutineType }[];
+  routines: {
+    name: string;
+    type: 'All' | ENVIToolRoutineType | GetRoutineDocsRoutineType;
+  }[];
 }

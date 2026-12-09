@@ -7,7 +7,9 @@ import { RunMCPTestGetResources } from './tools/general/mcp-test-get-resources';
 import { RunMCPTestGetRoutineDocs } from './tools/general/mcp-test-get-routine-docs';
 import { RunMCPTestResourcesWorkflow } from './tools/general/mcp-test-resources-workflow';
 import {
+  RunMCPTestGetRoutineDocsENVITool,
   RunMCPTestSearchForRoutineAll,
+  RunMCPTestSearchForRoutineENVITool,
   RunMCPTestSearchForRoutineLimit,
   RunMCPTestSearchForRoutineMultiple,
   RunMCPTestSearchForRoutineSingle,
@@ -94,8 +96,18 @@ MCP_GENERIC_TEST_RUNNER.addTest({
 });
 
 MCP_GENERIC_TEST_RUNNER.addTest({
+  fn: RunMCPTestSearchForRoutineENVITool,
+  name: 'Verify we can search for ENVI Tools by name',
+});
+
+MCP_GENERIC_TEST_RUNNER.addTest({
   fn: RunMCPTestGetRoutineDocs,
   name: 'Verify we can retrieve docs for routines',
+});
+
+MCP_GENERIC_TEST_RUNNER.addTest({
+  fn: RunMCPTestGetRoutineDocsENVITool,
+  name: 'Verify we can retrieve docs with examples for ENVI Tools',
 });
 
 /**

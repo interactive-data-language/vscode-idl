@@ -4,12 +4,12 @@ import {
   ValidateENVIModelerWorkflow,
 } from '@idl/envi/modeler';
 import { LogManager } from '@idl/logger';
-import { MCPTaskRegistry } from '@idl/mcp/tasks';
+import { GetTaskParametersContent, MCPTaskRegistry } from '@idl/mcp/tasks';
 import { IDLIndex } from '@idl/parsing/index';
 import type { ENVIModelerEdge, ENVIModelerNode } from '@idl/types/envi/modeler';
 import { GLOBAL_TOKEN_TYPES } from '@idl/types/idl-data-types';
 import { DEFAULT_IDL_EXTENSION_CONFIG } from '@idl/vscode/extension-config';
-import { existsSync, mkdirSync, writeFileSync } from 'fs';
+import { mkdirSync, rmSync, writeFileSync } from 'fs';
 import { join } from 'path';
 
 // const parsed2 = IDLTypeHelper.parseIDLType(serialize);
@@ -214,10 +214,23 @@ async function Main() {
   const tasks = Object.keys(await registry.list());
 
   const outDir = join(process.cwd(), 'dist', 'task-export');
-  if (!existsSync(outDir)) {
-    mkdirSync(outDir, { recursive: true });
-  }
 
+  // clear previous exports so removed tasks don't linger
+  rmSync(outDir, { recursive: true, force: true });
+  mkdirSync(outDir, { recursive: true });
+
+  /** Size of what we send the LLM for each task, sorted largest first */
+  const sizes: { task: string; chars: number; tokens: number }[] = [];
+
+  /**
+   * Schema ideas:
+   *
+   * 1. Defs to share complex objects when we have more than one instance
+   * 2. Remove factory, add that it before task execution when we know the IDL/ENVI Type to
+   *    reduce schema overhead
+   * 3. Related to 1, single return value from get tool parameters since we likely always have one
+   *    shared data type
+   */
   for (let i = 0; i < tasks.length; i++) {
     const tInfo = registry.getTaskDetail(tasks[i]);
     if (!tInfo) {
@@ -225,10 +238,37 @@ async function Main() {
     }
 
     writeFileSync(
-      join(outDir, `${tasks[i]}.json`),
+      join(outDir, `${tasks[i]}-input.json`),
       JSON.stringify(tInfo.inputParameters, undefined, 2),
     );
+
+    writeFileSync(
+      join(outDir, `${tasks[i]}-output.json`),
+      JSON.stringify(tInfo.outputParameters, undefined, 2),
+    );
+
+    // measure the exact payload from "get-envi-tool-parameters"
+    const chars = GetTaskParametersContent(tInfo).join('').length;
+    sizes.push({ task: tasks[i], chars, tokens: Math.round(chars / 4) });
   }
+
+  sizes.sort((a, b) => b.chars - a.chars);
+
+  /** Total characters across all tasks */
+  const totalChars = sizes.reduce((sum, item) => sum + item.chars, 0);
+
+  writeFileSync(
+    join(outDir, '_sizes.csv'),
+    ['task,chars,est_tokens']
+      .concat(sizes.map((item) => `${item.task},${item.chars},${item.tokens}`))
+      .join('\n'),
+  );
+
+  console.log(
+    `Exported ${sizes.length} tasks, ${totalChars} chars (~${Math.round(
+      totalChars / 4,
+    )} tokens), median ~${sizes[Math.floor(sizes.length / 2)]?.tokens} tokens/task`,
+  );
 
   return;
 

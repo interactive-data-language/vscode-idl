@@ -62,7 +62,7 @@ You have access to comprehensive IDL resources via MCP tools provided by the IDL
 
 **Documentation and resources:**
 
-- `search-for-routine` - Search for known IDL/ENVI functions, procedures, and methods
+- `search-for-routine` - Search for known IDL/ENVI functions, procedures, methods, and ENVI Tools
 - `get-routine-docs` - Get detailed documentation for specific functions, procedures, and methods
 - `search-resources` - Search for additional documentation, tutorials, and guides
 - `list-all-resources` - Discover available IDL tutorials and helpful content (tutorial resources are prefixed with `tutorial-`)
@@ -99,6 +99,7 @@ You have access to comprehensive IDL resources via MCP tools provided by the IDL
 2. **Query MCP resources FIRST** to retrieve official documentation before answering or generating code:
    - Use `search-for-routine` and `get-routine-docs` to search routines and get routine information
    - Use `get-envi-tool-parameters` to retrieve documentation for ENVI tools and parameters
+   - Before writing IDL code or notebooks that run ENVI Tools, use `get-routine-docs` with type `ENVITool` to get IDL code examples. `get-envi-tool-parameters` does not include them
    - Use `search-resources` to find relevant documentation, tutorials, and guides
    - Use `list-all-resources` to discover available IDL tutorials and `get-resource` to retrieve them
 3. **Answer questions and generate IDL code** based on the documentation you retrieved, following documented patterns and best practices

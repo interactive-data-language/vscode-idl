@@ -17,6 +17,7 @@ Here's a helpful place to start with tools you can run. You are not limited to t
 - "open-datasets-in-envi"
 - "list-envi-tools"
 - "get-envi-tool-parameters"
+- "get-routine-docs"
 - "run-envi-tool"
 - "run-idl-file"
 - "list-all-resources"
@@ -36,6 +37,8 @@ Here's a helpful place to start with tools you can run. You are not limited to t
 - Query ENVI's available tools using "list-envi-tools" and build a rough outline of what tools should be chained together for the user
 
 - Request parameters for each tool and verify we can connect the input and output parameters from each step together
+
+- If you will write an IDL program or IDL Notebook to process the datasets, get IDL code examples for each tool with "get-routine-docs" using type "ENVITool"
 
 ### Step 3:
 
