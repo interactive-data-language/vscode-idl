@@ -36,10 +36,9 @@ export type ListAgentSkillsResponse = WithEnabled<IListItem>[];
 /**
  * Response for GET /api/config/list/idl-locations
  *
- * Available IDL installs that match our version requirement, where the ID
- * and name are the install location
+ * Available IDL installs that match our version requirement
  */
-export type ListIDLLocationsResponse = IListItem[];
+export type ListIDLLocationsResponse = WithEnabled<{ name: string }>[];
 
 /**
  * Details for a tool on the MCP server

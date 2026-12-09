@@ -247,8 +247,8 @@ export function CreateConfigRoutes(
     async () =>
       FindMatchingIDLInstalls(AGENTS_SERVER_MIN_IDL_VERSION, '>=').map(
         (location) => ({
-          id: location,
           name: location,
+          enabled: true,
         }),
       ),
   );

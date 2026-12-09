@@ -44,4 +44,16 @@ describe('API docs', () => {
       expect(schemas[name]).toBeDefined();
     }
   });
+
+  it('documents IDL locations with name and enabled, but no ID', () => {
+    const schema = (API_ROUTES_CONFIG['components'] as any).schemas[
+      'ListIDLLocationsResponse'
+    ];
+
+    expect(schema.items.required).toEqual(['name', 'enabled']);
+    expect(schema.items.properties).toEqual({
+      name: { type: 'string' },
+      enabled: { type: 'boolean' },
+    });
+  });
 });
