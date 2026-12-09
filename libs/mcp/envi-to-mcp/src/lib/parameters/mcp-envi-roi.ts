@@ -7,6 +7,7 @@ import { FACTORY_LOOKUP } from '../fix-envi-factory';
 FACTORY_LOOKUP['urlroi'] = 'URLROI';
 
 ENVI_FILE_EXTENSION_LOOKUP['urlroi'] = '.xml';
+ENVI_FILE_EXTENSION_LOOKUP['enviroi'] = '.xml';
 
 /**
  * Returns an ENVI ROI task parameter for an ENVI Task MCP

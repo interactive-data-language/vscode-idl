@@ -6,6 +6,7 @@ import { FACTORY_LOOKUP } from '../fix-envi-factory';
 FACTORY_LOOKUP['machinelearningmodel'] = 'MachineLearningModel';
 
 ENVI_FILE_EXTENSION_LOOKUP['machinelearningmodel'] = '.json';
+ENVI_FILE_EXTENSION_LOOKUP['envimachinelearningmodel'] = '.json';
 
 /**
  * Returns an ENVI Machine Learning Model parameter

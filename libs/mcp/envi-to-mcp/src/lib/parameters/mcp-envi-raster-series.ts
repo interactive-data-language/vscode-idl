@@ -6,6 +6,7 @@ import { FACTORY_LOOKUP } from '../fix-envi-factory';
 FACTORY_LOOKUP['urlrasterseries'] = 'URLRasterSeries';
 
 ENVI_FILE_EXTENSION_LOOKUP['urlrasterseries'] = '.series';
+ENVI_FILE_EXTENSION_LOOKUP['envirasterseries'] = '.series';
 
 /**
  * Returns an ENVI Raster Series task parameter for an ENVI Task MCP

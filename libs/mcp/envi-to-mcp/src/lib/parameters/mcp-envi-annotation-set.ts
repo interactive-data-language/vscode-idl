@@ -3,8 +3,9 @@ import { z } from 'zod';
 import { ENVI_FILE_EXTENSION_LOOKUP } from '../envi-file-extension.interface';
 import { FACTORY_LOOKUP } from '../fix-envi-factory';
 
-FACTORY_LOOKUP['enviannotationset'] = 'ENVIAnnotationSet';
+FACTORY_LOOKUP['urlannotationset'] = 'URLAnnotationSet';
 
+ENVI_FILE_EXTENSION_LOOKUP['urlannotationset'] = '.anz';
 ENVI_FILE_EXTENSION_LOOKUP['enviannotationset'] = '.anz';
 
 /**

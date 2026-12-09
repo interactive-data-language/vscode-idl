@@ -6,6 +6,7 @@ import { FACTORY_LOOKUP } from '../fix-envi-factory';
 FACTORY_LOOKUP['urlspectrallibrary'] = 'URLSpectralLibrary';
 
 ENVI_FILE_EXTENSION_LOOKUP['urlspectrallibrary'] = '.sli';
+ENVI_FILE_EXTENSION_LOOKUP['envispectrallibrary'] = '.sli';
 
 /**
  * Returns an ENVI ROI task parameter for an ENVI Task MCP

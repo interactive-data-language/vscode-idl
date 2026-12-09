@@ -7,6 +7,7 @@ FACTORY_LOOKUP['deeplearningobjectdetectionraster'] =
   'DeepLearningObjectDetectionRaster';
 
 ENVI_FILE_EXTENSION_LOOKUP['deeplearningobjectdetectionraster'] = '.dat';
+ENVI_FILE_EXTENSION_LOOKUP['envideeplearningobjectdetectionraster'] = '.dat';
 
 /**
  * Returns an ENVI Deep Learning Object Detection Raster task parameter for an ENVI Task MCP

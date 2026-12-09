@@ -6,6 +6,7 @@ import { FACTORY_LOOKUP } from '../fix-envi-factory';
 FACTORY_LOOKUP['featurecount'] = 'FeatureCount';
 
 ENVI_FILE_EXTENSION_LOOKUP['featurecount'] = '.efc';
+ENVI_FILE_EXTENSION_LOOKUP['envifeaturecount'] = '.efc';
 
 /**
  * Returns an ENVI Feature Count MCP parameter

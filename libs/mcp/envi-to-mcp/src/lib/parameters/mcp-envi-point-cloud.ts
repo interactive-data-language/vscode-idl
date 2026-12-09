@@ -6,6 +6,7 @@ import { FACTORY_LOOKUP } from '../fix-envi-factory';
 FACTORY_LOOKUP['urlpointcloud'] = 'URLPointCloud';
 
 ENVI_FILE_EXTENSION_LOOKUP['urlpointcloud'] = '.las';
+ENVI_FILE_EXTENSION_LOOKUP['envipointcloud'] = '.las';
 
 /**
  * Returns an ENVI Point Cloud task parameter for an ENVI Task MCP
