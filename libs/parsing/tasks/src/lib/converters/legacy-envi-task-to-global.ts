@@ -126,14 +126,11 @@ export function LegacyENVITaskToGlobal(
           : propType)[0].name.toLowerCase()
       ];
 
-    // build name of the URI parameter
-    const uriName = `${propName}_uri`;
-    if (
-      dir !== 'input' &&
-      autoExtension !== undefined &&
-      !(uriName in props) &&
-      !task.parameters.some((p) => p.name.toLowerCase() === uriName)
-    ) {
+    // check if we need to add it in or not
+    if (dir !== 'input' && autoExtension !== undefined) {
+      // build name of the URI parameter
+      const uriName = `${propName}_uri`;
+
       // make metadata for the new param
       const pairedMeta: IDLDataTypeBaseMetadata = {
         default: '!',

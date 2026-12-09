@@ -1186,6 +1186,7 @@ describe(`[auto generated] Correctly parse task file`, () => {
                   meta: {
                     default: '!',
                     pairedParm: 'output_raster',
+                    autoExtension: '.dat',
                     isUri: true,
                   },
                 },
