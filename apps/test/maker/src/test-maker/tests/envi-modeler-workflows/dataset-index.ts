@@ -12,7 +12,7 @@ export const AUTO_ENVI_MODELER_TEST_DATASET_INDEX: IAutoENVIModelerTest = {
           type: 'inputparameters',
           parameters: [
             {
-              name: 'input_raster',
+              parameterName: 'input_raster',
               displayName: 'Input Raster',
               description:
                 'Multi-spectral or hyperspectral raster with wavelength metadata',

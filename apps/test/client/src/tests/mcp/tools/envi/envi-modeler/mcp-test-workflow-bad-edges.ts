@@ -21,13 +21,13 @@ export const RunMCPTestWorkflowBadEdges: RunnerFunction = async (_init) => {
       displayName: 'Input Parameters',
       parameters: [
         {
-          name: 'input_raster1',
+          parameterName: 'input_raster1',
           displayName: 'First Input Raster',
           description: 'First raster for image intersection',
           type: 'ENVIRaster',
         },
         {
-          name: 'input_raster2',
+          parameterName: 'input_raster2',
           displayName: 'Second Input Raster',
           description: 'Second raster for image intersection',
           type: 'ENVIRaster',

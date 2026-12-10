@@ -37,11 +37,11 @@ To discover routines, use "${MCP_TOOL_LOOKUP.SEARCH_FOR_ROUTINE}" before this to
 Examples:
 
 - Return docs for the plot function:
-  {"routines":[{"name":"plot", "type":"Function"}]}
+  {"routines":[{"routineName":"plot", "type":"Function"}]}
 
 - Return docs about the HTTPRequest class (i.e. properties):
-  {"routines":[{"name":"httprequest", "type":"StructureOrClassDefinition"}]}
+  {"routines":[{"routineName":"httprequest", "type":"StructureOrClassDefinition"}]}
 
 - Return a full description, including IDL examples, for the ENVI Tool "ISODataClassification":
-  {"routines":[{"name":"ISODataClassification", "type":"${ENVI_TOOL_ROUTINE_TYPE}"}]}
+  {"routines":[{"routineName":"ISODataClassification", "type":"${ENVI_TOOL_ROUTINE_TYPE}"}]}
 `;

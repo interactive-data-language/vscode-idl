@@ -15,7 +15,7 @@ export const RunMCPTestInvalidENVIToolWorkflowName: RunnerFunction = async (
 ) => {
   // query parameters fail
   const result1 = await CallMCPTool(MCP_TOOL_LOOKUP.GET_ENVI_TOOL_WORKFLOW, {
-    name: FAKE_NAME,
+    workflowName: FAKE_NAME,
   });
 
   // make sure the tool runs

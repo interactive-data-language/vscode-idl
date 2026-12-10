@@ -69,10 +69,10 @@ export function BuildNodeJSON(
 
     case 'inputparameters': {
       const params = (node.parameters ?? []).map((p) => {
-        const entry: Record<string, string> = { name: p.name };
+        const entry: Record<string, string> = { name: p.parameterName };
         if (p.displayName) entry['display_name'] = p.displayName;
         if (p.description) entry['description'] = p.description;
-        entry['name'] = p.name.toLowerCase();
+        entry['name'] = p.parameterName.toLowerCase();
         entry['type'] = p.type;
         return entry;
       });

@@ -13,7 +13,7 @@ const FAKE_NAME = '!~\\-Hello. My name is Inigo Montoya.-/~!';
 export const RunMCPTestInvalidSkillName: RunnerFunction = async (init) => {
   // query parameters fail
   const result1 = await CallMCPTool(MCP_TOOL_LOOKUP.GET_SKILL, {
-    name: FAKE_NAME,
+    skillName: FAKE_NAME,
   });
 
   // make sure the tool runs and returns error

@@ -12,7 +12,7 @@ import { dirname } from 'path';
 import { z } from 'zod';
 
 const inputParameterSchema = z.object({
-  name: z
+  parameterName: z
     .string()
     .describe(
       'Parameter identifier (lowercase recommended, e.g. input_raster)',

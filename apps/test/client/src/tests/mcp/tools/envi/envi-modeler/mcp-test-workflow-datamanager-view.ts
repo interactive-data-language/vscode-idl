@@ -25,7 +25,7 @@ export const RunMCPTestWorkflowDatamanagerView: RunnerFunction = async (
       type: 'inputparameters',
       parameters: [
         {
-          name: 'input_raster',
+          parameterName: 'input_raster',
           displayName: 'Input Raster',
           description: 'A raster',
           type: 'ENVIRaster',
@@ -93,7 +93,7 @@ export const RunMCPTestWorkflowDatamanagerView: RunnerFunction = async (
       type: 'inputparameters',
       parameters: [
         {
-          name: 'input_raster',
+          parameterName: 'input_raster',
           displayName: 'Input Raster',
           description: 'A raster',
           type: 'ENVIRaster',

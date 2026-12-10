@@ -47,7 +47,7 @@ describe(`[auto generated] Spectral index computation (dataset index)`, () => {
         type: 'inputparameters',
         parameters: [
           {
-            name: 'input_raster',
+            parameterName: 'input_raster',
             displayName: 'Input Raster',
             description:
               'Multi-spectral or hyperspectral raster with wavelength metadata',

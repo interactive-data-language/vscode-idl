@@ -8,5 +8,5 @@ export type MCPTool_GetResource = 'get-resource';
  */
 export interface MCPToolParams_GetResource {
   /** Names of resources to return */
-  names: string[];
+  resourceNames: string[];
 }

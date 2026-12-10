@@ -17,7 +17,7 @@ export interface MCPToolParams_SearchForRoutine {
 
   /** Routines to search for */
   routines: {
-    name: string;
+    routineName: string;
     type: 'All' | ENVIToolRoutineType | GetRoutineDocsRoutineType;
   }[];
 }

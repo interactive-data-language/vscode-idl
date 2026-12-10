@@ -19,7 +19,7 @@ Follow these when defining the tool name, parameters (both the zod schema and th
 - camelCase for every parameter (`filePath`, `folderPath`, `automaticZoom`). No snake_case, and don't prefix with the tool name
 - Paths on disk: `filePath` for a file and `folderPath` for a folder. Do not use `uri`, `file`, `folder`, or `path`, because they are ambiguous and can be confused with URIs
 - When a tool takes several of the same kind of thing, use a plural noun (`datasets`)
-- The name of the thing a tool creates or saves is `name` (not `workflowName`, `toolName`, and so on). Use the more specific name only to refer to a different tool or item
+- Use specific names for named items, such as `skillName`, `workflowName`, `routineName`, and `parameterName`; use plural names for lists, such as `resourceNames`
 - Booleans read as an option (`recursive`), not a question
 - Pass-through values that are not LLM-facing (internal fields such as `MCPToolParams_RunENVITool.uri`) should not appear in the zod schema
 - Keys that map to an external file format (for example ENVI's `.model` output keys) keep the format's own casing; convert at the boundary

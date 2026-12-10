@@ -13,5 +13,5 @@ RULES:
 
 - When creating notebooks for ENVI, find available ENVINotebook methods (dedicated geospatial data display) with the tool "${MCP_TOOL_LOOKUP.SEARCH_FOR_ROUTINE}"
 
-- When code runs ENVI Tools, fetch reference examples with "${MCP_TOOL_LOOKUP.GET_ROUTINE_DOCS}" using type "ENVITool" (e.g. {"routines":[{"name":"ISODataClassification","type":"ENVITool"}]})
+- When code runs ENVI Tools, fetch reference examples with "${MCP_TOOL_LOOKUP.GET_ROUTINE_DOCS}" using type "ENVITool" (e.g. {"routines":[{"routineName":"ISODataClassification","type":"ENVITool"}]})
 `;

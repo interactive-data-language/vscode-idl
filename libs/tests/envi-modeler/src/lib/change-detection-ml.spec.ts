@@ -47,19 +47,19 @@ describe(`[auto generated] Change detection using machine learning`, () => {
         type: 'inputparameters',
         parameters: [
           {
-            name: 'time1_raster',
+            parameterName: 'time1_raster',
             displayName: 'Time 1 Raster',
             description: 'Raster from the earlier time period',
             type: 'ENVIRaster',
           },
           {
-            name: 'time2_raster',
+            parameterName: 'time2_raster',
             displayName: 'Time 2 Raster',
             description: 'Raster from the later time period',
             type: 'ENVIRaster',
           },
           {
-            name: 'training_roi',
+            parameterName: 'training_roi',
             displayName: 'Training ROIs',
             description: 'ROIs with Background (no change) and Change classes',
             type: 'ENVIROIArray',

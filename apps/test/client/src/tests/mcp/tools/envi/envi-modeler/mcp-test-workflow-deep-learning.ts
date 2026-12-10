@@ -22,13 +22,13 @@ export const RunMCPTestWorkflowDeepLearning: RunnerFunction = async (_init) => {
       type: 'inputparameters',
       parameters: [
         {
-          name: 'input_raster',
+          parameterName: 'input_raster',
           displayName: 'Input Raster',
           description: 'Raster to classify',
           type: 'ENVIRaster',
         },
         {
-          name: 'input_model',
+          parameterName: 'input_model',
           displayName: 'Deep Learning Model',
           description:
             'Trained ENVI ONNX pixel segmentation model (.envi.onnx)',

@@ -8,7 +8,7 @@ export type MCPTool_GetSkill = 'get-skill';
  */
 export interface MCPToolParams_GetSkill {
   /** The name of the skill to fetch */
-  name: string;
+  skillName: string;
 }
 
 /**

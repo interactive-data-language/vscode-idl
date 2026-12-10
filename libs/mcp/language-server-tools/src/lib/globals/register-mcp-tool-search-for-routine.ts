@@ -38,7 +38,7 @@ export function RegisterMCPTool_ResourcesSearchForRoutine(
         routines: z
           .array(
             z.object({
-              name: z
+              routineName: z
                 .string()
                 .describe(
                   'The name to search for, case insensitive. For methods use "ClassName::MethodName" or "::MethodName" or "MethodName"',
@@ -81,7 +81,7 @@ export function RegisterMCPTool_ResourcesSearchForRoutine(
       // process each query
       for (let i = 0; i < routines.length; i++) {
         /** Get search name */
-        const name = routines[i].name;
+        const name = routines[i].routineName;
 
         /** Get search routine type */
         const routineType = routines[i].type;

@@ -44,7 +44,7 @@ export const RunMCPTestResourcesWorkflow: RunnerFunction = async (init) => {
 
   // retrieve resources
   const getResource = await CallMCPTool(MCP_TOOL_LOOKUP.GET_RESOURCE, {
-    names: [parsedResourceNames[0]],
+    resourceNames: [parsedResourceNames[0]],
   });
 
   // make sure the tool runs

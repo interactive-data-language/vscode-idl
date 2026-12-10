@@ -22,10 +22,12 @@ export function RegisterMCPTool_GetENVIToolWorkflow(server: MCPServer) {
         ],
       description: `Returns a description of how to chain ENVI Tools together to solve a specific problem. Used as a starting point to plan remote sensing workflows. Instructions for tool usage: ${ENVI_TOOL_WORKFLOW_INSTRUCTIONS}`,
       inputSchema: {
-        name: z.string().describe('The name of the workflow to retrieve'),
+        workflowName: z
+          .string()
+          .describe('The name of the workflow to retrieve'),
       },
     },
-    async (id, { name }) => {
+    async (id, { workflowName }) => {
       // make sure ENVI is installed
       if (!IS_ENVI_INSTALLED) {
         return {
@@ -40,13 +42,13 @@ export function RegisterMCPTool_GetENVIToolWorkflow(server: MCPServer) {
       }
 
       // make sure it exists
-      if (!ENVI_TOOL_WORKFLOW_REGISTRY.hasWorkflow(name)) {
+      if (!ENVI_TOOL_WORKFLOW_REGISTRY.hasWorkflow(workflowName)) {
         return {
           isError: true,
           content: [
             {
               type: 'text',
-              text: `Unknown ENVI Tool workflow of "${name}", did you retrieve the workflow names from ${MCP_TOOL_LOOKUP.LIST_ENVI_TOOL_WORKFLOWS}?`,
+              text: `Unknown ENVI Tool workflow of "${workflowName}", did you retrieve the workflow names from ${MCP_TOOL_LOOKUP.LIST_ENVI_TOOL_WORKFLOWS}?`,
             },
           ],
         };
@@ -57,7 +59,7 @@ export function RegisterMCPTool_GetENVIToolWorkflow(server: MCPServer) {
         content: [
           {
             type: 'text',
-            text: ENVI_TOOL_WORKFLOW_REGISTRY.getWorkflow(name),
+            text: ENVI_TOOL_WORKFLOW_REGISTRY.getWorkflow(workflowName),
           },
         ],
       };

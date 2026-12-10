@@ -23,7 +23,7 @@ export const RunMCPTestWorkflowStaticInput: RunnerFunction = async (_init) => {
       displayName: 'Input Parameters',
       parameters: [
         {
-          name: 'input_raster',
+          parameterName: 'input_raster',
           displayName: 'NBR Difference Raster',
           description:
             'Difference between pre-fire and post-fire Normalized Burn Ratio',

@@ -89,7 +89,7 @@ To find all matchers, use the MCP tool `search-for-routine` to query IDL's known
 {
   "routines": [
     {
-      "name": "IDLTestExpectation::to",
+      "routineName": "IDLTestExpectation::to",
       "type": "ProcedureMethod"
     }
   ],

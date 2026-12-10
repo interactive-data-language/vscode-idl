@@ -11,16 +11,16 @@ To retrieve more detailed information (i.e. docs), use the returned names with t
 Examples:
 
 - Searching for function with plot in the name:
-  {"routines":[{"name":"plot", "type":"Function"}]}
+  {"routines":[{"routineName":"plot", "type":"Function"}]}
 
 - Searching for the ENVI Tool "ISODataClassification":
-  {"routines":[{"name":"ISODataClassification", "type":"ENVITool"}]}
+  {"routines":[{"routineName":"ISODataClassification", "type":"ENVITool"}]}
 
 - Searching for all methods for the ENVIRaster class
-  {"routines":[{"name":"enviraster::", "type":"FunctionMethod"}, {"name":"enviraster::", "type":"ProcedureMethod"}]}
+  {"routines":[{"routineName":"enviraster::", "type":"FunctionMethod"}, {"routineName":"enviraster::", "type":"ProcedureMethod"}]}
 
 - Searching for information about the HTTPRequest class (i.e. properties):
-  {"routines":[{"name":"httprequest", "type":"StructureOrClassDefinition"},{"name":"httprequest::", "type":"FunctionMethod"}, {"name":"httprequest::", "type":"ProcedureMethod"}]}
+  {"routines":[{"routineName":"httprequest", "type":"StructureOrClassDefinition"},{"routineName":"httprequest::", "type":"FunctionMethod"}, {"routineName":"httprequest::", "type":"ProcedureMethod"}]}
 `;
 
 /**

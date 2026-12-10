@@ -22,7 +22,7 @@ export const RunMCPTestWorkflowDatasetIndex: RunnerFunction = async (_init) => {
       type: 'inputparameters',
       parameters: [
         {
-          name: 'input_raster',
+          parameterName: 'input_raster',
           displayName: 'Input Raster',
           description:
             'Multi-spectral or hyperspectral raster with wavelength metadata',

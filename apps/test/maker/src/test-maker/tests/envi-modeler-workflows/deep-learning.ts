@@ -12,13 +12,13 @@ export const AUTO_ENVI_MODELER_TEST_DEEP_LEARNING: IAutoENVIModelerTest = {
           type: 'inputparameters',
           parameters: [
             {
-              name: 'input_raster',
+              parameterName: 'input_raster',
               displayName: 'Input Raster',
               description: 'Raster to classify',
               type: 'ENVIRaster',
             },
             {
-              name: 'input_model',
+              parameterName: 'input_model',
               displayName: 'Deep Learning Model',
               description:
                 'Trained ENVI ONNX pixel segmentation model (.envi.onnx)',

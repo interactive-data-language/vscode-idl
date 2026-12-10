@@ -24,20 +24,20 @@ export const RunMCPTestWorkflowCorrectOutput: RunnerFunction = async (
       type: 'inputparameters',
       parameters: [
         {
-          name: 'time1_raster',
+          parameterName: 'time1_raster',
           displayName: 'Time 1 Raster (August)',
           description: 'Input raster for first time period (e.g., August 2021)',
           type: 'ENVIRaster',
         },
         {
-          name: 'time2_raster',
+          parameterName: 'time2_raster',
           displayName: 'Time 2 Raster (November)',
           description:
             'Input raster for second time period (e.g., November 2021)',
           type: 'ENVIRaster',
         },
         {
-          name: 'training_roi',
+          parameterName: 'training_roi',
           displayName: 'Training ROIs',
           description: 'ROI samples for each landcover class',
           type: 'ENVIROIArray',

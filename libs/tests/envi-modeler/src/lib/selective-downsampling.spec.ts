@@ -47,13 +47,13 @@ describe(`[auto generated] Selective downsampling of imagery`, () => {
         type: 'inputparameters',
         parameters: [
           {
-            name: 'input_raster',
+            parameterName: 'input_raster',
             displayName: 'Input Raster',
             description: 'Source raster to process',
             type: 'ENVIRaster',
           },
           {
-            name: 'mask_roi',
+            parameterName: 'mask_roi',
             displayName: 'Mask ROI',
             description:
               'ROI identifying the regions to selectively downsample',
