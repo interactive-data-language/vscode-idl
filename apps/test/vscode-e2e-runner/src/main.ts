@@ -18,7 +18,7 @@ async function go() {
 
     // Download VSCode version we want to use
     console.log('Downloading VSCode...');
-    const vscodeExecutablePath = await downloadAndUnzipVSCode('stable');
+    const vscodeExecutablePath = await downloadAndUnzipVSCode('1.147');
 
     /**
      * Run tests with the downloaded VSCode
