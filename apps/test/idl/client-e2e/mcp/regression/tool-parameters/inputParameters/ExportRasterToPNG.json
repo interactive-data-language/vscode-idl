@@ -11,11 +11,7 @@
         "url": {
           "type": "string",
           "description": [
-            "Provide a fully-qualified filepath to the dataset on disk.",
-            "",
-            "Common extensions to use: .dat, .img, .hsi, .tif, .nitf, .ntf. For complex file formats, this should likely be the metadata file itself and not individual image files which ENVI supports.",
-            "",
-            "See the documentation for what files should be the primary URL https://www.nv5geospatialsoftware.com/docs/SupportedFormats.html."
+            "Provide a fully-qualified filepath to the dataset on disk. Common extensions to use: .dat, .img, .hsi, .tif, .nitf, .ntf. For complex file formats (Sentinel 2, Landsat), retrieve the IDL resource \"resource-raster-formats\" for more information."
           ]
         },
         "dataset_index": {
@@ -29,14 +25,15 @@
         "factory",
         "url"
       ],
-      "additionalProperties": false,
       "description": [
         "Specify a raster to export to PNG. Since a PNG file can only have one or three bands, you must define a spectral subset of one or three bands from the input raster before running the task. See the code example above."
       ]
     },
     "output_uri": {
       "description": [
-        "Specify a string with the fully qualified path and filename for the exported PNG file.. The file extension should match .png"
+        "Specify fully-qualified path for 'output_raster'.",
+        "",
+        "The file extension should match '.dat'"
       ],
       "default": "!",
       "type": "string"
@@ -47,34 +44,6 @@
   ],
   "additionalProperties": false,
   "description": [
-    "Inputs for running the tool. These *MUST* be specified based on the schema. Summary:",
-    "",
-    "This task exports a full-resolution raster to a PNG file.",
-    "",
-    "Example",
-    "",
-    "  ; Start the application",
-    "  e = envi()",
-    "",
-    "  ; Open an input file",
-    "  File = filepath('qb_boulder_msi', subdir = ['data'], $",
-    "    root_dir = e.root_dir)",
-    "  Raster = e.openRaster(File)",
-    "",
-    "  ; Process a spectral subset",
-    "  Subset = ENVISubsetRaster(Raster, bands = [0])",
-    "",
-    "  ; Get the task from the catalog of ENVITasks",
-    "  Task = ENVITask('ExportRasterToPNG')",
-    "",
-    "  ; Define inputs",
-    "  Task.input_raster = Subset",
-    "",
-    "  ; Run the task",
-    "  Task.execute",
-    "",
-    "  ; Display the result",
-    "  View = e.getView()",
-    "  Layer = View.createLayer(Task.output_raster)"
+    "This task exports a full-resolution raster to a PNG file."
   ]
 }

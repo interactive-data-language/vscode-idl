@@ -20,11 +20,7 @@
         "url": {
           "type": "string",
           "description": [
-            "Provide a fully-qualified filepath to the dataset on disk.",
-            "",
-            "Common extensions to use: .dat, .img, .hsi, .tif, .nitf, .ntf. For complex file formats, this should likely be the metadata file itself and not individual image files which ENVI supports.",
-            "",
-            "See the documentation for what files should be the primary URL https://www.nv5geospatialsoftware.com/docs/SupportedFormats.html."
+            "Provide a fully-qualified filepath to the dataset on disk. Common extensions to use: .dat, .img, .hsi, .tif, .nitf, .ntf. For complex file formats (Sentinel 2, Landsat), retrieve the IDL resource \"resource-raster-formats\" for more information."
           ]
         },
         "dataset_index": {
@@ -38,7 +34,6 @@
         "factory",
         "url"
       ],
-      "additionalProperties": false,
       "description": [
         "Specify a raster on which to perform unsupervised classification."
       ]
@@ -61,10 +56,9 @@
     },
     "output_raster_uri": {
       "description": [
-        "Specify a string with the fully qualified filename and path of the associated OUTPUT_RASTER.",
+        "Specify fully-qualified path for 'output_raster'.",
         "",
-        "If you do not specify this parameter, or set it to an exclamation symbol (!), ENVI creates a temporary file.",
-        "If you set it to the hash symbol (#), ENVI creates a file in the temporary directory, but this file will not be deleted when ENVI closes.. The file extension should match .dat"
+        "The file extension should match '.dat'"
       ],
       "default": "!",
       "type": "string"
@@ -75,39 +69,8 @@
   ],
   "additionalProperties": false,
   "description": [
-    "Inputs for running the tool. These *MUST* be specified based on the schema. Summary:",
-    "",
     "This task clusters pixels in a dataset based on statistics only, without requiring you to define training classes. It uses the ISODATA unsupervised method for classification.",
     "",
-    "The ISODATA method starts by calculating class means evenly distributed in the data space, then iteratively clusters the remaining pixels using minimum distance techniques. Each iteration recalculates means and reclassifies pixels with respect to the new means. This process continues until the percentage of pixels that change classes during an iteration is less than the change threshold or the maximum number of iterations is reached.",
-    "",
-    "Example",
-    "",
-    "  ; Start the application",
-    "  e = envi()",
-    "",
-    "  ; Open an input file",
-    "  File = filepath('qb_boulder_msi', subdir = ['data'], $",
-    "    root_dir = e.root_dir)",
-    "  Raster = e.openRaster(File)",
-    "",
-    "  ; Get the  task from the catalog of ENVITasks",
-    "  Task = ENVITask('ISODATAClassification')",
-    "",
-    "  ; Define inputs",
-    "  Task.input_raster = Raster",
-    "",
-    "  ; Run the task",
-    "  Task.execute",
-    "",
-    "  ; Get the collection of data objects currently available in the Data Manager",
-    "  DataColl = e.data",
-    "",
-    "  ; Add the output to the Data Manager",
-    "  DataColl.add, Task.output_raster",
-    "",
-    "  ; Display the result",
-    "  View = e.getView()",
-    "  Layer = View.createLayer(Task.output_raster)"
+    "The ISODATA method starts by calculating class means evenly distributed in the data space, then iteratively clusters the remaining pixels using minimum distance techniques. Each iteration recalculates means and reclassifies pixels with respect to the new means. This process continues until the percentage of pixels that change classes during an iteration is less than the change threshold or the maximum number of iterations is reached."
   ]
 }

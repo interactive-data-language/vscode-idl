@@ -11,11 +11,7 @@
         "url": {
           "type": "string",
           "description": [
-            "Provide a fully-qualified filepath to the dataset on disk.",
-            "",
-            "Common extensions to use: .dat, .img, .hsi, .tif, .nitf, .ntf. For complex file formats, this should likely be the metadata file itself and not individual image files which ENVI supports.",
-            "",
-            "See the documentation for what files should be the primary URL https://www.nv5geospatialsoftware.com/docs/SupportedFormats.html."
+            "Provide a fully-qualified filepath to the dataset on disk. Common extensions to use: .dat, .img, .hsi, .tif, .nitf, .ntf. For complex file formats (Sentinel 2, Landsat), retrieve the IDL resource \"resource-raster-formats\" for more information."
           ]
         },
         "dataset_index": {
@@ -29,7 +25,6 @@
         "factory",
         "url"
       ],
-      "additionalProperties": false,
       "description": [
         "Specify a raster from which to generate ROI statistics."
       ]
@@ -59,8 +54,7 @@
         "required": [
           "factory",
           "url"
-        ],
-        "additionalProperties": false
+        ]
       },
       "description": [
         "Specify an array of one or more ENVIROIs."
@@ -68,7 +62,9 @@
     },
     "output_report_uri": {
       "description": [
-        "Specify a string with the fully qualified path and filename of a text file that will contain the statistics.. The file extension should match .json"
+        "Specify a string with the fully qualified path and filename of a text file that will contain the statistics.",
+        "",
+        "The file extension should match '.json'"
       ],
       "type": "string"
     }
@@ -79,47 +75,6 @@
   ],
   "additionalProperties": false,
   "description": [
-    "Inputs for running the tool. These *MUST* be specified based on the schema. Summary:",
-    "",
-    "This task computes statistics from one or more ENVIROIs and their associated raster. The ROI statistics can be used as input to supervised classification methods.",
-    "",
-    "Example",
-    "",
-    "  ; Start the application",
-    "  e = envi()",
-    "",
-    "  ; Open an input file",
-    "  File = filepath('qb_boulder_msi', subdir = ['data'], $",
-    "    root_dir = e.root_dir)",
-    "  Raster = e.openRaster(File)",
-    "",
-    "  RoiFile = filepath('qb_boulder_roi.xml', $",
-    "    root_dir = e.root_dir, $",
-    "    subdirectory = ['data'])",
-    "  Rois = e.openROI(RoiFile)",
-    "",
-    "  ; Get the task from the catalog of ENVITasks",
-    "  StatTask = ENVITask('ROIStatistics')",
-    "",
-    "  ; Get training statistics",
-    "  StatTask.input_raster = Raster",
-    "  StatTask.input_ROI = Rois",
-    "  StatTask.output_report_uri = e.getTemporaryFilename('txt')",
-    "  StatTask.execute",
-    "",
-    "  ; Run SAM classification",
-    "  ClassTask = ENVITask('SpectralAngleMapperClassification')",
-    "  ClassTask.input_raster = Raster",
-    "  ClassTask.mean = StatTask.mean",
-    "  ClassTask.class_names = StatTask.roi_names",
-    "  ClassTask.class_colors = StatTask.roi_colors",
-    "  ClassTask.execute",
-    "",
-    "  ; Add the output to the Data Manager",
-    "  e.data.add, ClassTask.output_raster",
-    "",
-    "  ; Display the result",
-    "  View = e.getView()",
-    "  Layer = View.createLayer(ClassTask.output_raster)"
+    "This task computes statistics from one or more ENVIROIs and their associated raster. The ROI statistics can be used as input to supervised classification methods."
   ]
 }
