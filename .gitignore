@@ -10,6 +10,7 @@
 .env
 /docs/extension/.vitepress/cache
 /docs/extension/.vitepress/dist
+/docs/extension/.vitepress/tmp
 build.json
 
 # dependencies

@@ -9,5 +9,5 @@ export type MCPTool_GetENVIToolWorkflow = 'get-envi-tool-workflow';
 // eslint-disable-next-line @typescript-eslint/no-empty-interface
 export interface MCPToolParams_GetENVIToolWorkflows {
   /** Name of the workflow to return */
-  name: string;
+  workflowName: string;
 }

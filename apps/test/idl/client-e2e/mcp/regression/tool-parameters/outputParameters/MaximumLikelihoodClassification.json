@@ -11,11 +11,7 @@
         "url": {
           "type": "string",
           "description": [
-            "Provide a fully-qualified filepath to the dataset on disk.",
-            "",
-            "Common extensions to use: .dat, .img, .hsi, .tif, .nitf, .ntf. For complex file formats, this should likely be the metadata file itself and not individual image files which ENVI supports.",
-            "",
-            "See the documentation for what files should be the primary URL https://www.nv5geospatialsoftware.com/docs/SupportedFormats.html."
+            "Provide a fully-qualified filepath to the dataset on disk. Common extensions to use: .dat, .img, .hsi, .tif, .nitf, .ntf. For complex file formats (Sentinel 2, Landsat), retrieve the IDL resource \"resource-raster-formats\" for more information."
           ]
         },
         "dataset_index": {
@@ -29,7 +25,6 @@
         "factory",
         "url"
       ],
-      "additionalProperties": false,
       "description": [
         "This is a reference to the output raster of filetype ENVI."
       ]
@@ -44,11 +39,7 @@
         "url": {
           "type": "string",
           "description": [
-            "Provide a fully-qualified filepath to the dataset on disk.",
-            "",
-            "Common extensions to use: .dat, .img, .hsi, .tif, .nitf, .ntf. For complex file formats, this should likely be the metadata file itself and not individual image files which ENVI supports.",
-            "",
-            "See the documentation for what files should be the primary URL https://www.nv5geospatialsoftware.com/docs/SupportedFormats.html."
+            "Provide a fully-qualified filepath to the dataset on disk. Common extensions to use: .dat, .img, .hsi, .tif, .nitf, .ntf. For complex file formats (Sentinel 2, Landsat), retrieve the IDL resource \"resource-raster-formats\" for more information."
           ]
         },
         "dataset_index": {
@@ -62,7 +53,6 @@
         "factory",
         "url"
       ],
-      "additionalProperties": false,
       "description": [
         "This is a reference to the output rule image of filetype ENVI.",
         "",
@@ -75,6 +65,6 @@
   ],
   "additionalProperties": false,
   "description": [
-    "Outputs from running the tool. These should *NEVER* be specified and are returned."
+    "Outputs, never specify"
   ]
 }

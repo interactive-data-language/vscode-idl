@@ -3,6 +3,7 @@ import expect from 'expect';
 
 import type { RunnerFunction } from '../../../../runner.interface';
 import { CallMCPTool } from '../../../helpers/call-mcp-tool';
+import { MCP_CLIENT } from '../../../helpers/create-mcp-client';
 import { GetTextContent } from '../../../helpers/get-text-content';
 
 /**
@@ -38,7 +39,7 @@ export const RunMCPTestListGetSkill: RunnerFunction = async (init) => {
 
   // Call a tool to get the first skill
   const result2 = await CallMCPTool(MCP_TOOL_LOOKUP.GET_SKILL, {
-    name: skillNames[0],
+    skillName: skillNames[0],
   });
 
   // make sure result2 runs
@@ -51,4 +52,10 @@ export const RunMCPTestListGetSkill: RunnerFunction = async (init) => {
   const textContent = GetTextContent(result2.content);
   expect(typeof textContent).toEqual('string');
   expect(textContent.length).toBeGreaterThan(0);
+
+  const legacyResult = await MCP_CLIENT.callTool({
+    name: MCP_TOOL_LOOKUP.GET_SKILL,
+    arguments: { name: skillNames[0] },
+  });
+  expect(legacyResult.isError).toBeTruthy();
 };

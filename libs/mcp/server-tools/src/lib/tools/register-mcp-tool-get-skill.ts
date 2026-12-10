@@ -17,18 +17,18 @@ export function RegisterMCPTool_GetSkill(
       title: IDL_TRANSLATION.mcp.tools.displayNames[MCP_TOOL_LOOKUP.GET_SKILL],
       description: `Returns the content of a skill based on the name. The name should come from "${MCP_TOOL_LOOKUP.LIST_SKILLS}".`,
       inputSchema: {
-        name: z.string().describe('The name of the skill to fetch'),
+        skillName: z.string().describe('The name of the skill to fetch'),
       },
     },
-    async (id, { name }) => {
+    async (id, { skillName }) => {
       // check for invalid ID
-      if (!registry.hasSkill(name)) {
+      if (!registry.hasSkill(skillName)) {
         return {
           isError: true,
           content: [
             {
               type: 'text',
-              text: `Unknown skill name of "${name}"`,
+              text: `Unknown skill name of "${skillName}"`,
             },
           ],
         };
@@ -39,7 +39,7 @@ export function RegisterMCPTool_GetSkill(
         content: [
           {
             type: 'text',
-            text: await registry.getSkill(name),
+            text: await registry.getSkill(skillName),
           },
         ],
       };

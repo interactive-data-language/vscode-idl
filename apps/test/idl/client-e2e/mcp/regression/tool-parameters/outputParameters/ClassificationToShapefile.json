@@ -19,7 +19,6 @@
         "factory",
         "url"
       ],
-      "additionalProperties": false,
       "description": [
         "This is a reference to the output vector."
       ]
@@ -30,6 +29,6 @@
   ],
   "additionalProperties": false,
   "description": [
-    "Outputs from running the tool. These should *NEVER* be specified and are returned."
+    "Outputs, never specify"
   ]
 }

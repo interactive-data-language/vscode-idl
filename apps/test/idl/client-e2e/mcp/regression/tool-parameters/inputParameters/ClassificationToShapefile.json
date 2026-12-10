@@ -27,11 +27,7 @@
         "url": {
           "type": "string",
           "description": [
-            "Provide a fully-qualified filepath to the dataset on disk.",
-            "",
-            "Common extensions to use: .dat, .img, .hsi, .tif, .nitf, .ntf. For complex file formats, this should likely be the metadata file itself and not individual image files which ENVI supports.",
-            "",
-            "See the documentation for what files should be the primary URL https://www.nv5geospatialsoftware.com/docs/SupportedFormats.html."
+            "Provide a fully-qualified filepath to the dataset on disk. Common extensions to use: .dat, .img, .hsi, .tif, .nitf, .ntf. For complex file formats (Sentinel 2, Landsat), retrieve the IDL resource \"resource-raster-formats\" for more information."
           ]
         },
         "dataset_index": {
@@ -45,7 +41,6 @@
         "factory",
         "url"
       ],
-      "additionalProperties": false,
       "description": [
         "Specify a classification raster from which to generate a shapefile."
       ]
@@ -66,7 +61,9 @@
     },
     "output_vector_uri": {
       "description": [
-        "Specify a string with the fully qualified path and filename for OUTPUT_VECTOR.. The file extension should match .shp"
+        "Specify fully-qualified path for 'output_vector'.",
+        "",
+        "The file extension should match '.shp'"
       ],
       "default": "!",
       "type": "string"
@@ -77,50 +74,6 @@
   ],
   "additionalProperties": false,
   "description": [
-    "Inputs for running the tool. These *MUST* be specified based on the schema. Summary:",
-    "",
-    "This task exports one or more classes to a single shapefile. The vectors include separate records for each polygon.",
-    "",
-    "Example",
-    "",
-    "  ; Start the application",
-    "  e = envi()",
-    "",
-    "  ; Open an input file",
-    "  File = filepath('qb_boulder_msi', subdir = ['data'], $",
-    "    root_dir = e.root_dir)",
-    "  Raster = e.openRaster(File)",
-    "",
-    "  ; Create a classification ENVIRaster",
-    "  ClassTask = ENVITask('ISODATAClassification')",
-    "  ClassTask.input_raster = Raster",
-    "  ClassTask.execute",
-    "",
-    "  ; Run the smoothing task",
-    "  SmoothTask = ENVITask('ClassificationSmoothing')",
-    "  SmoothTask.input_raster = ClassTask.output_raster",
-    "  SmoothTask.execute",
-    "",
-    "  ; Run the aggregation task",
-    "  AggregationTask = ENVITask('ClassificationAggregation')",
-    "  AggregationTask.input_raster = SmoothTask.output_raster",
-    "  AggregationTask.execute",
-    "",
-    "  ; Convert the classes to shapefiles",
-    "  ClassToVectorTask = ENVITask('ClassificationToShapefile')",
-    "  ClassToVectorTask.input_raster = AggregationTask.output_raster",
-    "  ClassToVectorTask.execute",
-    "",
-    "  ; Get the collection of data objects currently available in the Data Manager",
-    "  DataColl = e.data",
-    "",
-    "  ; Add the output to the Data Manager",
-    "  DataColl.add, AggregationTask.output_raster",
-    "  DataColl.add, ClassToVectorTask.output_vector",
-    "",
-    "  ; Display the result",
-    "  View = e.getView()",
-    "  Layer1 = View.createLayer(AggregationTask.output_raster)",
-    "  Layer2 = View.createLayer(ClassToVectorTask.output_vector)"
+    "This task exports one or more classes to a single shapefile. The vectors include separate records for each polygon."
   ]
 }

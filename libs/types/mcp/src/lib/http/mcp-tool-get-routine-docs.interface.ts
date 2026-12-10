@@ -26,7 +26,7 @@ export type MCPTool_GetRoutineDocs = 'get-routine-docs';
 export interface MCPToolParams_GetRoutineDocs {
   /** Routines to return */
   routines: {
-    name: string;
+    routineName: string;
     type: ENVIToolRoutineType | GetRoutineDocsRoutineType;
   }[];
 }

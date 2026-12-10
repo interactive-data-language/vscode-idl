@@ -12,13 +12,13 @@ export const AUTO_ENVI_MODELER_TEST_ORTHORECTIFICATION: IAutoENVIModelerTest = {
           type: 'inputparameters',
           parameters: [
             {
-              name: 'input_raster',
+              parameterName: 'input_raster',
               displayName: 'Input Raster',
               description: 'RPC-based raster to orthorectify',
               type: 'ENVIRaster',
             },
             {
-              name: 'dem_raster',
+              parameterName: 'dem_raster',
               displayName: 'DEM Raster',
               description: 'Digital elevation model for terrain correction',
               type: 'ENVIRaster',

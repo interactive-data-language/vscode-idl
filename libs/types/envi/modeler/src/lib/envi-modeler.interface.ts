@@ -6,8 +6,8 @@ export interface ENVIModelerInputParameter {
   description?: string;
   /** Human-readable display name shown to users */
   displayName?: string;
-  /** Parameter identifier (uppercase recommended, e.g. INPUT_RASTER) */
-  name: string;
+  /** Parameter identifier (lowercase recommended, e.g. input_raster) */
+  parameterName: string;
   /** ENVI parameter type (e.g. ENVIRASTER, ENVIRASTERARRAY, STRING, DOUBLE, ENVIROIARRAY, ENVIVIRTUALIZABLEURI) */
   type: string;
 }

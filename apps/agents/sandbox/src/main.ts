@@ -46,7 +46,7 @@ async function Main() {
     await CallMCPTool(MCP_TOOL_LOOKUP.GET_ROUTINE_DOCS, {
       routines: [
         {
-          name: 'ISODataClassification',
+          routineName: 'ISODataClassification',
           type: 'ENVITool',
         },
       ],

@@ -44,7 +44,7 @@ export const RunMCPENVINotInstalledErrors: RunnerFunction = async (init) => {
   expect(
     (
       await CallMCPTool(MCP_TOOL_LOOKUP.GET_ENVI_TOOL_WORKFLOW, {
-        name: 'ISODATAClassification',
+        workflowName: 'ISODATAClassification',
       })
     ).isError,
   ).toBeTruthy();

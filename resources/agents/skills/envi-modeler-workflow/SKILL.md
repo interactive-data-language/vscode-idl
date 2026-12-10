@@ -60,6 +60,7 @@ Use `create-envi-modeler-workflow` with:
 **nodes** — ordered left-to-right:
 
 1. `inputparameters` node first — lists every runtime parameter given to the user.
+   - Use `parameterName` for each entry in `parameters`; use that same name in edges.
    - Runtime parameters also include the locations of relevant output products
      Ex: If a raster is an output parameter, the URI/filepath for the location of the raster should be an input parameter. Same for others such as vectors, machine learning models, deep learning models, or output directories.
 2. One `task` node per ENVI Task, in processing order.

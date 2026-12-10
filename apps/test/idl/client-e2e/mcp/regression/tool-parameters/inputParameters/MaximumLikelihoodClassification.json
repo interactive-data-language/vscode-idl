@@ -49,11 +49,7 @@
         "url": {
           "type": "string",
           "description": [
-            "Provide a fully-qualified filepath to the dataset on disk.",
-            "",
-            "Common extensions to use: .dat, .img, .hsi, .tif, .nitf, .ntf. For complex file formats, this should likely be the metadata file itself and not individual image files which ENVI supports.",
-            "",
-            "See the documentation for what files should be the primary URL https://www.nv5geospatialsoftware.com/docs/SupportedFormats.html."
+            "Provide a fully-qualified filepath to the dataset on disk. Common extensions to use: .dat, .img, .hsi, .tif, .nitf, .ntf. For complex file formats (Sentinel 2, Landsat), retrieve the IDL resource \"resource-raster-formats\" for more information."
           ]
         },
         "dataset_index": {
@@ -67,7 +63,6 @@
         "factory",
         "url"
       ],
-      "additionalProperties": false,
       "description": [
         "Specify a raster on which to perform supervised classification."
       ]
@@ -86,23 +81,18 @@
     },
     "output_raster_uri": {
       "description": [
-        "Specify a string with the fully qualified filename and path to export the associated OUTPUT_RASTER.",
+        "Specify fully-qualified path for 'output_raster'.",
         "",
-        "If you do not specify this parameter, the OUTPUT_RASTER will not be created.",
-        "If you set this parameter to an asterisk symbol (*), the OUTPUT_RASTER will be virtual and not written to disk.",
-        "To force the creation of a temporary file, set this parameter to an exclamation symbol (!).",
-        "If you set it to the hash symbol (#), ENVI creates a file in the temporary directory, but this file will not be deleted when ENVI closes.. The file extension should match .dat"
+        "The file extension should match '.dat'"
       ],
       "default": "!",
       "type": "string"
     },
     "output_rule_raster_uri": {
       "description": [
-        "Specify a string with the fully qualified filename and path of the associated OUTPUT_RULE_RASTER.",
+        "Specify fully-qualified path for 'output_rule_raster'.",
         "",
-        "If you do not specify this parameter, the OUTPUT_RULE_RASTER will not be created.",
-        "To force the creation of a temporary file set the parameter to an exclamation symbol (!).",
-        "If you set it to the hash symbol (#), ENVI creates a file in the temporary directory, but this file will not be deleted when ENVI closes.. The file extension should match .dat"
+        "The file extension should match '.dat'"
       ],
       "default": "!",
       "type": "string"
@@ -164,49 +154,6 @@
   ],
   "additionalProperties": false,
   "description": [
-    "Inputs for running the tool. These *MUST* be specified based on the schema. Summary:",
-    "",
-    "This task performs a Maximum Likelihood supervised classification. Maximum Likelihood assumes that the statistics for each class in each band are normally distributed and calculates the probability that a given pixel belongs to a specific class. Each pixel is assigned to the class that has the highest probability.",
-    "",
-    "Example",
-    "",
-    "  ; Start the application",
-    "  e = envi()",
-    "",
-    "  ; Open an input file",
-    "  File1 = filepath('qb_boulder_msi', subdir = ['data'], $",
-    "    root_dir = e.root_dir)",
-    "  Raster = e.openRaster(File1)",
-    "",
-    "  File2 = filepath('qb_boulder_msi_vectors.shp', subdir = ['data'], $",
-    "    root_dir = e.root_dir)",
-    "  Vector = e.openVector(File2)",
-    "",
-    "  ; Get training statistics",
-    "  StatTask = ENVITask('TrainingClassificationStatistics')",
-    "  StatTask.input_raster = Raster",
-    "  StatTask.input_vector = Vector",
-    "  StatTask.execute",
-    "",
-    "  ; Get the task from the catalog of ENVITasks",
-    "  Task = ENVITask('MaximumLikelihoodClassification')",
-    "",
-    "  ; Define inputs",
-    "  Task.input_raster = Raster",
-    "  Task.covariance = StatTask.covariance",
-    "  Task.mean = StatTask.mean",
-    "",
-    "  ; Run the task",
-    "  Task.execute",
-    "",
-    "  ; Get the collection of data objects currently available in the Data Manager",
-    "  DataColl = e.data",
-    "",
-    "  ; Add the output to the Data Manager",
-    "  DataColl.add, Task.output_raster",
-    "",
-    "  ; Display the result",
-    "  View = e.getView()",
-    "  Layer = View.createLayer(Task.output_raster)"
+    "This task performs a Maximum Likelihood supervised classification. Maximum Likelihood assumes that the statistics for each class in each band are normally distributed and calculates the probability that a given pixel belongs to a specific class. Each pixel is assigned to the class that has the highest probability."
   ]
 }

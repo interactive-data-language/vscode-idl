@@ -4,6 +4,7 @@ import expect from 'expect';
 
 import type { RunnerFunction } from '../../../runner.interface';
 import { CallMCPTool } from '../../helpers/call-mcp-tool';
+import { MCP_CLIENT } from '../../helpers/create-mcp-client';
 import { GetTextContent } from '../../helpers/get-text-content';
 
 /**
@@ -14,11 +15,11 @@ export const RunMCPTestGetRoutineDocs: RunnerFunction = async (init) => {
   const routineDocs = await CallMCPTool(MCP_TOOL_LOOKUP.GET_ROUTINE_DOCS, {
     routines: [
       {
-        name: 'httprequest',
+        routineName: 'httprequest',
         type: 'StructureOrClassDefinition',
       },
       {
-        name: 'mcfoobers',
+        routineName: 'mcfoobers',
         type: 'StructureOrClassDefinition',
       },
     ],
@@ -55,4 +56,12 @@ export const RunMCPTestGetRoutineDocs: RunnerFunction = async (init) => {
   // verify second result
   expect(typeof docs[1]).toEqual('string');
   expect(docs[1]).toEqual(NO_MATCHES);
+
+  const legacyResult = await MCP_CLIENT.callTool({
+    name: MCP_TOOL_LOOKUP.GET_ROUTINE_DOCS,
+    arguments: {
+      routines: [{ name: 'httprequest', type: 'StructureOrClassDefinition' }],
+    },
+  });
+  expect(legacyResult.isError).toBeTruthy();
 };

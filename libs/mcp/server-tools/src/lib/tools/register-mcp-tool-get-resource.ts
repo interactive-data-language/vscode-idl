@@ -15,32 +15,32 @@ export function RegisterMCPTool_GetResource(server: MCPServer) {
         IDL_TRANSLATION.mcp.tools.displayNames[MCP_TOOL_LOOKUP.GET_RESOURCE],
       description: `Returns the content for a resource based on the name. The name should come from "${MCP_TOOL_LOOKUP.LIST_ALL_RESOURCES}".`,
       inputSchema: {
-        names: z
+        resourceNames: z
           .array(z.string())
           .describe('The names of the resources to fetch'),
       },
     },
-    async (id, { names }) => {
+    async (id, { resourceNames }) => {
       /** Init results by names of sources */
       const results: { [key: string]: string } = {};
 
       // retrieve all
-      for (let i = 0; i < names.length; i++) {
+      for (let i = 0; i < resourceNames.length; i++) {
         // make sure we have requested ID
-        if (!MCPResourceIndex.has(names[i])) {
+        if (!MCPResourceIndex.has(resourceNames[i])) {
           return {
             isError: true,
             content: [
               {
                 type: 'text',
-                text: `No matching resource of name "${names[i]}", did the name come from the tool "${MCP_TOOL_LOOKUP.LIST_ALL_RESOURCES}"?`,
+                text: `No matching resource of name "${resourceNames[i]}", did the name come from the tool "${MCP_TOOL_LOOKUP.LIST_ALL_RESOURCES}"?`,
               },
             ],
           };
         }
 
         // save by name
-        results[names[i]] = MCPResourceIndex.get(names[i]);
+        results[resourceNames[i]] = MCPResourceIndex.get(resourceNames[i]);
       }
 
       return {

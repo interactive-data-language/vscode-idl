@@ -47,13 +47,13 @@ describe(`[auto generated] Generic change detection workflow`, () => {
         type: 'inputparameters',
         parameters: [
           {
-            name: 'before_raster',
+            parameterName: 'before_raster',
             displayName: 'Before Raster (Time 1)',
             description: 'Raster from the earlier time period',
             type: 'ENVIRaster',
           },
           {
-            name: 'after_raster',
+            parameterName: 'after_raster',
             displayName: 'After Raster (Time 2)',
             description: 'Raster from the later time period',
             type: 'ENVIRaster',

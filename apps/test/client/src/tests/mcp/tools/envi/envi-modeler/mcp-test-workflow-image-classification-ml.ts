@@ -24,13 +24,13 @@ export const RunMCPTestWorkflowImageClassificationML: RunnerFunction = async (
       type: 'inputparameters',
       parameters: [
         {
-          name: 'input_raster',
+          parameterName: 'input_raster',
           displayName: 'Input Raster',
           description: 'Raster to classify into thematic categories',
           type: 'ENVIRaster',
         },
         {
-          name: 'training_roi',
+          parameterName: 'training_roi',
           displayName: 'Training ROIs',
           description:
             'ENVI ROI file with labeled training samples for each class',

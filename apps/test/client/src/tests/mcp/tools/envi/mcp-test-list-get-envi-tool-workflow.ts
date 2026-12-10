@@ -46,7 +46,7 @@ export const RunMCPTestGetENVIToolWorkflow: RunnerFunction = async (init) => {
 
   // Call a tool
   const result2 = await CallMCPTool(MCP_TOOL_LOOKUP.GET_ENVI_TOOL_WORKFLOW, {
-    name: toolsList[0],
+    workflowName: toolsList[0],
   });
 
   // sanity logging

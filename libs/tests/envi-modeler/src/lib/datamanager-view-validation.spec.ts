@@ -47,7 +47,7 @@ describe(`[auto generated] DataManager and View node validation`, () => {
         type: 'inputparameters',
         parameters: [
           {
-            name: 'input_raster',
+            parameterName: 'input_raster',
             displayName: 'Input Raster',
             description: 'A raster',
             type: 'ENVIRaster',
@@ -161,7 +161,7 @@ describe(`[auto generated] DataManager and View node validation`, () => {
         type: 'inputparameters',
         parameters: [
           {
-            name: 'input_raster',
+            parameterName: 'input_raster',
             displayName: 'Input Raster',
             description: 'A raster',
             type: 'ENVIRaster',
@@ -275,13 +275,13 @@ describe(`[auto generated] DataManager and View node validation`, () => {
         type: 'inputparameters',
         parameters: [
           {
-            name: 'raster1',
+            parameterName: 'raster1',
             displayName: 'Raster 1',
             description: 'First raster',
             type: 'ENVIRaster',
           },
           {
-            name: 'raster2',
+            parameterName: 'raster2',
             displayName: 'Raster 2',
             description: 'Second raster',
             type: 'ENVIRaster',
@@ -445,7 +445,7 @@ describe(`[auto generated] DataManager and View node validation`, () => {
         type: 'inputparameters',
         parameters: [
           {
-            name: 'input_vector',
+            parameterName: 'input_vector',
             displayName: 'Input Vector',
             description: 'A vector',
             type: 'ENVIVector',

@@ -19,7 +19,7 @@ export const RunMCPTestSaveENVIToolWorkflow: RunnerFunction = async (init) => {
    * Save a new workflow
    */
   const result = await CallMCPTool(MCP_TOOL_LOOKUP.SAVE_ENVI_TOOL_WORKFLOW, {
-    name: USER_TOOL_WORKFLOW_WRITE,
+    workflowName: USER_TOOL_WORKFLOW_WRITE,
     workflowContent:
       '## OVERVIEW\n\nTest workflow for MCP integration test.\n\n## WORKFLOW\n\n### Step 1: Test step\n\nDo something.',
   });
@@ -51,7 +51,7 @@ export const RunMCPTestSaveENVIToolWorkflow_DuplicateError: RunnerFunction =
      * Attempt to save the same workflow name a second time (should fail)
      */
     const result = await CallMCPTool(MCP_TOOL_LOOKUP.SAVE_ENVI_TOOL_WORKFLOW, {
-      name: USER_TOOL_WORKFLOW_WRITE,
+      workflowName: USER_TOOL_WORKFLOW_WRITE,
       workflowContent: '## OVERVIEW\n\nDuplicate workflow.',
     });
 

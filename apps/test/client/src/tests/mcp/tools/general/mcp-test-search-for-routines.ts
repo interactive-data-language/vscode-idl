@@ -14,7 +14,7 @@ export const RunMCPTestSearchForRoutineAll: RunnerFunction = async (init) => {
   const routineSearch = await CallMCPTool(MCP_TOOL_LOOKUP.SEARCH_FOR_ROUTINE, {
     routines: [
       {
-        name: 'plot',
+        routineName: 'plot',
         type: 'All',
       },
     ],
@@ -57,7 +57,7 @@ export const RunMCPTestSearchForRoutineSingle: RunnerFunction = async (
   const routineSearch = await CallMCPTool(MCP_TOOL_LOOKUP.SEARCH_FOR_ROUTINE, {
     routines: [
       {
-        name: 'plot',
+        routineName: 'plot',
         type: 'Function',
       },
     ],
@@ -99,11 +99,11 @@ export const RunMCPTestSearchForRoutineMultiple: RunnerFunction = async (
   const routineSearch = await CallMCPTool(MCP_TOOL_LOOKUP.SEARCH_FOR_ROUTINE, {
     routines: [
       {
-        name: 'plot',
+        routineName: 'plot',
         type: 'Function',
       },
       {
-        name: 'csv',
+        routineName: 'csv',
         type: 'All',
       },
     ],
@@ -145,7 +145,7 @@ export const RunMCPTestSearchForRoutineMultiple: RunnerFunction = async (
 export const RunMCPTestSearchForRoutineLimit: RunnerFunction = async (init) => {
   /** Search with a small limit */
   const limited = await CallMCPTool(MCP_TOOL_LOOKUP.SEARCH_FOR_ROUTINE, {
-    routines: [{ name: 'plot', type: 'Function' }],
+    routines: [{ routineName: 'plot', type: 'Function' }],
     limit: 3,
   });
 
@@ -161,7 +161,7 @@ export const RunMCPTestSearchForRoutineLimit: RunnerFunction = async (init) => {
 
   /** Search with a larger limit */
   const larger = await CallMCPTool(MCP_TOOL_LOOKUP.SEARCH_FOR_ROUTINE, {
-    routines: [{ name: 'plot', type: 'Function' }],
+    routines: [{ routineName: 'plot', type: 'Function' }],
     limit: 100,
   });
 
@@ -185,7 +185,9 @@ export const RunMCPTestSearchForRoutineENVITool: RunnerFunction = async (
 ) => {
   // Call a tool
   const search = await CallMCPTool(MCP_TOOL_LOOKUP.SEARCH_FOR_ROUTINE, {
-    routines: [{ name: 'ISODataClassification', type: ENVI_TOOL_ROUTINE_TYPE }],
+    routines: [
+      { routineName: 'ISODataClassification', type: ENVI_TOOL_ROUTINE_TYPE },
+    ],
   });
 
   // make sure the tool runs
@@ -220,7 +222,7 @@ export const RunMCPTestGetRoutineDocsENVITool: RunnerFunction = async (
   const routineDocs = await CallMCPTool(MCP_TOOL_LOOKUP.GET_ROUTINE_DOCS, {
     routines: [
       {
-        name: 'ISODataClassification',
+        routineName: 'ISODataClassification',
         type: ENVI_TOOL_ROUTINE_TYPE,
       },
     ],

@@ -47,13 +47,13 @@ describe(`[auto generated] ISODATA classification with output URI`, () => {
         type: 'inputparameters',
         parameters: [
           {
-            name: 'input_raster',
+            parameterName: 'input_raster',
             displayName: 'Input Raster',
             description: 'Raster to classify using ISODATA unsupervised method',
             type: 'ENVIRaster',
           },
           {
-            name: 'output_raster_uri',
+            parameterName: 'output_raster_uri',
             displayName: 'Output Raster URI',
             description:
               'Fully-qualified path for the output classification raster',

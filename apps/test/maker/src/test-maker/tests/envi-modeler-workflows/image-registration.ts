@@ -12,13 +12,13 @@ export const AUTO_ENVI_MODELER_TEST_IMAGE_REGISTRATION: IAutoENVIModelerTest = {
           type: 'inputparameters',
           parameters: [
             {
-              name: 'base_raster',
+              parameterName: 'base_raster',
               displayName: 'Base Raster (Reference)',
               description: 'Reference image with accurate georeferencing',
               type: 'ENVIRaster',
             },
             {
-              name: 'warp_raster',
+              parameterName: 'warp_raster',
               displayName: 'Warp Raster',
               description: 'Image to be aligned to the base raster',
               type: 'ENVIRaster',

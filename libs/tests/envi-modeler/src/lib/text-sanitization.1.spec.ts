@@ -48,14 +48,14 @@ describe(`[auto generated] Text sanitization for special characters`, () => {
         displayName: 'Input Parameters 🚀',
         parameters: [
           {
-            name: 'input_raster',
+            parameterName: 'input_raster',
             displayName: 'Input File 📁',
             description:
               'Select your input raster file\u0000with embedded null character',
             type: 'ENVIRaster',
           },
           {
-            name: 'threshold_value',
+            parameterName: 'threshold_value',
             displayName: 'Threshold Value ⚡',
             description: 'Enter threshold\u0001\u0002\u0003with control chars',
             type: 'Double',
@@ -230,7 +230,7 @@ describe(`[auto generated] Text sanitization for special characters`, () => {
         displayName: "Paramètres d'entrée",
         parameters: [
           {
-            name: 'fichier',
+            parameterName: 'fichier',
             displayName: "Fichier d'entrée",
             description: "Sélectionnez votre fichier d'entrée",
             type: 'ENVIRaster',

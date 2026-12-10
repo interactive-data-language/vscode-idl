@@ -12,19 +12,19 @@ export const AUTO_ENVI_MODELER_TEST_PARAMS_BAD: IAutoENVIModelerTest = {
           type: 'inputparameters',
           parameters: [
             {
-              name: 'time1_raster',
+              parameterName: 'time1_raster',
               displayName: 'Time 1 Image',
               description: 'Pre-event raster image',
               type: 'ENVIRaster',
             },
             {
-              name: 'time2_raster',
+              parameterName: 'time2_raster',
               displayName: 'Time 2 Image',
               description: 'Post-event raster image',
               type: 'ENVIRaster',
             },
             {
-              name: 'training_rois',
+              parameterName: 'training_rois',
               displayName: 'Training ROIs',
               description:
                 'ROIs with Background (no change) and Change classes',

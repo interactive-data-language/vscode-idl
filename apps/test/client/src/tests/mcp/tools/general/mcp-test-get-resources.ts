@@ -12,7 +12,7 @@ import { CallMCPTool } from '../../helpers/call-mcp-tool';
 export const RunMCPTestGetResources: RunnerFunction = async (init) => {
   // Call a tool
   const listResources = await CallMCPTool(MCP_TOOL_LOOKUP.GET_RESOURCE, {
-    names: [`I'm blue, da-ba-dee, da-ba-di`],
+    resourceNames: [`I'm blue, da-ba-dee, da-ba-di`],
   });
 
   // make sure the tool fails as expected

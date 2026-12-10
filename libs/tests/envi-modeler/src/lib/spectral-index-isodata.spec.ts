@@ -47,19 +47,19 @@ describe(`[auto generated] Spectral index + layer stack + ISODATA classification
         type: 'inputparameters',
         parameters: [
           {
-            name: 'raster1',
+            parameterName: 'raster1',
             displayName: 'Raster 1',
             description: 'First input raster for spectral index computation',
             type: 'ENVIRaster',
           },
           {
-            name: 'raster2',
+            parameterName: 'raster2',
             displayName: 'Raster 2',
             description: 'Second input raster for spectral index computation',
             type: 'ENVIRaster',
           },
           {
-            name: 'raster3',
+            parameterName: 'raster3',
             displayName: 'Raster 3',
             description: 'Third input raster for spectral index computation',
             type: 'ENVIRaster',

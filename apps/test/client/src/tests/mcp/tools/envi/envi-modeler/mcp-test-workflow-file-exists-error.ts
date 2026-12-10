@@ -24,7 +24,7 @@ export const RunMCPTestWorkflowFileExistsError: RunnerFunction = async (
       type: 'inputparameters',
       parameters: [
         {
-          name: 'input_raster',
+          parameterName: 'input_raster',
           displayName: 'Input Raster',
           description: 'Raster to classify',
           type: 'ENVIRaster',
