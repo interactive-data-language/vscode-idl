@@ -27,11 +27,24 @@ export type WithEnabled<T> = {
 } & T;
 
 /**
+ * Item returned for a skill
+ */
+export interface IAgentSkillListItem extends IListItem {
+  /**
+   * Tags from the skill, like "ENVI" and "SAR".
+   *
+   * Compare these case-insensitively, they keep the casing from the skill.
+   */
+  tags: string[];
+}
+
+/**
  * Response for GET /api/config/list/agent-skills
  *
- * Skills with their descriptions
+ * All skills with their descriptions and tags, including ones that are not
+ * listed by default (like ENVI Tool Workflows, which have the tag "ENVI")
  */
-export type ListAgentSkillsResponse = WithEnabled<IListItem>[];
+export type ListAgentSkillsResponse = WithEnabled<IAgentSkillListItem>[];
 
 /**
  * Response for GET /api/config/list/idl-locations
@@ -72,10 +85,3 @@ export type ListMCPToolsResponse = WithEnabled<IMCPToolListItem>[];
  * ENVI tools with their descriptions
  */
 export type ListENVIToolsResponse = WithEnabled<IListItem>[];
-
-/**
- * Response for GET /api/config/list/envi-tool-workflows
- *
- * ENVI tool workflows
- */
-export type ListENVIToolWorkflowsResponse = WithEnabled<IListItem>[];

@@ -1,10 +1,9 @@
-import { USER_ENVI_WORKFLOWS_FOLDER } from '@idl/idl/files';
 import { Sleep } from '@idl/shared/extension';
-import { existsSync, mkdirSync, unlinkSync } from 'fs';
+import { rmSync } from 'fs';
 
 import {
-  USER_TOOL_WORKFLOW_FS,
-  USER_TOOL_WORKFLOW_WRITE_FS,
+  USER_TEST_ENVI_SKILL_FOLDER,
+  USER_TEST_SKILL_FOLDER,
 } from './test-setup.interface';
 
 /**
@@ -14,29 +13,14 @@ export async function TestSetup() {
   // always run tear-down in case we are in a bad state
   await TestTeardown();
 
-  /**
-   * Set up user test workflow
-   */
-  if (!existsSync(USER_ENVI_WORKFLOWS_FOLDER)) {
-    mkdirSync(USER_ENVI_WORKFLOWS_FOLDER);
-  }
-
-  // make sure user file is deleted
-  if (existsSync(USER_TOOL_WORKFLOW_FS)) {
-    unlinkSync(USER_TOOL_WORKFLOW_FS);
-  }
-
   await Sleep(500);
 }
 
 /**
- * Tear down tests
+ * Tear down tests, removes the skills that tests create in the user folders
  */
 export async function TestTeardown() {
-  if (existsSync(USER_TOOL_WORKFLOW_FS)) {
-    unlinkSync(USER_TOOL_WORKFLOW_FS);
-  }
-  if (existsSync(USER_TOOL_WORKFLOW_WRITE_FS)) {
-    unlinkSync(USER_TOOL_WORKFLOW_WRITE_FS);
+  for (const folder of [USER_TEST_SKILL_FOLDER, USER_TEST_ENVI_SKILL_FOLDER]) {
+    rmSync(folder, { recursive: true, force: true });
   }
 }

@@ -60,7 +60,7 @@
           "items": {
             "type": "string"
           },
-          "description": "Relative paths to directories that include a SKILL.md file. Each folder should match the agentskills.io spec, with one change: everything needs to be in a single file right now"
+          "description": "Relative paths to directories that include a SKILL.md file. Each folder should match the agentskills.io spec, with one change: everything needs to be in a single file right now. Use `metadata.tags` in the frontmatter for tags, for example \"ENVI\" for skills that describe ENVI workflows (these are not in the default skill list) and also \"SAR\" if they need SARscape."
         },
         "envi_extensions": {
           "type": "array",
@@ -75,13 +75,6 @@
             "type": "string"
           },
           "description": "Relative paths to .task files for ENVI Tasks."
-        },
-        "envi_tool_workflows": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "Relative paths to .md files for ENVI Tool Workflows."
         }
       }
     }

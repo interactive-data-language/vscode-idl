@@ -1,5 +1,4 @@
 import {
-  RunMCPTool_ListENVIToolWorkflows,
   RunMCPTool_OpenDatasetsInENVI,
   RunMCPTool_QueryDatasetWithENVI,
   RunMCPTool_ReturnNotes,
@@ -201,9 +200,6 @@ export class VSCodeMCPExecutionBackend implements IIDLMCPExecutionBackend {
 
       case MCP_TOOL_LOOKUP.GET_IDL_STATE:
         return RunMCPTool_GetIDLState(this, params as any) as any;
-
-      case MCP_TOOL_LOOKUP.LIST_ENVI_TOOL_WORKFLOWS:
-        return RunMCPTool_ListENVIToolWorkflows(this, params as any) as any;
 
       case MCP_TOOL_LOOKUP.OPEN_DATASETS_IN_ENVI:
         return RunMCPTool_OpenDatasetsInENVI(

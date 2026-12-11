@@ -18,10 +18,10 @@ Here's a helpful place to start with tools you can run. You are not limited to t
 - "run-idl-file"
 - "get-envi-tool-parameters"
 - "get-routine-docs"
-- "get-envi-tool-workflow"
+- "get-skill"
 - "get-resource"
 - "list-envi-tools"
-- "list-envi-tool-workflows"
+- "list-skills" (use tags ["ENVI"] to find ENVI Tool Workflows)
 - "list-all-resources"
 - "control-idl-and-envi-session"
 - "open-datasets-in-envi"
@@ -55,7 +55,7 @@ CRITICAL: if any of these tools fail with an "ENVI Agent license" error, stop wo
 
 - Query ENVI's available tools using "list-envi-tools" and build a rough outline of what tools should be chained together
 
-- See if there are known ENVI Tool Workflows to help guide your decision making by using "list-envi-tool-workflows". If there are matches, use "get-envi-tool-workflow" to retrieve the detail.
+- See if there are known ENVI Tool Workflows to help guide your decision making by using "list-skills" with tags ["ENVI"]. If there are matches, use "get-skill" to retrieve the detail. Workflows that also have the "SAR" tag require SARscape.
 
 - Request parameters for each tool and verify we can connect the input and output parameters from each step together
 

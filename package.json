@@ -280,7 +280,7 @@
         "path": "./resources/agents/skills/idl-write-tests/SKILL.md"
       },
       {
-        "path": "./resources/agents/skills/save-envi-tool-workflow/SKILL.md"
+        "path": "./resources/agents/skills/save-envi-skill/SKILL.md"
       }
     ],
     "commands": [

@@ -25,11 +25,6 @@ import type {
   MCPToolResponse_GetIDLState,
 } from './idl/mcp-tool-get-idl-state.interface';
 import type {
-  MCPTool_ListENVIToolWorkflows,
-  MCPToolParams_ListENVIToolWorkflows,
-  MCPToolResponse_ListENVIToolWorkflows,
-} from './idl/mcp-tool-list-envi-tool-workflows.interface';
-import type {
   MCPTool_OpenDatasetsInENVI,
   MCPToolParams_OpenDatasetsInENVI,
   MCPToolResponse_OpenDatasetsInENVI,
@@ -78,7 +73,6 @@ export type MCPTools_IDL =
   | MCPTool_ControlIDLDebugger
   | MCPTool_CreateIDLNotebook
   | MCPTool_GetIDLState
-  | MCPTool_ListENVIToolWorkflows
   | MCPTool_OpenDatasetsInENVI
   | MCPTool_QueryDatasetWithENVI
   | MCPTool_QueryIDLSession
@@ -99,27 +93,25 @@ export type MCPToolParams_IDL<T extends MCPTools_IDL> =
       ? MCPToolParams_RunIDLCode
       : T extends MCPTool_RunIDLFile
         ? MCPToolParams_RunIDLFile
-        : T extends MCPTool_ListENVIToolWorkflows
-          ? MCPToolParams_ListENVIToolWorkflows
-          : T extends MCPTool_ControlIDLAndENVISession
-            ? MCPToolParams_ControlIDLAndENVISession
-            : T extends MCPTool_ControlIDLDebugger
-              ? MCPToolParams_ControlIDLDebugger
-              : T extends MCPTool_GetIDLState
-                ? MCPToolParams_GetIDLState
-                : T extends MCPTool_OpenDatasetsInENVI
-                  ? MCPToolParams_OpenDatasetsInENVI
-                  : T extends MCPTool_QueryDatasetWithENVI
-                    ? MCPToolParams_QueryDatasetWithENVI
-                    : T extends MCPTool_QueryIDLSession
-                      ? MCPToolParams_QueryIDLSession
-                      : T extends MCPTool_ReturnNotes
-                        ? MCPToolParams_ReturnNotes
-                        : T extends MCPTool_RunENVITool
-                          ? MCPToolParams_RunENVITool
-                          : T extends MCPTool_TakeENVIScreenshot
-                            ? MCPToolParams_TakeENVIScreenshot
-                            : never;
+        : T extends MCPTool_ControlIDLAndENVISession
+          ? MCPToolParams_ControlIDLAndENVISession
+          : T extends MCPTool_ControlIDLDebugger
+            ? MCPToolParams_ControlIDLDebugger
+            : T extends MCPTool_GetIDLState
+              ? MCPToolParams_GetIDLState
+              : T extends MCPTool_OpenDatasetsInENVI
+                ? MCPToolParams_OpenDatasetsInENVI
+                : T extends MCPTool_QueryDatasetWithENVI
+                  ? MCPToolParams_QueryDatasetWithENVI
+                  : T extends MCPTool_QueryIDLSession
+                    ? MCPToolParams_QueryIDLSession
+                    : T extends MCPTool_ReturnNotes
+                      ? MCPToolParams_ReturnNotes
+                      : T extends MCPTool_RunENVITool
+                        ? MCPToolParams_RunENVITool
+                        : T extends MCPTool_TakeENVIScreenshot
+                          ? MCPToolParams_TakeENVIScreenshot
+                          : never;
 
 /**
  * Responses from MCP tools that run in IDL for ENVI and IDL
@@ -131,27 +123,25 @@ export type MCPToolResponse_IDL<T extends MCPTools_IDL> =
       ? MCPToolResponse_RunIDLCode
       : T extends MCPTool_RunIDLFile
         ? MCPToolResponse_RunIDLFile
-        : T extends MCPTool_ListENVIToolWorkflows
-          ? MCPToolResponse_ListENVIToolWorkflows
-          : T extends MCPTool_ControlIDLAndENVISession
-            ? MCPToolResponse_ControlIDLAndENVISession
-            : T extends MCPTool_ControlIDLDebugger
-              ? MCPToolResponse_ControlIDLDebugger
-              : T extends MCPTool_GetIDLState
-                ? MCPToolResponse_GetIDLState
-                : T extends MCPTool_OpenDatasetsInENVI
-                  ? MCPToolResponse_OpenDatasetsInENVI
-                  : T extends MCPTool_QueryDatasetWithENVI
-                    ? MCPToolResponse_QueryDatasetWithENVI
-                    : T extends MCPTool_QueryIDLSession
-                      ? MCPToolResponse_QueryIDLSession
-                      : T extends MCPTool_ReturnNotes
-                        ? MCPToolResponse_ReturnNotes
-                        : T extends MCPTool_RunENVITool
-                          ? MCPToolResponse_RunENVITool
-                          : T extends MCPTool_TakeENVIScreenshot
-                            ? MCPToolResponse_TakeENVIScreenshot
-                            : never;
+        : T extends MCPTool_ControlIDLAndENVISession
+          ? MCPToolResponse_ControlIDLAndENVISession
+          : T extends MCPTool_ControlIDLDebugger
+            ? MCPToolResponse_ControlIDLDebugger
+            : T extends MCPTool_GetIDLState
+              ? MCPToolResponse_GetIDLState
+              : T extends MCPTool_OpenDatasetsInENVI
+                ? MCPToolResponse_OpenDatasetsInENVI
+                : T extends MCPTool_QueryDatasetWithENVI
+                  ? MCPToolResponse_QueryDatasetWithENVI
+                  : T extends MCPTool_QueryIDLSession
+                    ? MCPToolResponse_QueryIDLSession
+                    : T extends MCPTool_ReturnNotes
+                      ? MCPToolResponse_ReturnNotes
+                      : T extends MCPTool_RunENVITool
+                        ? MCPToolResponse_RunENVITool
+                        : T extends MCPTool_TakeENVIScreenshot
+                          ? MCPToolResponse_TakeENVIScreenshot
+                          : never;
 
 /**
  * Response from tools that run in IDL

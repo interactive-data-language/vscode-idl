@@ -22,7 +22,6 @@ import { RunMCPTestWorkflowSelectiveDownsampling } from './tools/envi/envi-model
 import { RunMCPTestWorkflowSpectralIndexIsodata } from './tools/envi/envi-modeler/mcp-test-workflow-spectral-index-isodata';
 import { RunMCPTestWorkflowStaticInput } from './tools/envi/envi-modeler/mcp-test-workflow-static-input';
 import { RunMCPENVINotInstalledErrors } from './tools/envi/mcp-envi-not-installed-errors';
-import { RunMCPTestInvalidENVIToolWorkflowName } from './tools/envi/mcp-test-envi-invalid-envi-tool-workflow-name';
 import { RunMCPTestInvalidENVIToolName } from './tools/envi/mcp-test-envi-invalid-tool-name';
 import {
   RunMCPTestENVIMultiDimensionalArray,
@@ -31,16 +30,11 @@ import {
 import { RunMCPTestENVIRasterArray } from './tools/envi/mcp-test-envi-raster-array';
 import { RunMCPTestENVIToolNotesLoad } from './tools/envi/mcp-test-envi-tool-notes-load';
 import { RunMCPTestENVIToolParameterValidation } from './tools/envi/mcp-test-envi-tool-parameter-validation';
-import { RunMCPTestListENVIToolWorkflows } from './tools/envi/mcp-test-list-envi-tool-workflows';
+import { RunMCPTestListENVISkills } from './tools/envi/mcp-test-list-envi-skills';
 import { RunMCPTestListENVITools } from './tools/envi/mcp-test-list-envi-tools';
-import { RunMCPTestGetENVIToolWorkflow } from './tools/envi/mcp-test-list-get-envi-tool-workflow';
 import { RunMCPTestRunENVITool } from './tools/envi/mcp-test-run-envi-tool';
 import { RunMCPTestRunENVIToolOutputUriExtension } from './tools/envi/mcp-test-run-envi-tool-output-uri-extension';
 import { RunMCPTestRunENVIToolOutputUriSessionFolder } from './tools/envi/mcp-test-run-envi-tool-output-uri-session-folder';
-import {
-  RunMCPTestSaveENVIToolWorkflow,
-  RunMCPTestSaveENVIToolWorkflow_DuplicateError,
-} from './tools/envi/mcp-test-save-envi-tool-workflow';
 import { RunMCPTestStartENVI } from './tools/envi/mcp-test-start-envi';
 import { RunMCPTestTakeENVIScreenshot } from './tools/envi/mcp-test-take-envi-screenshot';
 import { RunMCPTestOpenDatasetsInENVI_Raster } from './tools/envi/open-datasets/mcp-test-open-datasets-in-envi-raster';
@@ -160,32 +154,8 @@ MCP_ENVI_TEST_RUNNER.addTest({
 });
 
 MCP_ENVI_TEST_RUNNER.addTest({
-  fn: RunMCPTestListENVIToolWorkflows,
-  name: 'Verify we can list ENVI Tool Workflows',
-  excludeOS: ENVI_TEST_EXCLUDE_OS,
-});
-
-MCP_ENVI_TEST_RUNNER.addTest({
-  fn: RunMCPTestGetENVIToolWorkflow,
-  name: 'Verify we can list ENVI Tool Workflows and retrieve by name',
-  excludeOS: ENVI_TEST_EXCLUDE_OS,
-});
-
-MCP_ENVI_TEST_RUNNER.addTest({
-  fn: RunMCPTestInvalidENVIToolWorkflowName,
-  name: 'Verify retrieving workflows with bad name fails',
-  excludeOS: ENVI_TEST_EXCLUDE_OS,
-});
-
-MCP_ENVI_TEST_RUNNER.addTest({
-  fn: RunMCPTestSaveENVIToolWorkflow,
-  name: 'Verify we can save an ENVI Tool Workflow via MCP',
-  excludeOS: ENVI_TEST_EXCLUDE_OS,
-});
-
-MCP_ENVI_TEST_RUNNER.addTest({
-  fn: RunMCPTestSaveENVIToolWorkflow_DuplicateError,
-  name: 'Verify saving a duplicate ENVI Tool Workflow name fails',
+  fn: RunMCPTestListENVISkills,
+  name: 'Verify ENVI skills are hidden by default, listed by tag, and can be retrieved',
   excludeOS: ENVI_TEST_EXCLUDE_OS,
 });
 

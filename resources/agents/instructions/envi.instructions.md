@@ -26,7 +26,7 @@ When users ask questions about ENVI tools, routines, parameters, datasets, or wo
 - **ENVI Tool IDL Examples**: Use "get-routine-docs" with type "ENVITool" to retrieve IDL code examples for an ENVI tool. Do this before writing IDL code or IDL Notebooks that run ENVI tools.
 - **Routines & Routine Info**: Use "search-for-routine" to search for routines (procedures, functions, methods) and "get-routine-docs" to retrieve official documentation and routine information.
 - **Guides & Concepts**: Use "search-resources", "list-all-resources", or "get-resource" to fetch relevant documentation, tutorials, and guides.
-- **ENVI Tool Workflows**: Use "list-envi-tools", "list-envi-tool-workflows", and "get-envi-tool-workflow" to discover available tools and multi-step workflows.
+- **ENVI Tool Workflows**: These are skills with the "ENVI" tag. Use "list-envi-tools" to discover available tools and "list-skills" with tags ["ENVI"] (plus "get-skill") to discover multi-step workflows. Workflows that require SARscape also have the "SAR" tag.
 
 Always read and reference the retrieved documentation so your answers are accurate, complete, and up-to-date.
 
@@ -70,15 +70,15 @@ Prefer these tools when working with ENVI over other tools targeted at programmi
 
 Use these tools to find additional instructions for how to complete overall processes in ENVI.
 
-- "list-skills" - List available skills, use the description returned to decide which skill to load.
+- "list-skills" - List available skills, use the description returned to decide which skill to load. Skills tagged "ENVI" are not in the default list, request them with tags ["ENVI"].
 - "get-skill" - Retrieve instructions, recommended to use the "envi-image-analysis" named skill
 
 **ENVI Tools and ENVI Tool Workflows**
 
 - "list-envi-tools" Lists what tools are available. **CRITICAL** read the whole list to best help users.
-- "list-envi-tool-workflows" Lists, by description, combinations of ENVI Tools to solve specific problems. Use this as reference material to help solve ENVI problems.
-- "get-envi-tool-workflow" Get a tool workflow from previous step
-- "save-envi-tool-workflow" Saves a reusable ENVI Tool Workflow (markdown) for future sessions. Retrieve the "save-envi-tool-workflow" skill with "get-skill" first.
+- "list-skills" with tags ["ENVI"] Lists, by description, ENVI Tool Workflows (combinations of ENVI Tools to solve specific problems). Use this as reference material to help solve ENVI problems.
+- "get-skill" Get an ENVI Tool Workflow from the previous step
+- "save-skill" Saves a reusable ENVI Tool Workflow for future sessions, use the tags ["ENVI"]. Retrieve the "save-envi-skill" skill with "get-skill" first.
 - "query-dataset-with-envi" Learn about a dataset to gain context and answer questions for users
 - "get-envi-tool-parameters" Learn more about a tool, input parameters, and what it returns.
 - "run-envi-tool" Runs a tool using the parameters retrieved.
@@ -91,7 +91,7 @@ Use these tools to find additional instructions for how to complete overall proc
 
 For image processing, remote sensing, or spectral questions, ENVI Tools are run in this order:
 
-1. "list-envi-tools" - Discover the available ENVI Tools (names and descriptions). Optionally check "list-envi-tool-workflows" and "get-envi-tool-workflow" for combinations of ENVI Tools that solve the problem.
+1. "list-envi-tools" - Discover the available ENVI Tools (names and descriptions). Optionally check "list-skills" with tags ["ENVI"] and "get-skill" for ENVI Tool Workflows that solve the problem.
 2. "get-envi-tool-parameters" - Call with the name of one ENVI Tool to get the parameter schema.
 3. "run-envi-tool" - Run the ENVI Tool with JSON parameters that match the schema.
 

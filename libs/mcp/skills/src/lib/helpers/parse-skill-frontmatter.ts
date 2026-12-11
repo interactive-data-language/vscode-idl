@@ -1,5 +1,7 @@
 import * as YAML from 'yaml';
 
+import { ParseSkillTags } from './parse-skill-tags';
+
 /**
  * Parsed result containing extracted content and frontmatter metadata for a skill.
  */
@@ -12,6 +14,13 @@ export interface IParsedSkill {
 
   /** Name of the skill */
   name: string;
+
+  /**
+   * Tags from `metadata.tags` (the spec location) and top-level `tags`.
+   *
+   * Unique when compared case-insensitively, keeps the authored casing
+   */
+  tags: string[];
 }
 
 /**
@@ -34,6 +43,7 @@ export function ParseSkillFrontmatter(
     name: defaultName,
     description: '',
     content: '',
+    tags: [],
   };
 
   // if no frontmatter, return rawContent
@@ -45,7 +55,17 @@ export function ParseSkillFrontmatter(
   try {
     const parsed = YAML.parse(match[1]);
     if (parsed && typeof parsed === 'object') {
-      Object.assign(skill, parsed);
+      if (typeof parsed.name === 'string' && parsed.name.trim() !== '') {
+        skill.name = parsed.name.trim();
+      }
+      if (typeof parsed.description === 'string') {
+        skill.description = parsed.description.trim();
+      }
+
+      skill.tags = ParseSkillTags([
+        ...ParseSkillTags(parsed.metadata?.tags),
+        ...ParseSkillTags(parsed.tags),
+      ]);
     }
   } catch {
     // If parsing fails, fall back to default metadata

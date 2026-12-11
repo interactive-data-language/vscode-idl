@@ -11,13 +11,9 @@ jest.mock('@idl/mcp/language-server-tools', () => ({
   MCP_TASK_REGISTRY: undefined,
 }));
 jest.mock('@idl/mcp/server', () => ({ MCPServer: { isStarted: false } }));
-jest.mock('@idl/mcp/server-tools', () => {
-  const registry = { filters: { updateFilters: jest.fn() } };
-  return {
-    ENVI_TOOL_WORKFLOW_REGISTRY: registry,
-    MCP_SKILL_REGISTRY: registry,
-  };
-});
+jest.mock('@idl/mcp/server-tools', () => ({
+  MCP_SKILL_REGISTRY: { filters: { updateFilters: jest.fn() } },
+}));
 jest.mock('../mcp/create-standalone-mcp-server', () => ({
   MCP_INSTRUCTION_REGISTRY: { filters: { updateFilters: jest.fn() } },
 }));

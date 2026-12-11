@@ -1,6 +1,5 @@
 export * from './lib/populate-envi-error';
 export * from './lib/register-envi-notify-handlers';
-export * from './lib/run-mcp-tool-list-envi-tool-workflows';
 export * from './lib/run-mcp-tool-open-datasets-in-envi';
 export * from './lib/run-mcp-tool-query-dataset-with-envi';
 export * from './lib/run-mcp-tool-return-notes';

@@ -1,14 +1,13 @@
 import type { MCPTool_CreateENVIModelerWorkflow } from './http/mcp-tool-create-envi-modeler-workflow.interface';
 import type { MCPTool_CreateFolder } from './http/mcp-tool-create-folder.interface';
 import type { MCPTool_GetENVIToolParameters } from './http/mcp-tool-get-envi-tool-parameters.interface';
-import type { MCPTool_GetENVIToolWorkflow } from './http/mcp-tool-get-envi-tool-workflow.interface';
 import type { MCPTool_GetResource } from './http/mcp-tool-get-resource.interface';
 import type { MCPTool_GetRoutineDocs } from './http/mcp-tool-get-routine-docs.interface';
 import type { MCPTool_GetSkill } from './http/mcp-tool-get-skill.interface';
 import type { MCPTool_ListAllResources } from './http/mcp-tool-list-all-resources.interface';
 import type { MCPTool_ListENVITools } from './http/mcp-tool-list-envi-tools.interface';
 import type { MCPTool_ListSkills } from './http/mcp-tool-list-skills.interface';
-import type { MCPTool_SaveENVIToolWorkflow } from './http/mcp-tool-save-envi-tool-workflow.interface';
+import type { MCPTool_SaveSkill } from './http/mcp-tool-save-skill.interface';
 import type { MCPTool_SearchForFiles } from './http/mcp-tool-search-for-files.interface';
 import type { MCPTool_SearchForRoutine } from './http/mcp-tool-search-for-routine.interface';
 import type { MCPTool_SearchResources } from './http/mcp-tool-search-resources.interface';
@@ -16,7 +15,6 @@ import type { MCPTool_ControlIDLAndENVISession } from './idl/mcp-tool-control-id
 import type { MCPTool_ControlIDLDebugger } from './idl/mcp-tool-control-idl-debugger.interface';
 import type { MCPTool_CreateIDLNotebook } from './idl/mcp-tool-create-idl-notebook.interface';
 import type { MCPTool_GetIDLState } from './idl/mcp-tool-get-idl-state.interface';
-import type { MCPTool_ListENVIToolWorkflows } from './idl/mcp-tool-list-envi-tool-workflows.interface';
 import type { MCPTool_OpenDatasetsInENVI } from './idl/mcp-tool-open-datasets-in-envi.interface';
 import type { MCPTool_QueryDatasetWithENVI } from './idl/mcp-tool-query-dataset-with-envi.interface';
 import type { MCPTool_QueryIDLSession } from './idl/mcp-tool-query-idl-session.interface';
@@ -90,8 +88,6 @@ interface IMCPToolLookup {
   CREATE_IDL_NOTEBOOK: MCPTool_CreateIDLNotebook;
   /** Query parameters for tasks ENVI has */
   GET_ENVI_TOOL_PARAMETERS: MCPTool_GetENVIToolParameters;
-  /** Get known ENVI workflow */
-  GET_ENVI_TOOL_WORKFLOW: MCPTool_GetENVIToolWorkflow;
   /** Read-only inspection of IDL session state */
   GET_IDL_STATE: MCPTool_GetIDLState;
   /** Get a specific resource from the server */
@@ -102,11 +98,9 @@ interface IMCPToolLookup {
   GET_SKILL: MCPTool_GetSkill;
   /** List all resources */
   LIST_ALL_RESOURCES: MCPTool_ListAllResources;
-  /** List known ENVI tool workflows */
-  LIST_ENVI_TOOL_WORKFLOWS: MCPTool_ListENVIToolWorkflows;
   /** List ENVI's available tools */
   LIST_ENVI_TOOLS: MCPTool_ListENVITools;
-  /** List all skills */
+  /** List skills, optionally by tag */
   LIST_SKILLS: MCPTool_ListSkills;
   /** Open a dataset in ENVI */
   OPEN_DATASETS_IN_ENVI: MCPTool_OpenDatasetsInENVI;
@@ -122,8 +116,8 @@ interface IMCPToolLookup {
   RUN_IDL_CODE: MCPTool_RunIDLCode;
   /** Run code in IDL that comes from a file */
   RUN_IDL_FILE: MCPTool_RunIDLFile;
-  /** Save an ENVI Tool Workflow to disk */
-  SAVE_ENVI_TOOL_WORKFLOW: MCPTool_SaveENVIToolWorkflow;
+  /** Save a skill to disk */
+  SAVE_SKILL: MCPTool_SaveSkill;
   /** Search a location for files */
   SEARCH_FOR_FILES: MCPTool_SearchForFiles;
   /** Search for a particular routine */
@@ -144,13 +138,11 @@ export const MCP_TOOL_LOOKUP: IMCPToolLookup = {
   CREATE_FOLDER: 'create-folder',
   CREATE_IDL_NOTEBOOK: 'create-idl-notebook',
   GET_ENVI_TOOL_PARAMETERS: 'get-envi-tool-parameters',
-  GET_ENVI_TOOL_WORKFLOW: 'get-envi-tool-workflow',
   GET_IDL_STATE: 'get-idl-state',
   GET_RESOURCE: 'get-resource',
   GET_ROUTINE_DOCS: 'get-routine-docs',
   GET_SKILL: 'get-skill',
   LIST_ALL_RESOURCES: 'list-all-resources',
-  LIST_ENVI_TOOL_WORKFLOWS: 'list-envi-tool-workflows',
   LIST_ENVI_TOOLS: 'list-envi-tools',
   LIST_SKILLS: 'list-skills',
   OPEN_DATASETS_IN_ENVI: 'open-datasets-in-envi',
@@ -160,7 +152,7 @@ export const MCP_TOOL_LOOKUP: IMCPToolLookup = {
   RUN_ENVI_TOOL: 'run-envi-tool',
   RUN_IDL_CODE: 'run-idl-code',
   RUN_IDL_FILE: 'run-idl-file',
-  SAVE_ENVI_TOOL_WORKFLOW: 'save-envi-tool-workflow',
+  SAVE_SKILL: 'save-skill',
   SEARCH_FOR_FILES: 'search-for-files',
   SEARCH_FOR_ROUTINE: 'search-for-routine',
   SEARCH_RESOURCES: 'search-resources',
@@ -176,7 +168,6 @@ export const MCP_TOOLS_IDL: ReadonlySet<string> = new Set<MCPTools_IDL>([
   MCP_TOOL_LOOKUP.CONTROL_IDL_DEBUGGER,
   MCP_TOOL_LOOKUP.CREATE_IDL_NOTEBOOK,
   MCP_TOOL_LOOKUP.GET_IDL_STATE,
-  MCP_TOOL_LOOKUP.LIST_ENVI_TOOL_WORKFLOWS,
   MCP_TOOL_LOOKUP.OPEN_DATASETS_IN_ENVI,
   MCP_TOOL_LOOKUP.QUERY_DATASET_WITH_ENVI,
   MCP_TOOL_LOOKUP.QUERY_IDL_SESSION,

@@ -69,6 +69,7 @@ You have access to comprehensive IDL resources via MCP tools provided by the IDL
 - `get-resource` - Fetch specific items by name
 - `list-skills` - List available skills
 - `get-skill` - Retrieve workflow guidance, tutorials, and best practices
+- `save-skill` - Save instructions you and the user worked out as a new skill so they can be re-used. Skills are saved to `~/.idl/agents/skills/<name>/SKILL.md` (following the [agentskills.io](https://agentskills.io) specification) and are available right away. Users can also create or edit skills by hand in this folder
 
 **Execute code and work with files:**
 
