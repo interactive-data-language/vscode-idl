@@ -4,11 +4,7 @@ import {
   LatestPackages,
   PackageSource,
 } from '@idl/mcp/analytics-repository';
-import {
-  FixENVIFactory,
-  SlimENVIResult,
-  SlimENVISchema,
-} from '@idl/mcp/envi-to-mcp';
+import { SanitizeENVIResult, SlimENVISchema } from '@idl/mcp/envi-to-mcp';
 import { IDLParameterToMCPParameter } from '@idl/mcp/idl-to-mcp';
 import {
   type IRegistryListOptions,
@@ -451,10 +447,7 @@ export class MCPTaskRegistry {
    * that the factory statements match what we expect
    */
   sanitizeOutputParameters(outputParameters: { [key: string]: any }) {
-    FixENVIFactory(outputParameters);
-    if (this.slim) {
-      SlimENVIResult(outputParameters);
-    }
+    SanitizeENVIResult(outputParameters, this.slim);
   }
 
   /**
