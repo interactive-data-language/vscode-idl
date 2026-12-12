@@ -40,11 +40,6 @@ import type {
   MCPToolResponse_QueryIDLSession,
 } from './idl/mcp-tool-query-idl-session.interface';
 import type {
-  MCPTool_ReturnNotes,
-  MCPToolParams_ReturnNotes,
-  MCPToolResponse_ReturnNotes,
-} from './idl/mcp-tool-return-notes.interface';
-import type {
   MCPTool_RunENVITool,
   MCPToolParams_RunENVITool,
   MCPToolResponse_RunENVITool,
@@ -76,7 +71,6 @@ export type MCPTools_IDL =
   | MCPTool_OpenDatasetsInENVI
   | MCPTool_QueryDatasetWithENVI
   | MCPTool_QueryIDLSession
-  | MCPTool_ReturnNotes
   | MCPTool_RunENVITool
   | MCPTool_RunIDLCode
   | MCPTool_RunIDLFile
@@ -105,13 +99,11 @@ export type MCPToolParams_IDL<T extends MCPTools_IDL> =
                   ? MCPToolParams_QueryDatasetWithENVI
                   : T extends MCPTool_QueryIDLSession
                     ? MCPToolParams_QueryIDLSession
-                    : T extends MCPTool_ReturnNotes
-                      ? MCPToolParams_ReturnNotes
-                      : T extends MCPTool_RunENVITool
-                        ? MCPToolParams_RunENVITool
-                        : T extends MCPTool_TakeENVIScreenshot
-                          ? MCPToolParams_TakeENVIScreenshot
-                          : never;
+                    : T extends MCPTool_RunENVITool
+                      ? MCPToolParams_RunENVITool
+                      : T extends MCPTool_TakeENVIScreenshot
+                        ? MCPToolParams_TakeENVIScreenshot
+                        : never;
 
 /**
  * Responses from MCP tools that run in IDL for ENVI and IDL
@@ -135,13 +127,11 @@ export type MCPToolResponse_IDL<T extends MCPTools_IDL> =
                   ? MCPToolResponse_QueryDatasetWithENVI
                   : T extends MCPTool_QueryIDLSession
                     ? MCPToolResponse_QueryIDLSession
-                    : T extends MCPTool_ReturnNotes
-                      ? MCPToolResponse_ReturnNotes
-                      : T extends MCPTool_RunENVITool
-                        ? MCPToolResponse_RunENVITool
-                        : T extends MCPTool_TakeENVIScreenshot
-                          ? MCPToolResponse_TakeENVIScreenshot
-                          : never;
+                    : T extends MCPTool_RunENVITool
+                      ? MCPToolResponse_RunENVITool
+                      : T extends MCPTool_TakeENVIScreenshot
+                        ? MCPToolResponse_TakeENVIScreenshot
+                        : never;
 
 /**
  * Response from tools that run in IDL

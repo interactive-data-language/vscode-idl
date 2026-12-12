@@ -13,7 +13,6 @@ routines.json
 global.json
 resources/language/syntaxes/src/*
 resources/idl/routines
-resources/agents/envi-skills
 compliance
 /*idl.json
 /*idlformat.json

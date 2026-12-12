@@ -2,12 +2,12 @@ import { existsSync, readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 import * as YAML from 'yaml';
 
+import { GetSkillSpecWarnings } from './helpers/get-skill-spec-warnings';
 import { ParseSkillFrontmatter } from './helpers/parse-skill-frontmatter';
-import { SkillHasTags } from './helpers/skill-has-tags';
 import { ValidateSkillName } from './helpers/validate-skill-name';
 import { MCPSkillRegistry } from './mcp-skill-registry.class';
 
-/** Bundled ENVI skills that are copied here by `build.pro` in the ENVI/IDL MCP tools repo */
+/** Bundled ENVI and SAR skills */
 const ENVI_SKILLS_FOLDER = join(
   __dirname,
   '../../../../../resources/agents/envi-skills',
@@ -18,6 +18,18 @@ const FOLDERS = existsSync(ENVI_SKILLS_FOLDER)
       .filter((entry) => entry.isDirectory())
       .map((entry) => entry.name)
   : [];
+
+describe('Bundled core skills', () => {
+  const folder = join(__dirname, '../../../../../resources/agents/skills');
+  const names = readdirSync(folder, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
+
+  it.each(names)('"%s" has no specification warnings', (name) => {
+    const raw = readFileSync(join(folder, name, 'SKILL.md'), 'utf-8');
+    expect(GetSkillSpecWarnings(raw, name)).toEqual([]);
+  });
+});
 
 describe('Bundled ENVI skills', () => {
   it('has skills', () => {
@@ -40,24 +52,30 @@ describe('Bundled ENVI skills', () => {
     expect(parsed.description.length).toBeLessThanOrEqual(1024);
     expect(parsed.content.trim().length).toBeGreaterThan(0);
 
-    // metadata values are strings, tags live in metadata
+    // tags are in metadata as a string
     const frontmatter = YAML.parse(
       /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(raw)?.[1] ?? '',
     );
     expect(typeof frontmatter.metadata.tags).toBe('string');
     expect(frontmatter.tags).toBeUndefined();
+
+    // no warnings when we load the skill
+    expect(GetSkillSpecWarnings(raw, name)).toEqual([]);
   });
 
-  it('loads in the registry, hidden by default and listed by tag', async () => {
-    const registry = new MCPSkillRegistry({ hiddenTags: ['ENVI'] });
+  it('lists ENVI and SAR skills by tag only, and never together', async () => {
+    const registry = new MCPSkillRegistry({ hiddenTags: ['ENVI', 'SAR'] });
     registry.loadSkillsFromFolder(ENVI_SKILLS_FOLDER);
 
+    const sarFolders = FOLDERS.filter((name) => name.startsWith('sarscape-'));
+    const enviFolders = FOLDERS.filter((name) => !name.startsWith('sarscape-'));
+
     expect(Object.keys(await registry.list())).toEqual([]);
-    expect(Object.keys(await registry.list({ tags: ['ENVI'] }))).toHaveLength(
-      FOLDERS.length,
+    expect(Object.keys(await registry.list({ tags: ['ENVI'] })).sort()).toEqual(
+      enviFolders.sort(),
     );
-    expect(Object.keys(await registry.list({ tags: ['sar'] }))).toHaveLength(
-      FOLDERS.filter((name) => name.startsWith('sarscape-')).length,
+    expect(Object.keys(await registry.list({ tags: ['sar'] })).sort()).toEqual(
+      sarFolders.sort(),
     );
   });
 
@@ -67,12 +85,9 @@ describe('Bundled ENVI skills', () => {
       '',
     );
 
-    // everything is hidden from the default skill list
-    expect(SkillHasTags(parsed.tags, ['ENVI'])).toBe(true);
-
-    // SARscape skills are prefixed and tagged, nothing else is
-    expect(SkillHasTags(parsed.tags, ['SAR'])).toBe(
-      name.startsWith('sarscape-'),
+    // SARscape skills are prefixed and only have the SAR tag, nothing else has it
+    expect(parsed.tags).toEqual(
+      name.startsWith('sarscape-') ? ['SAR'] : ['ENVI'],
     );
   });
 });

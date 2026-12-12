@@ -1,7 +1,6 @@
 import {
   RunMCPTool_OpenDatasetsInENVI,
   RunMCPTool_QueryDatasetWithENVI,
-  RunMCPTool_ReturnNotes,
   RunMCPTool_RunENVITool,
   RunMCPTool_TakeENVIScreenshot,
 } from '@idl/mcp/envi';
@@ -217,9 +216,6 @@ export class VSCodeMCPExecutionBackend implements IIDLMCPExecutionBackend {
 
       case MCP_TOOL_LOOKUP.QUERY_IDL_SESSION:
         return RunMCPTool_QueryIDLSession(this, params as any) as any;
-
-      case MCP_TOOL_LOOKUP.RETURN_NOTES:
-        return RunMCPTool_ReturnNotes(this, params as any) as any;
 
       case MCP_TOOL_LOOKUP.RUN_ENVI_TOOL: {
         const typed = params as MCPToolParams<MCPTool_RunENVITool>;

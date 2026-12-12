@@ -21,7 +21,7 @@ Here's a helpful place to start with tools you can run. You are not limited to t
 - "get-skill"
 - "get-resource"
 - "list-envi-tools"
-- "list-skills" (use tags ["ENVI"] to find ENVI Tool Workflows)
+- "list-skills" (use tags ["ENVI"] to find ENVI skills and ["SAR"] to find SARscape skills)
 - "list-all-resources"
 - "control-idl-and-envi-session"
 - "open-datasets-in-envi"
@@ -55,7 +55,7 @@ CRITICAL: if any of these tools fail with an "ENVI Agent license" error, stop wo
 
 - Query ENVI's available tools using "list-envi-tools" and build a rough outline of what tools should be chained together
 
-- See if there are known ENVI Tool Workflows to help guide your decision making by using "list-skills" with tags ["ENVI"]. If there are matches, use "get-skill" to retrieve the detail. Workflows that also have the "SAR" tag require SARscape.
+- See if there are known ENVI skills to help guide your decision making by using "list-skills" with tags ["ENVI"]. If there are matches, use "get-skill" to retrieve the detail. "list-skills" only returns general skills by default. Tags ["ENVI"] return ENVI skills, and skills that require SARscape have the "SAR" tag instead, which are only returned with tags ["SAR"] (never with ["ENVI"]), so make a separate request when working with SAR data.
 
 - Request parameters for each tool and verify we can connect the input and output parameters from each step together
 

@@ -4,6 +4,7 @@ description: Classify imagery into thematic categories by training a machine lea
 metadata:
   tags: ENVI
 ---
+
 ## OVERVIEW
 
 Classify imagery into thematic categories using machine learning. Train models with labeled ROI samples for land cover mapping or feature identification.
@@ -89,4 +90,4 @@ Evaluate classification performance using independent validation data by running
 **Notes:**
 
 - Requires separate image file and ROIs, Validation ROIs must differ from training ROIs
-- Tool Workflow: Run **MLTrainingDataFromROIs** using normalization stats from earlier, run **MachineLearningEvaluateClassifier** with extracted pixels and generated model.
+- Training and evaluation: Run **MLTrainingDataFromROIs** using normalization stats from earlier, run **MachineLearningEvaluateClassifier** with extracted pixels and generated model.

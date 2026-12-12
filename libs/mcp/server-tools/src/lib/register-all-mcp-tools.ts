@@ -1,6 +1,5 @@
 import {
   GetExtensionPath,
-  USER_ENVI_SKILLS_FOLDER,
   USER_ENVI_WORKFLOWS_FOLDER,
   USER_SKILLS_FOLDER,
 } from '@idl/idl/files';
@@ -104,14 +103,14 @@ export function RegisterAllMCPTools(isEnviInstalled: boolean) {
     // ENVI Tool Workflows used to be markdown files that we now treat as skills
     const migration = MigrateLegacyWorkflows({
       from: USER_ENVI_WORKFLOWS_FOLDER,
-      to: USER_ENVI_SKILLS_FOLDER,
+      to: USER_SKILLS_FOLDER,
     });
     if (migration.migrated.length > 0 || migration.failed.length > 0) {
       server.logManager.log({
         log: IDL_MCP_LOG,
         type: migration.failed.length > 0 ? 'error' : 'info',
         content: [
-          `Migrated ${migration.migrated.length} ENVI Tool Workflows to skills in "${USER_ENVI_SKILLS_FOLDER}"`,
+          `Migrated ${migration.migrated.length} ENVI Tool Workflows to skills in "${USER_SKILLS_FOLDER}"`,
           ...(migration.failed.length > 0
             ? [`Problems migrating workflows`, migration.failed]
             : []),
@@ -120,12 +119,12 @@ export function RegisterAllMCPTools(isEnviInstalled: boolean) {
     }
 
     MCP_SKILL_REGISTRY.loadSkillsFromFolder(USER_SKILLS_FOLDER);
-    MCP_SKILL_REGISTRY.loadSkillsFromFolder(USER_ENVI_SKILLS_FOLDER);
+
     MCP_SKILL_REGISTRY.loadSkillsFromFolder(
       GetExtensionPath('resources/agents/skills'),
     );
 
-    // skills for ENVI are only useful when ENVI is installed
+    // skills tagged ENVI and SAR are only useful when ENVI is installed
     if (isEnviInstalled) {
       MCP_SKILL_REGISTRY.loadSkillsFromFolder(
         GetExtensionPath('resources/agents/envi-skills'),

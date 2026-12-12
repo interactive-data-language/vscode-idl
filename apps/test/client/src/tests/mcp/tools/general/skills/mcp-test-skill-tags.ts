@@ -1,15 +1,17 @@
-import { USER_ENVI_SKILLS_FOLDER } from '@idl/idl/files';
+import { USER_SKILLS_FOLDER } from '@idl/idl/files';
 import {
   MCP_TOOL_LOOKUP,
   type MCPToolResponse_SaveSkill,
 } from '@idl/types/mcp';
 import expect from 'expect';
-import { rmSync } from 'fs';
+import { readFileSync, rmSync } from 'fs';
 import { join } from 'path';
 
 import {
   USER_TEST_ENVI_SKILL,
   USER_TEST_ENVI_SKILL_FOLDER,
+  USER_TEST_SAR_SKILL,
+  USER_TEST_SAR_SKILL_FOLDER,
 } from '../../../../../test-setup.interface';
 import type { RunnerFunction } from '../../../../runner.interface';
 import { CallMCPTool } from '../../../helpers/call-mcp-tool';
@@ -17,33 +19,54 @@ import { GetTextContent } from '../../../helpers/get-text-content';
 import { ListSkills } from '../../../helpers/list-skills';
 
 /**
- * Verifies that skills with the "ENVI" tag are hidden from the default list,
- * are found with tags (case-insensitive), and can always be retrieved by name
+ * Verifies that skills with the "ENVI" and "SAR" tags are hidden from the
+ * default list, are found with their own tag (case-insensitive), are never
+ * returned together, and can always be retrieved by name
  */
 export const RunMCPTestSkillTags: RunnerFunction = async (init) => {
-  const result = await CallMCPTool(MCP_TOOL_LOOKUP.SAVE_SKILL, {
+  const enviResult = await CallMCPTool(MCP_TOOL_LOOKUP.SAVE_SKILL, {
     name: USER_TEST_ENVI_SKILL,
     description: 'ENVI skill from the MCP integration test',
-    tags: ['ENVI', 'SAR'],
+    tags: ['ENVI'],
     content: '## Overview\n\nTest ENVI skill for MCP integration test.',
   });
-  expect(result.isError).toBeFalsy();
+  expect(enviResult.isError).toBeFalsy();
 
-  // ENVI skills are saved in their own folder
+  const sarResult = await CallMCPTool(MCP_TOOL_LOOKUP.SAVE_SKILL, {
+    name: USER_TEST_SAR_SKILL,
+    description: 'SAR skill from the MCP integration test',
+    tags: ['SAR'],
+    content: '## Overview\n\nTest SAR skill for MCP integration test.',
+  });
+  expect(sarResult.isError).toBeFalsy();
+
+  // all skills are saved in the same folder, tags are a comma-separated string
   const parsed = JSON.parse(
-    GetTextContent(result.content),
+    GetTextContent(enviResult.content),
   ) as MCPToolResponse_SaveSkill;
   expect(parsed.filePath).toEqual(
-    join(USER_ENVI_SKILLS_FOLDER, USER_TEST_ENVI_SKILL, 'SKILL.md'),
+    join(USER_SKILLS_FOLDER, USER_TEST_ENVI_SKILL, 'SKILL.md'),
   );
   expect(parsed.filePath).toContain(USER_TEST_ENVI_SKILL_FOLDER);
+  expect(readFileSync(parsed.filePath, 'utf-8')).toContain(
+    'metadata:\n  tags: ENVI\n',
+  );
 
   // hidden from the default list
-  expect(Object.keys(await ListSkills())).not.toContain(USER_TEST_ENVI_SKILL);
+  const defaultSkills = Object.keys(await ListSkills());
+  expect(defaultSkills).not.toContain(USER_TEST_ENVI_SKILL);
+  expect(defaultSkills).not.toContain(USER_TEST_SAR_SKILL);
 
-  // found when asking for tags, case-insensitive, and for every tag requested
-  for (const tags of [['ENVI'], ['envi'], ['sar'], ['Envi', 'SAR']]) {
-    expect(Object.keys(await ListSkills(tags))).toContain(USER_TEST_ENVI_SKILL);
+  // found when asking for the tag, case-insensitive
+  for (const tags of [['ENVI'], ['envi']]) {
+    const found = Object.keys(await ListSkills(tags));
+    expect(found).toContain(USER_TEST_ENVI_SKILL);
+    expect(found).not.toContain(USER_TEST_SAR_SKILL);
+  }
+  for (const tags of [['SAR'], ['sar']]) {
+    const found = Object.keys(await ListSkills(tags));
+    expect(found).toContain(USER_TEST_SAR_SKILL);
+    expect(found).not.toContain(USER_TEST_ENVI_SKILL);
   }
 
   // a tag that the skill doesn't have doesn't match
@@ -62,4 +85,5 @@ export const RunMCPTestSkillTags: RunnerFunction = async (init) => {
 
   // clean up so other tests start fresh
   rmSync(USER_TEST_ENVI_SKILL_FOLDER, { recursive: true, force: true });
+  rmSync(USER_TEST_SAR_SKILL_FOLDER, { recursive: true, force: true });
 };

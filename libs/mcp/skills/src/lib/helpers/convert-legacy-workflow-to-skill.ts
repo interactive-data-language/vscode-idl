@@ -9,7 +9,7 @@ import { SlugifySkillName } from './slugify-skill-name';
 const HAS_FRONTMATTER_REGEX = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/;
 
 /**
- * Skill that was created from an ENVI Tool Workflow
+ * Skill that was created from a legacy ENVI Tool Workflow
  */
 export interface IConvertedLegacyWorkflow {
   /** Contents of the SKILL.md file */
@@ -19,10 +19,10 @@ export interface IConvertedLegacyWorkflow {
 }
 
 /**
- * Converts an ENVI Tool Workflow, which used to be a markdown file where the
+ * Converts a legacy ENVI Tool Workflow, which used to be a markdown file where the
  * file name was the title, into the contents of a SKILL.md file.
  *
- * The skill is tagged "ENVI", and also "SAR" for the workflows that need SARscape.
+ * The skill is tagged "ENVI", or "SAR" instead for the workflows that need SARscape.
  *
  * Returns undefined if the title can't be turned into a skill name.
  */
@@ -40,18 +40,17 @@ export function ConvertLegacyWorkflowToSkill(
   const parsed = ParseSkillFrontmatter(content, name);
   const body = HAS_FRONTMATTER_REGEX.test(content) ? parsed.content : content;
 
-  const tags = ParseSkillTags([
-    'ENVI',
-    ...(/^sarscape\b/i.test(title.trim()) ? ['SAR'] : []),
-    ...parsed.tags,
-  ]);
+  /** Skills that need SARscape are not tagged ENVI so that they are listed separately */
+  const isSAR = /^sarscape\b/i.test(title.trim());
+  const tags = ParseSkillTags([isSAR ? 'SAR' : 'ENVI', ...parsed.tags]);
 
   return {
     name,
     markdown: BuildSkillMarkdown({
       name,
       description: (
-        parsed.description || `ENVI Tool Workflow: ${title.trim()}`
+        parsed.description ||
+        `${isSAR ? 'Requires SARscape.' : 'ENVI skill:'} ${title.trim()}`
       ).substring(0, 1024),
       tags,
       content: body,

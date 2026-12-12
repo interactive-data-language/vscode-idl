@@ -1,5 +1,6 @@
 export * from './lib/helpers/build-skill-markdown';
 export * from './lib/helpers/convert-legacy-workflow-to-skill';
+export * from './lib/helpers/get-skill-spec-warnings';
 export * from './lib/helpers/migrate-legacy-workflows';
 export * from './lib/helpers/parse-skill-frontmatter';
 export * from './lib/helpers/parse-skill-tags';

@@ -9,6 +9,7 @@ import type { IAnalyticRepository_ServerPackage } from '@idl/types/analytics-rep
 import { existsSync, readdirSync, readFileSync } from 'fs';
 import { basename, dirname, join } from 'path';
 
+import { GetSkillSpecWarnings } from './helpers/get-skill-spec-warnings';
 import { ParseSkillFrontmatter } from './helpers/parse-skill-frontmatter';
 import { ParseSkillTags } from './helpers/parse-skill-tags';
 import { SkillHasTags } from './helpers/skill-has-tags';
@@ -58,6 +59,12 @@ export class MCPSkillRegistry {
    * Logger
    */
   private logger?: LogManager;
+
+  /**
+   * Warnings we last logged by skill, so we only report again when they change
+   * because we re-scan folders often
+   */
+  private reportedWarnings: { [key: string]: string } = {};
 
   /**
    * Optional analytics repositories that we pull skills from
@@ -125,10 +132,10 @@ export class MCPSkillRegistry {
       skill.name,
     );
 
-    // Return the body content (frontmatter stripped if present)
-    return rawContent.startsWith('---')
-      ? ParseSkillFrontmatter(rawContent, name).content
-      : rawContent;
+    /**
+     * Return full content with header which has helpful information
+     */
+    return rawContent;
   }
 
   /**
@@ -236,9 +243,19 @@ export class MCPSkillRegistry {
       const fallbackName = defaultName || basename(dirname(filePath));
       const parsed = ParseSkillFrontmatter(content, fallbackName);
 
+      // only skills in skill folders have to match the name of their folder
+      this.reportSpecWarnings(
+        filePath,
+        GetSkillSpecWarnings(content, folder ? fallbackName : undefined),
+      );
+
       return {
         name: parsed.name,
         description: parsed.description,
+        license: parsed.license,
+        compatibility: parsed.compatibility,
+        metadata: parsed.metadata,
+        allowedTools: parsed.allowedTools,
         tags: parsed.tags,
         folder,
         location: {
@@ -326,9 +343,18 @@ export class MCPSkillRegistry {
 
         const parsed = ParseSkillFrontmatter(skills[name], name);
 
+        this.reportSpecWarnings(
+          `repository: ${name}`,
+          GetSkillSpecWarnings(skills[name]),
+        );
+
         this.addSkill({
           name,
           description: parsed.description,
+          license: parsed.license,
+          compatibility: parsed.compatibility,
+          metadata: parsed.metadata,
+          allowedTools: parsed.allowedTools,
           tags: parsed.tags,
           location: {
             type: 'repository',
@@ -341,6 +367,34 @@ export class MCPSkillRegistry {
         });
       }
     }
+  }
+
+  /**
+   * Logs a warning when a skill doesn't follow the agentskills.io specification
+   *
+   * @param source File path or other unique ID for the skill
+   */
+  private reportSpecWarnings(source: string, warnings: string[]) {
+    const key = warnings.join('\n');
+
+    if (this.reportedWarnings[source] === key) {
+      return;
+    }
+
+    if (warnings.length === 0) {
+      delete this.reportedWarnings[source];
+      return;
+    }
+
+    this.reportedWarnings[source] = key;
+    this.logger?.log({
+      log: IDL_MCP_LOG,
+      type: 'warn',
+      content: [
+        `Skill does not follow the agent skills specification (${source}), it will still be used:`,
+        ...warnings.map((warning) => `  - ${warning}`),
+      ],
+    });
   }
 
   /**
@@ -386,7 +440,8 @@ export class MCPSkillRegistry {
   }
 
   /**
-   * Gets the skills that pass filters, have the requested tags, and are not hidden
+   * Gets the skills that pass filters, have the requested tags, and do not have
+   * a hidden tag that was not requested
    */
   private selectSkills(options?: IMCPSkillListOptions): ISkill[] {
     const requested = (options?.tags ?? []).map((tag) => tag.toLowerCase());
@@ -398,9 +453,11 @@ export class MCPSkillRegistry {
           return false;
         case !SkillHasTags(skill.tags, requested):
           return false;
-        case requested.length === 0 &&
-          !options?.includeHidden &&
-          skill.tags.some((tag) => this.hiddenTags.has(tag.toLowerCase())):
+        case !options?.includeHidden &&
+          skill.tags.some((tag) => {
+            const lc = tag.toLowerCase();
+            return this.hiddenTags.has(lc) && !requested.includes(lc);
+          }):
           return false;
         default:
           return true;

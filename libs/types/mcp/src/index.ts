@@ -20,7 +20,6 @@ export * from './lib/idl/mcp-tool-get-idl-state.interface';
 export * from './lib/idl/mcp-tool-open-datasets-in-envi.interface';
 export * from './lib/idl/mcp-tool-query-dataset-with-envi.interface';
 export * from './lib/idl/mcp-tool-query-idl-session.interface';
-export * from './lib/idl/mcp-tool-return-notes.interface';
 export * from './lib/idl/mcp-tool-run-envi-tool.interface';
 export * from './lib/idl/mcp-tool-run-idl-code.interface';
 export * from './lib/idl/mcp-tool-run-idl-file.interface';

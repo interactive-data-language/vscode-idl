@@ -13,8 +13,8 @@ Prefer running ENVI directly through MCP tools to prototype the workflow before 
 
 - "list-envi-tools" — list all available ENVI tasks
 - "get-envi-tool-parameters" — get parameters, types, and defaults for a task
-- "list-skills" with tags ["ENVI"] — find pre-built ENVI Tool Workflows
-- "get-skill" — load an ENVI Tool Workflow
+- "list-skills" with tags ["ENVI"] (or ["SAR"] for SARscape) — find pre-built ENVI skills
+- "get-skill" — load an ENVI skill
 - "query-dataset-with-envi" — inspect sample data before designing the workflow
 - "run-envi-tool" — optionally run the workflow steps to validate them
 - "create-envi-modeler-workflow" — **save the final workflow as a .model file**
@@ -33,7 +33,7 @@ CRITICAL: if any tool fails with an "ENVI Agent license" error, stop work altoge
 ### Step 2: Design the workflow
 
 1. Call `list-envi-tools` and read the **entire** list to find relevant tasks.
-2. Check `list-skills` with tags `["ENVI"]` for existing ENVI Tool Workflows that match the problem.
+2. Check `list-skills` with tags `["ENVI"]` (or `["SAR"]` for SARscape) for existing ENVI skills that match the problem.
    If matches exist, fetch them with `get-skill`.
 3. For each task in the planned chain, call `get-envi-tool-parameters` and note:
    - Which output parameters feed the next task's input.

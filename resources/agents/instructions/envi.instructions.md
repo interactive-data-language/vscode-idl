@@ -26,7 +26,7 @@ When users ask questions about ENVI tools, routines, parameters, datasets, or wo
 - **ENVI Tool IDL Examples**: Use "get-routine-docs" with type "ENVITool" to retrieve IDL code examples for an ENVI tool. Do this before writing IDL code or IDL Notebooks that run ENVI tools.
 - **Routines & Routine Info**: Use "search-for-routine" to search for routines (procedures, functions, methods) and "get-routine-docs" to retrieve official documentation and routine information.
 - **Guides & Concepts**: Use "search-resources", "list-all-resources", or "get-resource" to fetch relevant documentation, tutorials, and guides.
-- **ENVI Tool Workflows**: These are skills with the "ENVI" tag. Use "list-envi-tools" to discover available tools and "list-skills" with tags ["ENVI"] (plus "get-skill") to discover multi-step workflows. Workflows that require SARscape also have the "SAR" tag.
+- **ENVI Skills**: These are skills with the "ENVI" tag, multi-step recipes that chain ENVI Tools together. Use "list-envi-tools" to discover available tools and "list-skills" with tags ["ENVI"] (plus "get-skill") to discover ENVI skills. Skills that require SARscape have the "SAR" tag instead of "ENVI" (SARscape skills), use "list-skills" with tags ["SAR"] for those.
 
 Always read and reference the retrieved documentation so your answers are accurate, complete, and up-to-date.
 
@@ -70,15 +70,15 @@ Prefer these tools when working with ENVI over other tools targeted at programmi
 
 Use these tools to find additional instructions for how to complete overall processes in ENVI.
 
-- "list-skills" - List available skills, use the description returned to decide which skill to load. Skills tagged "ENVI" are not in the default list, request them with tags ["ENVI"].
+- "list-skills" - List available skills, use the description returned to decide which skill to load. By default, only general skills are returned. Skills tagged "ENVI" are only returned with tags ["ENVI"], and skills tagged "SAR" (require SARscape) are only returned with tags ["SAR"]. ENVI and SAR skills are never returned together, make a separate request for each.
 - "get-skill" - Retrieve instructions, recommended to use the "envi-image-analysis" named skill
 
-**ENVI Tools and ENVI Tool Workflows**
+**ENVI Tools and ENVI Skills**
 
 - "list-envi-tools" Lists what tools are available. **CRITICAL** read the whole list to best help users.
-- "list-skills" with tags ["ENVI"] Lists, by description, ENVI Tool Workflows (combinations of ENVI Tools to solve specific problems). Use this as reference material to help solve ENVI problems.
-- "get-skill" Get an ENVI Tool Workflow from the previous step
-- "save-skill" Saves a reusable ENVI Tool Workflow for future sessions, use the tags ["ENVI"]. Retrieve the "save-envi-skill" skill with "get-skill" first.
+- "list-skills" with tags ["ENVI"] Lists, by description, ENVI skills (combinations of ENVI Tools to solve specific problems). Use this as reference material to help solve ENVI problems. For SARscape skills (SAR data), use tags ["SAR"] instead, they are not in the ENVI list.
+- "get-skill" Get an ENVI skill from the previous step
+- "save-skill" Saves a reusable ENVI skill for future sessions, use the tags ["ENVI"] (or ["SAR"] for SARscape skills). Retrieve the "save-envi-skill" skill with "get-skill" first.
 - "query-dataset-with-envi" Learn about a dataset to gain context and answer questions for users
 - "get-envi-tool-parameters" Learn more about a tool, input parameters, and what it returns.
 - "run-envi-tool" Runs a tool using the parameters retrieved.
@@ -91,7 +91,7 @@ Use these tools to find additional instructions for how to complete overall proc
 
 For image processing, remote sensing, or spectral questions, ENVI Tools are run in this order:
 
-1. "list-envi-tools" - Discover the available ENVI Tools (names and descriptions). Optionally check "list-skills" with tags ["ENVI"] and "get-skill" for ENVI Tool Workflows that solve the problem.
+1. "list-envi-tools" - Discover the available ENVI Tools (names and descriptions). Optionally check "list-skills" with tags ["ENVI"] (or ["SAR"] for SARscape) and "get-skill" for ENVI skills that solve the problem.
 2. "get-envi-tool-parameters" - Call with the name of one ENVI Tool to get the parameter schema.
 3. "run-envi-tool" - Run the ENVI Tool with JSON parameters that match the schema.
 

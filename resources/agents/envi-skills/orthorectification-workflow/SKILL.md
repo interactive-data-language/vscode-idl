@@ -4,6 +4,7 @@ description: Remove terrain-induced distortions from satellite or aerial imagery
 metadata:
   tags: ENVI
 ---
+
 ## OVERVIEW
 
 Remove terrain-induced distortions from satellite or aerial imagery using RPC (Rational Polynomial Coefficients) metadata.
@@ -13,6 +14,7 @@ Remove terrain-induced distortions from satellite or aerial imagery using RPC (R
 **CRITICAL**: Input image MUST have RPC spatial reference metadata. Verify using query-dataset-with-envi tool before proceeding.
 
 **Optional Data**:
+
 - Digital Elevation Model (DEM) for terrain correction (recommended)
 - Reference image for simultaneous registration and orthorectification
 
@@ -20,7 +22,8 @@ Remove terrain-induced distortions from satellite or aerial imagery using RPC (R
 
 **RPC Orthorectification**: Uses sensor geometry models (RPCs) to map image pixels to ground coordinates, correcting for terrain displacement.
 
-**With vs. Without DEM**: 
+**With vs. Without DEM**:
+
 - **With DEM**: Corrects for terrain-induced distortions (mountains, valleys)
 - **Without DEM**: Basic orthorectification assuming flat terrain
 
@@ -39,6 +42,7 @@ Select appropriate tool based on available data and requirements.
 **For standard orthorectification**, run **RPCOrthorectification**.
 
 **Notes:**
+
 - Include DEM for terrain correction
 - Omit DEM for basic flat-terrain orthorectification
 - Use when processing single image without need to match existing reference imagery
@@ -46,6 +50,7 @@ Select appropriate tool based on available data and requirements.
 **For orthorectification with registration**, run **RPCOrthorectificationUsingReferenceImage**.
 
 **Notes:**
+
 - Requires reference image to match
 - Include DEM for best results
 - Use when aligning orthorectified output to existing reference imagery simultaneously

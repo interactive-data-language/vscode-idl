@@ -8,7 +8,7 @@ import { ListSkills } from '../../helpers/list-skills';
 
 /**
  * Makes sure the skills that come with ENVI support are tagged, are not in the
- * default list, and can be retrieved by name
+ * default list (ENVI and SAR are listed separately), and can be retrieved by name
  */
 export const RunMCPTestListENVISkills: RunnerFunction = async (init) => {
   const enviSkills = Object.keys(await ListSkills(['ENVI']));
@@ -20,10 +20,12 @@ export const RunMCPTestListENVISkills: RunnerFunction = async (init) => {
     expect(defaultSkills).not.toContain(name);
   }
 
-  // SAR skills are ENVI skills, so they can't be more than all ENVI skills
+  // SAR skills are separate, they are not in the ENVI list or the default list
   const sarSkills = Object.keys(await ListSkills(['SAR']));
+  expect(sarSkills.length).toBeGreaterThan(0);
   for (const name of sarSkills) {
-    expect(enviSkills).toContain(name);
+    expect(enviSkills).not.toContain(name);
+    expect(defaultSkills).not.toContain(name);
   }
 
   // retrieve one by name

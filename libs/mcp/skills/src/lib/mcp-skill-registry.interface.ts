@@ -15,9 +15,12 @@ import type {
  * Tags are compared case-insensitively
  */
 export const SKILL_TAGS = {
-  /** Skills that guide the use of ENVI, hidden from default skill listings */
+  /**
+   * Skills that guide the use of ENVI, only listed when requested and never
+   * with skills that need SARscape
+   */
   ENVI: 'ENVI',
-  /** Skills that need SARscape */
+  /** Skills that need SARscape, only listed when requested and never with ENVI */
   SAR: 'SAR',
 } as const;
 
@@ -28,8 +31,12 @@ export interface IMCPSkillRegistryOptions {
   /** Initial whitelist and blacklist */
   filters?: Partial<IRuleBasedFilters>;
   /**
-   * Skills with any of these tags are left out of listings unless `tags` are
-   * requested or `includeHidden` is set. Compared case-insensitively.
+   * Skills with any of these tags are left out of listings unless every one of
+   * the tags that they have is in `tags`, or `includeHidden` is set. Compared
+   * case-insensitively.
+   *
+   * For example, with `ENVI` and `SAR` hidden, a skill tagged `SAR` is only
+   * listed when requesting `["SAR"]`, not when requesting `["ENVI"]`.
    */
   hiddenTags?: string[];
   /** Logger for reporting problems */
@@ -43,13 +50,15 @@ export interface IMCPSkillRegistryOptions {
  */
 export interface IMCPSkillListOptions extends IRegistryListOptions {
   /**
-   * If true, skills with hidden tags are included in the results
+   * If true, skills with hidden tags are included in the results regardless of
+   * the requested tags
    */
   includeHidden?: boolean;
   /**
    * Only skills that have all of these tags are returned (case-insensitive).
    *
-   * When tags are requested, skills with hidden tags are included
+   * Skills with a hidden tag are only returned when all of their hidden tags
+   * are requested
    */
   tags?: string[];
 }
@@ -58,6 +67,10 @@ export interface IMCPSkillListOptions extends IRegistryListOptions {
  * Registered skill entry in the skill registry
  */
 export interface ISkill {
+  /** Pre-approved tools from the `allowed-tools` frontmatter field */
+  allowedTools?: string[];
+  /** Environment requirements from the `compatibility` frontmatter field */
+  compatibility?: string;
   /** Description for when the skill should be used */
   description: string;
   /**
@@ -65,12 +78,16 @@ export interface ISkill {
    * when we scan folders again
    */
   folder?: string;
+  /** License from the `license` frontmatter field */
+  license?: string;
   /** Location of the skill content */
   location: RegistryLocation<
     | RegistryLocation_File
     | RegistryLocation_Memory
     | RegistryLocation_Repository
   >;
+  /** Other key-value pairs from `metadata` (without tags), values are strings */
+  metadata?: Record<string, string>;
   /** Name / ID of the skill, matched case-insensitively */
   name: string;
   /** Tags from the skill's frontmatter, authored casing */

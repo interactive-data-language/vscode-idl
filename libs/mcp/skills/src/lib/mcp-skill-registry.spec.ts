@@ -17,13 +17,13 @@ function WriteSkill(
   folder: string,
   name: string,
   description: string,
-  tags?: string,
+  tags?: string[],
 ) {
   mkdirSync(join(folder, name), { recursive: true });
   writeFileSync(
     join(folder, name, 'SKILL.md'),
     `---\nname: ${name}\ndescription: ${description}\n${
-      tags ? `metadata:\n  tags: "${tags}"\n` : ''
+      tags ? `metadata:\n  tags: ${tags.join(', ')}\n` : ''
     }---\nbody of ${name}`,
   );
 }
@@ -38,16 +38,17 @@ describe('MCPSkillRegistry folders and tags', () => {
   it('hides tagged skills unless they are requested, without regard to case', async () => {
     const folder = TempFolder();
     WriteSkill(folder, 'general', 'general skill');
-    WriteSkill(folder, 'envi-one', 'envi one', 'ENVI');
-    WriteSkill(folder, 'sar-one', 'sar one', 'ENVI SAR');
+    WriteSkill(folder, 'envi-one', 'envi one', ['ENVI']);
+    WriteSkill(folder, 'sar-one', 'sar one', ['SAR']);
 
-    const registry = new MCPSkillRegistry({ hiddenTags: ['envi'] });
+    const registry = new MCPSkillRegistry({ hiddenTags: ['envi', 'sar'] });
     registry.loadSkillsFromFolder(folder);
 
+    // ENVI and SAR are separate and never come back by default
     expect(await registry.list()).toEqual({ general: 'general skill' });
-    expect(Object.keys(await registry.list({ tags: ['envi'] })).sort()).toEqual(
-      ['envi-one', 'sar-one'],
-    );
+    expect(Object.keys(await registry.list({ tags: ['envi'] }))).toEqual([
+      'envi-one',
+    ]);
     expect(Object.keys(await registry.list({ tags: ['Sar'] }))).toEqual([
       'sar-one',
     ]);
@@ -55,14 +56,23 @@ describe('MCPSkillRegistry folders and tags', () => {
       Object.keys(await registry.list({ includeHidden: true })),
     ).toHaveLength(3);
 
+    // skills with both tags need both to be requested
+    WriteSkill(folder, 'both', 'both', ['ENVI', 'SAR']);
+    expect(Object.keys(await registry.list({ tags: ['envi'] }))).toEqual([
+      'envi-one',
+    ]);
+    expect(Object.keys(await registry.list({ tags: ['envi', 'sar'] }))).toEqual(
+      ['both'],
+    );
+
     // hidden skills can still be retrieved by name
     expect(registry.hasSkill('SAR-one')).toBe(true);
-    expect(await registry.getSkill('sar-one')).toBe('body of sar-one');
+    expect(await registry.getSkill('sar-one')).toContain('body of sar-one');
   });
 
   it('returns tags with the details', async () => {
     const folder = TempFolder();
-    WriteSkill(folder, 'sar-one', 'sar one', 'ENVI SAR');
+    WriteSkill(folder, 'sar-one', 'sar one', ['ENVI', 'SAR']);
 
     const registry = new MCPSkillRegistry();
     registry.loadSkillsFromFolder(folder);
@@ -75,7 +85,7 @@ describe('MCPSkillRegistry folders and tags', () => {
   it('applies whitelist and blacklist to all skills', async () => {
     const folder = TempFolder();
     WriteSkill(folder, 'a', 'a');
-    WriteSkill(folder, 'b', 'b', 'ENVI');
+    WriteSkill(folder, 'b', 'b', ['ENVI']);
 
     const registry = new MCPSkillRegistry({ filters: { blacklist: ['A'] } });
     registry.loadSkillsFromFolder(folder);
@@ -181,5 +191,33 @@ describe('MCPSkillRegistry folders and tags', () => {
     expect(await registry.list({ tags: ['envi'] })).toEqual({
       'repo-skill': 'from repo',
     });
+  });
+
+  it('logs a warning once for skills that do not follow the specification, but still loads them', async () => {
+    const folder = TempFolder();
+    WriteSkill(folder, 'good-skill', 'fine');
+    mkdirSync(join(folder, 'bad-skill'), { recursive: true });
+    writeFileSync(
+      join(folder, 'bad-skill', 'SKILL.md'),
+      '---\nname: other-name\ndescription: bad\n---\nbody',
+    );
+
+    const log = jest.fn();
+    const registry = new MCPSkillRegistry({ logger: { log } as any });
+    registry.loadSkillsFromFolder(folder);
+
+    // listing re-scans, but we only warn once
+    await registry.list();
+    await registry.list();
+
+    expect(await registry.list()).toEqual({
+      'good-skill': 'fine',
+      'other-name': 'bad',
+    });
+    expect(log).toHaveBeenCalledTimes(1);
+    expect(log.mock.calls[0][0].type).toBe('warn');
+    expect(log.mock.calls[0][0].content.join('\n')).toContain(
+      'must match the name of the skill folder',
+    );
   });
 });

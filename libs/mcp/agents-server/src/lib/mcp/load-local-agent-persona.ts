@@ -64,18 +64,9 @@ export async function LoadLocalAgentPersona(idlSearchPath: IFolderRecursion) {
     }
 
     /**
-     * See if we have ENVI skills, like workflows that chain ENVI Tools together
+     * Skills, including ones for ENVI that chain ENVI Tools together
      */
-    const enviSkills = join(configDir, 'envi-skills');
-    if (existsSync(enviSkills)) {
-      LOG_MANAGER.log({
-        log: IDL_LSP_LOG,
-        type: 'info',
-        content: `Registering config/envi-skills`,
-      });
-      // load and overwrite any that we already have
-      MCP_SKILL_REGISTRY.loadSkillsFromFolder(enviSkills, true);
-    }
+    const skills = join(configDir, 'skills');
 
     /**
      * ENVI Tool Workflows are skills now, convert old ones so they keep working
@@ -85,11 +76,11 @@ export async function LoadLocalAgentPersona(idlSearchPath: IFolderRecursion) {
       LOG_MANAGER.log({
         log: IDL_LSP_LOG,
         type: 'warn',
-        content: `Found config/envi-tool-workflows which is replaced by skills in config/envi-skills, converting`,
+        content: `Found config/envi-tool-workflows which is replaced by skills in config/skills, converting`,
       });
       const migration = MigrateLegacyWorkflows({
         from: legacyWorkflows,
-        to: enviSkills,
+        to: skills,
       });
       if (migration.failed.length > 0) {
         LOG_MANAGER.log({
@@ -101,19 +92,15 @@ export async function LoadLocalAgentPersona(idlSearchPath: IFolderRecursion) {
           ],
         });
       }
-      MCP_SKILL_REGISTRY.loadSkillsFromFolder(enviSkills, true);
     }
 
-    /**
-     * See if we have skills
-     */
-    const skills = join(configDir, 'skills');
     if (existsSync(skills)) {
       LOG_MANAGER.log({
         log: IDL_LSP_LOG,
         type: 'info',
         content: `Registering config/skills`,
       });
+      // load and overwrite any that we already have
       MCP_SKILL_REGISTRY.loadSkillsFromFolder(skills, true);
     }
 

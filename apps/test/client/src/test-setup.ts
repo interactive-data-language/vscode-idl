@@ -3,6 +3,7 @@ import { rmSync } from 'fs';
 
 import {
   USER_TEST_ENVI_SKILL_FOLDER,
+  USER_TEST_SAR_SKILL_FOLDER,
   USER_TEST_SKILL_FOLDER,
 } from './test-setup.interface';
 
@@ -20,7 +21,11 @@ export async function TestSetup() {
  * Tear down tests, removes the skills that tests create in the user folders
  */
 export async function TestTeardown() {
-  for (const folder of [USER_TEST_SKILL_FOLDER, USER_TEST_ENVI_SKILL_FOLDER]) {
+  for (const folder of [
+    USER_TEST_SKILL_FOLDER,
+    USER_TEST_ENVI_SKILL_FOLDER,
+    USER_TEST_SAR_SKILL_FOLDER,
+  ]) {
     rmSync(folder, { recursive: true, force: true });
   }
 }

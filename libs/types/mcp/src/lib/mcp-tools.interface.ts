@@ -18,7 +18,6 @@ import type { MCPTool_GetIDLState } from './idl/mcp-tool-get-idl-state.interface
 import type { MCPTool_OpenDatasetsInENVI } from './idl/mcp-tool-open-datasets-in-envi.interface';
 import type { MCPTool_QueryDatasetWithENVI } from './idl/mcp-tool-query-dataset-with-envi.interface';
 import type { MCPTool_QueryIDLSession } from './idl/mcp-tool-query-idl-session.interface';
-import type { MCPTool_ReturnNotes } from './idl/mcp-tool-return-notes.interface';
 import type { MCPTool_RunENVITool } from './idl/mcp-tool-run-envi-tool.interface';
 import type { MCPTool_RunIDLCode } from './idl/mcp-tool-run-idl-code.interface';
 import type { MCPTool_RunIDLFile } from './idl/mcp-tool-run-idl-file.interface';
@@ -108,8 +107,6 @@ interface IMCPToolLookup {
   QUERY_DATASET_WITH_ENVI: MCPTool_QueryDatasetWithENVI;
   /** Query the IDL session without user-visible output */
   QUERY_IDL_SESSION: MCPTool_QueryIDLSession;
-  /** RETURN NOTES FOR ENVI AND IDL TASKS */
-  RETURN_NOTES: MCPTool_ReturnNotes;
   /** Run ENVI Task */
   RUN_ENVI_TOOL: MCPTool_RunENVITool;
   /** Run code in IDL */
@@ -148,7 +145,6 @@ export const MCP_TOOL_LOOKUP: IMCPToolLookup = {
   OPEN_DATASETS_IN_ENVI: 'open-datasets-in-envi',
   QUERY_DATASET_WITH_ENVI: 'query-dataset-with-envi',
   QUERY_IDL_SESSION: 'query-idl-session',
-  RETURN_NOTES: 'return-notes',
   RUN_ENVI_TOOL: 'run-envi-tool',
   RUN_IDL_CODE: 'run-idl-code',
   RUN_IDL_FILE: 'run-idl-file',
@@ -171,7 +167,6 @@ export const MCP_TOOLS_IDL: ReadonlySet<string> = new Set<MCPTools_IDL>([
   MCP_TOOL_LOOKUP.OPEN_DATASETS_IN_ENVI,
   MCP_TOOL_LOOKUP.QUERY_DATASET_WITH_ENVI,
   MCP_TOOL_LOOKUP.QUERY_IDL_SESSION,
-  MCP_TOOL_LOOKUP.RETURN_NOTES,
   MCP_TOOL_LOOKUP.RUN_ENVI_TOOL,
   MCP_TOOL_LOOKUP.RUN_IDL_CODE,
   MCP_TOOL_LOOKUP.RUN_IDL_FILE,

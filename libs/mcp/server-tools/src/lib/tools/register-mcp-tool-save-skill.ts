@@ -1,4 +1,4 @@
-import { USER_ENVI_SKILLS_FOLDER, USER_SKILLS_FOLDER } from '@idl/idl/files';
+import { USER_SKILLS_FOLDER } from '@idl/idl/files';
 import type { MCPServer } from '@idl/mcp/server';
 import {
   BuildSkillMarkdown,
@@ -29,7 +29,7 @@ export function RegisterMCPTool_SaveSkill(
     MCP_TOOL_LOOKUP.SAVE_SKILL,
     {
       title: IDL_TRANSLATION.mcp.tools.displayNames[MCP_TOOL_LOOKUP.SAVE_SKILL],
-      description: `Saves a skill so that it can be re-used in future sessions. The name must be unique (case-insensitive). Use the tag "${SKILL_TAGS.ENVI}" for skills that describe how to use ENVI, like how to chain ENVI Tools together to solve a problem. For complete instructions on how to use this tool, retrieve the skill "save-skill" using the MCP tool "${MCP_TOOL_LOOKUP.GET_SKILL}".`,
+      description: `Saves a skill so that it can be re-used in future sessions. The name must be unique (case-insensitive). Use the tag "${SKILL_TAGS.ENVI}" for skills that describe how to use ENVI, like how to chain ENVI Tools together to solve a problem, or "${SKILL_TAGS.SAR}" instead if they need SARscape. For ENVI skills, retrieve the skill "save-envi-skill" for complete instructions using the MCP tool "${MCP_TOOL_LOOKUP.GET_SKILL}".`,
       inputSchema: {
         name: z
           .string()
@@ -45,7 +45,7 @@ export function RegisterMCPTool_SaveSkill(
           .array(z.string())
           .optional()
           .describe(
-            `Optional tags without spaces. Use "${SKILL_TAGS.ENVI}" for ENVI workflows and also "${SKILL_TAGS.SAR}" if they need SARscape.`,
+            `Optional tags, one per array item. Use ["${SKILL_TAGS.ENVI}"] for ENVI skills and ["${SKILL_TAGS.SAR}"] (without "${SKILL_TAGS.ENVI}") for skills that need SARscape.`,
           ),
         content: z
           .string()
@@ -86,18 +86,11 @@ export function RegisterMCPTool_SaveSkill(
         };
       }
 
-      /** ENVI skills get their own folder */
-      const folder = (tags ?? []).some(
-        (tag) => tag.toLowerCase() === SKILL_TAGS.ENVI.toLowerCase(),
-      )
-        ? USER_ENVI_SKILLS_FOLDER
-        : USER_SKILLS_FOLDER;
-
       /** Full path for the new skill file */
-      const filePath = join(folder, name, SKILL_FILE_NAME);
+      const filePath = join(USER_SKILLS_FOLDER, name, SKILL_FILE_NAME);
 
       // write the skill to disk
-      mkdirSync(join(folder, name), { recursive: true });
+      mkdirSync(join(USER_SKILLS_FOLDER, name), { recursive: true });
       writeFileSync(
         filePath,
         BuildSkillMarkdown({
@@ -110,7 +103,7 @@ export function RegisterMCPTool_SaveSkill(
       );
 
       // track the folder and pick up the new skill
-      registry.loadSkillsFromFolder(folder);
+      registry.loadSkillsFromFolder(USER_SKILLS_FOLDER);
 
       return {
         isError: false,

@@ -4,6 +4,7 @@ description: Detect changes between two time-period images by stacking them and 
 metadata:
   tags: ENVI
 ---
+
 ## OVERVIEW
 
 Detect changes between bi-temporal imagery using machine learning classification. This workflow stacks two time-period images and trains a model to distinguish changed from unchanged areas.

@@ -1,10 +1,11 @@
 /**
  * Converts a tags value from skill frontmatter into a list of unique tags.
  *
- * The agentskills.io spec only allows string values in `metadata`, so tags are
- * authored as a space or comma separated string (i.e. `"ENVI SAR"`), but we also
- * accept a YAML list. Tags are de-duplicated case-insensitively and keep the
- * casing of their first occurrence.
+ * The agentskills.io specification only allows strings in `metadata`, so tags
+ * are a comma-separated string (i.e. `ENVI, SAR`). We split on commas, not on
+ * spaces. We also accept a YAML array (i.e. `[ENVI, SAR]`) even though the
+ * specification doesn't allow it. Tags are de-duplicated case-insensitively and
+ * keep the casing of their first occurrence.
  */
 export function ParseSkillTags(value: unknown): string[] {
   /** Candidates before we clean up */
@@ -12,12 +13,12 @@ export function ParseSkillTags(value: unknown): string[] {
 
   switch (true) {
     case typeof value === 'string':
-      candidates = (value as string).split(/[\s,]+/);
+      candidates = (value as string).split(',');
       break;
     case Array.isArray(value):
       candidates = (value as unknown[])
         .filter((item): item is string => typeof item === 'string')
-        .flatMap((item) => item.split(/[\s,]+/));
+        .flatMap((item) => item.split(','));
       break;
     default:
       break;

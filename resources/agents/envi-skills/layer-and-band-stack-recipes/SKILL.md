@@ -4,6 +4,7 @@ description: Combine or co-grid multiple rasters onto a common grid (dimensions,
 metadata:
   tags: ENVI
 ---
+
 ## OVERVIEW
 
 Combine or align multiple rasters onto a common grid (dimensions, pixel size, coordinate system). Three scenarios:

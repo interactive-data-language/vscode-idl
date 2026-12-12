@@ -4,6 +4,7 @@ description: Selectively downsample specific regions of a raster while keeping n
 metadata:
   tags: ENVI
 ---
+
 ## OVERVIEW
 
 Selectively downsample specific regions of a raster while preserving native resolution in other areas. Used to obscure areas in imagery that are sensitive (like military bases).

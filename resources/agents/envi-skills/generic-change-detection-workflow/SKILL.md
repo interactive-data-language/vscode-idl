@@ -4,6 +4,7 @@ description: Detect changes between two time-period images using spectral differ
 metadata:
   tags: ENVI
 ---
+
 ## OVERVIEW
 
 Detect changes between two time-period images using spectral differencing. This workflow ensures radiometric and geometric consistency before calculating changes.

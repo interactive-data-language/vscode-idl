@@ -1,11 +1,11 @@
 ---
 name: save-envi-skill
-description: 'Save an ENVI processing workflow as a skill (tagged "ENVI") that agents can reuse with new datasets. Use when a user wants to keep, share, or re-run the steps they used to solve an image processing problem with ENVI.'
+description: 'Save an ENVI processing workflow as a skill (tagged "ENVI", or "SAR" for SARscape) that agents can reuse with new datasets. Use when a user wants to keep, share, or re-run the steps they used to solve an image processing problem with ENVI.'
 ---
 
 Your goal is to summarize an ENVI processing workflow for a user so that an agent can replicate the processing steps with new datasets.
 
-ENVI skills are regular skills with the "ENVI" tag. They are not in the default "list-skills" response, agents find them with `list-skills` and the tags `["ENVI"]`, and load them with `get-skill`.
+ENVI skills are regular skills with the "ENVI" tag, or the "SAR" tag instead when they need SARscape. They are not in the default "list-skills" response and are never listed together, agents find them with `list-skills` and the tags `["ENVI"]` or `["SAR"]`, and load them with `get-skill`.
 
 ## SKILL CONTENT PATTERN
 
@@ -52,7 +52,7 @@ Names are short and describe the workflow. Use only lower-case letters, numbers,
 - **name**: the name from step 1. Names must be unique, if the name exists, ask for a different one.
 - **description**: the description from step 2
 - **content**: the instructions from step 3
-- **tags**: `["ENVI"]`, or `["ENVI", "SAR"]` when the workflow needs SARscape
+- **tags**: `["ENVI"]`, or `["SAR"]` (not `"ENVI"`) when the workflow needs SARscape
 
 Here is an example of the content used for image registration:
 

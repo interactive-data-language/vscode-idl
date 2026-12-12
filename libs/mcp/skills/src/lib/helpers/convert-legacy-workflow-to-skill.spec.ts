@@ -34,21 +34,22 @@ describe('ConvertLegacyWorkflowToSkill', () => {
 
     const parsed = ParseSkillFrontmatter(converted!.markdown, 'unused');
     expect(parsed.name).toBe('spectral-indices');
-    expect(parsed.description).toBe('ENVI Tool Workflow: Spectral Indices');
+    expect(parsed.description).toBe('ENVI skill: Spectral Indices');
     expect(parsed.tags).toEqual(['ENVI']);
     expect(parsed.content).toBe('# Steps\n\n1. Run it');
   });
 
-  it('adds the SAR tag for SARscape workflows', () => {
+  it('tags SARscape workflows with SAR instead of ENVI', () => {
     const converted = ConvertLegacyWorkflowToSkill(
       'sarscape change detection',
       'content',
     );
 
-    expect(ParseSkillFrontmatter(converted!.markdown, 'x').tags).toEqual([
-      'ENVI',
-      'SAR',
-    ]);
+    const parsed = ParseSkillFrontmatter(converted!.markdown, 'x');
+    expect(parsed.tags).toEqual(['SAR']);
+    expect(parsed.description).toBe(
+      'Requires SARscape. sarscape change detection',
+    );
   });
 
   it('keeps existing frontmatter values without duplicating the block', () => {

@@ -24,7 +24,6 @@ export const MCPToolNames_EN: ValsOfToStrings<MCPTools> = {
   'open-datasets-in-envi': 'Open Datasets in ENVI',
   'query-dataset-with-envi': 'Query Dataset with ENVI',
   'query-idl-session': 'Query IDL Session',
-  'return-notes': 'Return Notes',
   'run-envi-tool': 'Run ENVI Tool',
   'run-idl-code': 'Run IDL Code',
   'run-idl-file': 'Run IDL File',

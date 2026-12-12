@@ -42,7 +42,7 @@ export interface IAgentSkillListItem extends IListItem {
  * Response for GET /api/config/list/agent-skills
  *
  * All skills with their descriptions and tags, including ones that are not
- * listed by default (like ENVI Tool Workflows, which have the tag "ENVI")
+ * listed by default (like ENVI skills, which have the tag "ENVI")
  */
 export type ListAgentSkillsResponse = WithEnabled<IAgentSkillListItem>[];
 

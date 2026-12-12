@@ -1,0 +1,42 @@
+{
+  "idl": {},
+  "envi": {
+    "AutoChangeThresholdClassification": [
+      "You should always return all types of change from this tool."
+    ],
+    "ClassificationToShapefile": [
+      "Export classes to be set with relevant classes for users. Classes such as Unclassified, Background, or Masked Pixels should be removed. Check the input raster's metadata for this information"
+    ],
+    "ChangeThresholdClassification": [
+      "Unless you know exactly what values to specify, the automatic threshold classification tool is preferred."
+    ],
+    "GeographicSubsetRaster": [
+      "You have to provide a geographic subset to use this tool. You likely want SubsetRaster instead of this for removing bands or getting a sub-section of a dataset using pixel coordinates."
+    ],
+    "ImageBandDifference": [
+      "Both input images MUST have a single band",
+      "If using for change detection, input_raster1 must be the time 1 dataset and input_raster2 must be the time 2 dataset."
+    ],
+    "ImageIntersection": [
+      "This does not register images to one another, only matches pixel size and spatial extent. For registration, use the Image Registration task after generating tiepoints."
+    ],
+    "ISODataClassification": [
+      "Should not be used when asked for specific classes, you cannot guarantee which output classes map directly to user requests.",
+      "This uses in-scene based statistics and is different for each image. As such, you won't ever know what each class maps to and requires a user to look and see.",
+      "Not recommended to use as part of change detection workflows"
+    ],
+    "ReprojectGLT": [
+      "Only use this tool when one of the following is true for your image: if it is an NPP VIIRS dataset, it's location is above or below 70 degrees north/south and/or crosses the date line, or the user has a standalone GLT/IGM file (yes, this tool can be used with IGM files in addition to GLTs).",
+      "The longitude and latitude raster are only required when the input raster does not have a GLT spatial reference. You can query the raster to check the type of spatial reference."
+    ],
+    "ReprojectRaster": [
+      "This tool can also be used with rasters that have a GLT spatial reference"
+    ],
+    "SpectralIndex": [
+      "Before running, use QuerySpectralIndices to see what indices are available for a raster"
+    ],
+    "SpectralIndices": [
+      "Before running, use QuerySpectralIndices to see what indices are available for a raster"
+    ]
+  }
+}

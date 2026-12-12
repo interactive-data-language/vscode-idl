@@ -63,7 +63,9 @@ describe('MCPSkillRegistry repository skills', () => {
     });
     await registry.list();
 
-    expect(await registry.getSkill('new')).toBe('new prompt');
+    expect(await registry.getSkill('new')).toBe(
+      '---\nname: New\ndescription: new\n---\nnew prompt',
+    );
   });
 
   it('keeps existing repository skills when the refresh fails', async () => {

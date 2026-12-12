@@ -122,7 +122,7 @@ export const IDLPackageSchema = z
         agent_skills: z
           .array(z.string())
           .describe(
-            'Relative paths to directories that include a SKILL.md file. Each folder should match the agentskills.io spec, with one change: everything needs to be in a single file right now. Use `metadata.tags` in the frontmatter for tags, for example "ENVI" for skills that describe ENVI workflows (these are not in the default skill list) and also "SAR" if they need SARscape.',
+            'Relative paths to directories that include a SKILL.md file. Each folder should match the agentskills.io spec, with one change: everything needs to be in a single file right now.',
           )
           .optional(),
         envi_extensions: z

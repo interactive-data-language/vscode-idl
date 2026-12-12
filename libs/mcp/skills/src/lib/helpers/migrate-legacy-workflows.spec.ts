@@ -23,7 +23,7 @@ describe('MigrateLegacyWorkflows', () => {
   beforeEach(() => {
     root = mkdtempSync(join(tmpdir(), 'migrate-workflows-'));
     from = join(root, 'envi-tool-workflows');
-    to = join(root, 'envi-skills');
+    to = join(root, 'skills');
     mkdirSync(from);
   });
 
@@ -59,7 +59,7 @@ describe('MigrateLegacyWorkflows', () => {
       readFileSync(join(to, 'sarscape-coherence', 'SKILL.md'), 'utf-8'),
       'x',
     );
-    expect(sar.tags).toEqual(['ENVI', 'SAR']);
+    expect(sar.tags).toEqual(['SAR']);
     expect(sar.content).toBe('sar content');
 
     expect(existsSync(from)).toBe(false);
