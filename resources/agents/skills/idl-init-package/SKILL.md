@@ -122,3 +122,26 @@ r .generateTestSummary
 
 end
 ```
+
+## build.pro
+
+A small main-level program at the root of the repository that compiles the code in the workspace.
+
+By default this routine expects a `src` folder with the code and writes out to a `dist` folder.
+
+If you add this, add `dist` to the gitignore file.
+
+```idl
+compile_opt idl2
+
+;+
+; Compile all code and bundle dependencies
+;
+; Creates a folder named `dist` that mirrors this repository
+;
+; Check hover-help for options to control the build.
+;-
+vscode_buildWorkspace, routine_dir()
+
+end
+```
