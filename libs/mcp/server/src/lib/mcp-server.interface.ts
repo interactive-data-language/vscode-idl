@@ -84,6 +84,8 @@ export interface IMCPServerOptions {
   logManager: LogManager;
   /** Port to listen on */
   port?: number;
+  /** Omit auxiliary ENVI details from tool schemas and results. Defaults to true. */
+  slimENVIParameters?: boolean;
   /** Callback when a tool is invoked */
   toolInvokedCallback: MCPToolInvokedCallback<MCPTools>;
 }
