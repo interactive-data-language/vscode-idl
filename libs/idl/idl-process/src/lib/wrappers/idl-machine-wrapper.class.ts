@@ -443,7 +443,7 @@ export class IDLMachineWrapper {
       const newVar = {
         name: variable.name.toLowerCase(),
         type: `${variable.type}`,
-        description: this._decodeString(variable.value).trim(),
+        description: variable.value.trim(),
       };
 
       // fine tune the types that get displayed
@@ -634,25 +634,11 @@ export class IDLMachineWrapper {
   stringifyOutput(params: FromIDLMachineNotificationParams<TOutNotification>) {
     switch (true) {
       case (params.f & 0x002) > 0:
-        return '\n' + this._decodeString(params.s);
+        return '\n' + params.s;
       case (params.f & 0x004) > 0:
-        return this._decodeString(params.s) + '\n';
+        return params.s + '\n';
       default:
-        return this._decodeString(params.s);
+        return params.s;
     }
-  }
-
-  /**
-   * Applies proper text decoding for multi-byte characters
-   */
-  private _decodeString(s: string) {
-    if (s) {
-      try {
-        return Buffer.from(s, 'latin1').toString('utf8');
-      } catch (err) {
-        // do nothing
-      }
-    }
-    return s;
   }
 }

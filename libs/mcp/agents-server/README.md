@@ -35,14 +35,17 @@ changes their permissions.
 
 ## Tool-call log
 
-Every agent chat tool invocation appends one JSON line containing `timestamp` and
-the raw `tool` name. Repeated calls are recorded separately, including built-in,
+Tool-call logging is **off by default**. Set `IDL_AGENT_TOOL_LOG_ENABLED=true`
+before starting the server or worker to enable it. Unset the variable or set
+it to `false` and restart to stop logging. Setting `IDL_AGENT_TOOL_LOG` alone
+does not enable logging.
+
+When enabled, each agent chat tool invocation appends one JSON line containing
+`timestamp` and the raw `tool` name. Repeated calls are recorded separately, including built-in,
 custom, and MCP tools. Calls are recorded when they start, even if they later
 fail. No arguments, results, prompts, or credentials are recorded.
 
-On Windows, the standalone server defaults to
-`%APPDATA%\envi-desktop-agent-dev\tool-calls.jsonl`. If `APPDATA` is unset,
-it uses `~/.idl/agents/tool-calls.jsonl`. To override the location, set
+The standalone server writes to `~/.idl/agents/tool-calls.jsonl` unless you set
 `IDL_AGENT_TOOL_LOG` to an absolute filename before starting the server.
 The desktop launcher supplies `<userData>/tool-calls.jsonl` when it starts a
 worker. Attaching to an already running server does not change its log path.

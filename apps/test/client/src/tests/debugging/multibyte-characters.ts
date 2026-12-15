@@ -13,33 +13,12 @@ const TEST_STRINGS: string[] = [
   '成功',
   '你好，世界！',
   '中文测试',
+  'é',
+  'Ã©',
   '😃',
   '🚀 World',
   '🎉 恭喜发财 💰',
 ];
-
-/**
- * Encodes a JS UTF-8 string into a Latin-1 byte string so that IDL and idl_machine
- * process multi-byte characters (Chinese, emojis, etc.) without corruption.
- */
-export function EncodeJSStringToIDL(str: string): string {
-  return Buffer.from(str, 'utf8').toString('latin1');
-}
-
-export function SanitizeIDLCommand(command: string): string {
-  const normalized = command
-    // 1. Normalize Unicode to NFC (canonical composition)
-    .normalize('NFC')
-    // 2. Strip Byte Order Marks (BOM)
-    .replace(/\uFEFF/g, '')
-    // 3. Normalize line endings
-    .replace(/\r\n/g, '\n');
-
-  // Convert JS UTF-8 string bytes into a Latin-1 string so each byte maps 1:1 to a charCode.
-  // This is the exact inverse of idl-machine-wrapper's output decoder:
-  // Buffer.from(s, 'latin1').toString('utf8')
-  return EncodeJSStringToIDL(normalized);
-}
 
 /**
  * Function that verifies Chinese characters and emojis are properly printed and returned
@@ -62,7 +41,7 @@ export const MultibyteCharacters: RunnerFunction = async (init) => {
     const testStr = TEST_STRINGS[i];
 
     /** Make nice command since VSCode handles that for us */
-    const command = SanitizeIDLCommand(`print, '${testStr}'`);
+    const command = `print, '${testStr}'`;
 
     const res = await init.debug.adapter.evaluate(command, {
       echo: true,
