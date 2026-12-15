@@ -33,6 +33,39 @@ apply: the loader reports excluded tools and fails if a requested group or a
 dependency has no permitted tools. Loading a group neither executes its tools nor
 changes their permissions.
 
+## Tool-call correction
+
+For OpenAI Responses and Ollama Chat Completions over HTTP, the agents server
+can repair a structured tool call before the SDK dispatches it. All calls in
+one streamed response use the same snapshot of that request. There is no
+pre-tool hook, retry turn, or change to the SDK's permission handling.
+
+- Exact tool names win. A unique match ignoring case, camelCase, separators
+  and token order (or the IDL MCP server prefix) can correct a name. A typo
+  match requires a known read-only tool, at most `min(2, floor(length / 4))`
+  edits and a two-edit lead. An exact previously offered but now unavailable
+  name is left to the SDK. Only offered tool names are persisted, under
+  `~/.idl/agents/.copilot/offered-tools`, so this works after resume.
+- Existing local input paths can be restored from explicit user paths or a
+  recognized `glob` / `search-for-files` result in the request history, never
+  from assistant prose, arbitrary tool output, or a disk scan. The server
+  checks the original is missing and the proposed target still exists.
+  Reads can match a unique basename elsewhere in the working directory or a
+  close filename in the same directory; extensions must agree. Execution and
+  debugger inputs permit only deterministic, same-directory spelling fixes.
+- Paths are compared lexically on their owning filesystem without resolving
+  symlinks. New-file destinations, outputs, client-side ENVI paths, and
+  unrecognized arguments pass through unchanged. If history was compacted or
+  the host is unknown, the interceptor does not reconstruct missing evidence.
+  The table limits **corrections**, not which paths a tool may use.
+- At most 256 path rows and 64 paths per result are retained. User inputs
+  take precedence over older tool results. Discarded competitors prevent a
+  false unique match. Corrections identify the source message or tool-call ID
+  in server diagnostics without logging file contents or full arguments.
+
+Native Copilot and WebSocket inference are not intercepted. Incomplete,
+failed, or oversized buffered tool streams are forwarded without repair.
+
 ## Tool-call log
 
 Every agent chat tool invocation appends one JSON line containing `timestamp` and

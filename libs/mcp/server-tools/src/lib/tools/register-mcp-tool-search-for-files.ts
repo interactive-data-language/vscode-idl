@@ -72,6 +72,7 @@ export function RegisterMCPTool_SearchForFiles(server: MCPServer) {
       // return
       return {
         isError: false,
+        structuredContent: { paths: results },
         content: [
           {
             type: 'text',
