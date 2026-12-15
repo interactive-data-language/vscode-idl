@@ -24,7 +24,6 @@ import {
   IDL_MCP_NAME,
   type ISessionCacheEntry,
 } from './copilot-chat-framework.interface';
-import { AgentMessageInterceptor } from './interceptor/agent-message-interceptor.class';
 import { LogCopilotToolCall } from './log-copilot-tool-call';
 import { RegisterMCPTool_LoadToolset } from './mcp-tools/register-mcp-tool-load-toolset';
 import {
@@ -78,15 +77,6 @@ export class CopilotChatFramework {
       // session are exposed to the model. Required for server-based usage.
       // `empty` mode requires an explicit baseDirectory for session persistence.
       mode: 'empty',
-      ...(config.agent.llm.model === 'ollama' ||
-      config.agent.llm.model === 'openai'
-        ? {
-            requestHandler: new AgentMessageInterceptor(
-              join(USER_AGENTS_FOLDER, '.copilot', 'offered-tools'),
-              process.cwd(),
-            ),
-          }
-        : {}),
 
       /**
        * Manually spawn the copilot exe through stdio
