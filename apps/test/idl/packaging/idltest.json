@@ -1,0 +1,8 @@
+{
+  "include": ["*.spec.pro"],
+  "exclude": [],
+  "run": { "isolation": "process", "stopOnFailure": false },
+  "coverage": { "enabled": true, "profile": false },
+  "output": { "level": "normal", "log": "idltest.log" },
+  "debug": false
+}

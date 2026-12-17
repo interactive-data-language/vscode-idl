@@ -1,0 +1,8 @@
+{
+  "name": "MyENVITaskPackage",
+  "version": "1.0.0",
+  "description": "Example package with ENVI tasks",
+  "declarations": {
+    "envi_tasks": ["src/foo.task", "src/bar.task"]
+  }
+}
