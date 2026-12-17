@@ -1,6 +1,8 @@
 ---
 name: envi-modeler-workflow
 description: 'Describes how to design and create an ENVI Modeler workflow file (.model) that automates a chain of ENVI Tasks. Use when a user wants to save a processing pipeline as a reusable, graphical ENVI Modeler workflow.'
+metadata:
+  tags: ENVI
 ---
 
 Your goal is to help a user design and create an ENVI Modeler workflow file (`.model`).
