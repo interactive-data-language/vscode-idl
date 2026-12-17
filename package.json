@@ -256,28 +256,25 @@
     ],
     "chatSkills": [
       {
-        "path": "./resources/agents/skills/envi-batch-processing/SKILL.md"
+        "path": "./resources/agents/skills/core/envi-batch-processing/SKILL.md"
       },
       {
-        "path": "./resources/agents/skills/envi-image-analysis/SKILL.md"
+        "path": "./resources/agents/skills/core/envi-image-analysis/SKILL.md"
       },
       {
-        "path": "./resources/agents/skills/idl-create-2d-plot/SKILL.md"
+        "path": "./resources/agents/skills/core/idl-init-package/SKILL.md"
       },
       {
-        "path": "./resources/agents/skills/idl-init-package/SKILL.md"
+        "path": "./resources/agents/skills/core/idl-run-tests/SKILL.md"
       },
       {
-        "path": "./resources/agents/skills/idl-run-tests/SKILL.md"
+        "path": "./resources/agents/skills/core/idl-test-setup/SKILL.md"
       },
       {
-        "path": "./resources/agents/skills/idl-test-setup/SKILL.md"
+        "path": "./resources/agents/skills/core/idl-write-tests/SKILL.md"
       },
       {
-        "path": "./resources/agents/skills/idl-write-tests/SKILL.md"
-      },
-      {
-        "path": "./resources/agents/skills/save-envi-skill/SKILL.md"
+        "path": "./resources/agents/skills/core/save-envi-skill/SKILL.md"
       }
     ],
     "commands": [

@@ -50,12 +50,12 @@ metadata:
 
 Each folder has a sub-folder per skill with a `SKILL.md`, and tags control when skills are listed.
 
-| Folder                         | Contents                                                                              |
-| ------------------------------ | ------------------------------------------------------------------------------------- |
-| `~/.idl/agents/skills`         | Skills created by users and by `save-skill`, including skills tagged `ENVI` and `SAR` |
-| `resources/agents/skills`      | General skills that ship with the extension, published as VS Code chat skills         |
-| `resources/agents/envi-skills` | Skills tagged `ENVI` and `SAR`, only loaded when ENVI is installed                    |
+| Folder                                                        | Contents                                                                              |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `~/.idl/agents/skills`                                        | Skills created by users and by `save-skill`, including skills tagged `ENVI` and `SAR` |
+| `resources/agents/skills/core`, `resources/agents/skills/idl` | General skills that ship with the extension, published as VS Code chat skills         |
+| `resources/agents/skills/envi`, `resources/agents/skills/sar` | Skills tagged `ENVI` and `SAR`, only loaded when ENVI is installed                    |
 
 Folders are scanned again when listing skills and when a skill is not found, so new skills show up without a restart. Skills that are registered first win when names conflict.
 
-`resources/agents/envi-skills` is the source for the ENVI and SAR skills. It is separate from `resources/agents/skills` so that ENVI skills are not published as VS Code chat skills.
+`resources/agents/skills/envi` and `resources/agents/skills/sar` hold the ENVI and SAR skills. They are not published as VS Code chat skills; only `core` and `idl` are.

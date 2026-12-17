@@ -121,13 +121,19 @@ export function RegisterAllMCPTools(isEnviInstalled: boolean) {
     MCP_SKILL_REGISTRY.loadSkillsFromFolder(USER_SKILLS_FOLDER);
 
     MCP_SKILL_REGISTRY.loadSkillsFromFolder(
-      GetExtensionPath('resources/agents/skills'),
+      GetExtensionPath('resources/agents/skills/core'),
+    );
+    MCP_SKILL_REGISTRY.loadSkillsFromFolder(
+      GetExtensionPath('resources/agents/skills/idl'),
     );
 
     // skills tagged ENVI and SAR are only useful when ENVI is installed
     if (isEnviInstalled) {
       MCP_SKILL_REGISTRY.loadSkillsFromFolder(
-        GetExtensionPath('resources/agents/envi-skills'),
+        GetExtensionPath('resources/agents/skills/envi'),
+      );
+      MCP_SKILL_REGISTRY.loadSkillsFromFolder(
+        GetExtensionPath('resources/agents/skills/sar'),
       );
     }
   } catch (err) {

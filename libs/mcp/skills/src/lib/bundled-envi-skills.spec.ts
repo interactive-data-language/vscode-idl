@@ -7,25 +7,44 @@ import { ParseSkillFrontmatter } from './helpers/parse-skill-frontmatter';
 import { ValidateSkillName } from './helpers/validate-skill-name';
 import { MCPSkillRegistry } from './mcp-skill-registry.class';
 
-/** Bundled ENVI and SAR skills */
-const ENVI_SKILLS_FOLDER = join(
-  __dirname,
-  '../../../../../resources/agents/envi-skills',
-);
+const SKILLS_FOLDER = join(__dirname, '../../../../../resources/agents/skills');
 
-const FOLDERS = existsSync(ENVI_SKILLS_FOLDER)
-  ? readdirSync(ENVI_SKILLS_FOLDER, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory())
-      .map((entry) => entry.name)
-  : [];
+/** Bundled ENVI skills */
+const ENVI_SKILLS_FOLDER = join(SKILLS_FOLDER, 'envi');
+
+/** Bundled SARscape skills */
+const SAR_SKILLS_FOLDER = join(SKILLS_FOLDER, 'sar');
+
+/** Lists skill folders */
+function ListSkills(folder: string) {
+  return existsSync(folder)
+    ? readdirSync(folder, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => entry.name)
+    : [];
+}
+
+/** Skill name and folder for all ENVI and SAR skills */
+const SKILLS: [string, string][] = [
+  ...ListSkills(ENVI_SKILLS_FOLDER).map((name): [string, string] => [
+    name,
+    ENVI_SKILLS_FOLDER,
+  ]),
+  ...ListSkills(SAR_SKILLS_FOLDER).map((name): [string, string] => [
+    name,
+    SAR_SKILLS_FOLDER,
+  ]),
+];
+
+const FOLDERS = SKILLS.map(([name]) => name);
 
 describe('Bundled core skills', () => {
-  const folder = join(__dirname, '../../../../../resources/agents/skills');
-  const names = readdirSync(folder, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name);
+  const folders = ['core', 'idl'].map((name) => join(SKILLS_FOLDER, name));
+  const cases = folders.flatMap((folder) =>
+    ListSkills(folder).map((name): [string, string] => [name, folder]),
+  );
 
-  it.each(names)('"%s" has no specification warnings', (name) => {
+  it.each(cases)('"%s" has no specification warnings', (name, folder) => {
     const raw = readFileSync(join(folder, name, 'SKILL.md'), 'utf-8');
     expect(GetSkillSpecWarnings(raw, name)).toEqual([]);
   });
@@ -36,36 +55,40 @@ describe('Bundled ENVI skills', () => {
     expect(FOLDERS.length).toBeGreaterThan(0);
   });
 
-  it.each(FOLDERS)('"%s" follows the agentskills.io specification', (name) => {
-    const file = join(ENVI_SKILLS_FOLDER, name, 'SKILL.md');
-    expect(existsSync(file)).toBe(true);
+  it.each(SKILLS)(
+    '"%s" follows the agentskills.io specification',
+    (name, folder) => {
+      const file = join(folder, name, 'SKILL.md');
+      expect(existsSync(file)).toBe(true);
 
-    const raw = readFileSync(file, 'utf-8');
-    const parsed = ParseSkillFrontmatter(raw, '');
+      const raw = readFileSync(file, 'utf-8');
+      const parsed = ParseSkillFrontmatter(raw, '');
 
-    // folder and name match, name is valid
-    expect(parsed.name).toEqual(name);
-    expect(ValidateSkillName(parsed.name)).toBeUndefined();
+      // folder and name match, name is valid
+      expect(parsed.name).toEqual(name);
+      expect(ValidateSkillName(parsed.name)).toBeUndefined();
 
-    // description and content
-    expect(parsed.description.length).toBeGreaterThan(0);
-    expect(parsed.description.length).toBeLessThanOrEqual(1024);
-    expect(parsed.content.trim().length).toBeGreaterThan(0);
+      // description and content
+      expect(parsed.description.length).toBeGreaterThan(0);
+      expect(parsed.description.length).toBeLessThanOrEqual(1024);
+      expect(parsed.content.trim().length).toBeGreaterThan(0);
 
-    // tags are in metadata as a string
-    const frontmatter = YAML.parse(
-      /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(raw)?.[1] ?? '',
-    );
-    expect(typeof frontmatter.metadata.tags).toBe('string');
-    expect(frontmatter.tags).toBeUndefined();
+      // tags are in metadata as a string
+      const frontmatter = YAML.parse(
+        /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(raw)?.[1] ?? '',
+      );
+      expect(typeof frontmatter.metadata.tags).toBe('string');
+      expect(frontmatter.tags).toBeUndefined();
 
-    // no warnings when we load the skill
-    expect(GetSkillSpecWarnings(raw, name)).toEqual([]);
-  });
+      // no warnings when we load the skill
+      expect(GetSkillSpecWarnings(raw, name)).toEqual([]);
+    },
+  );
 
   it('lists ENVI and SAR skills by tag only, and never together', async () => {
     const registry = new MCPSkillRegistry({ hiddenTags: ['ENVI', 'SAR'] });
     registry.loadSkillsFromFolder(ENVI_SKILLS_FOLDER);
+    registry.loadSkillsFromFolder(SAR_SKILLS_FOLDER);
 
     const sarFolders = FOLDERS.filter((name) => name.startsWith('sarscape-'));
     const enviFolders = FOLDERS.filter((name) => !name.startsWith('sarscape-'));
@@ -79,9 +102,9 @@ describe('Bundled ENVI skills', () => {
     );
   });
 
-  it.each(FOLDERS)('"%s" has the right tags', (name) => {
+  it.each(SKILLS)('"%s" has the right tags', (name, folder) => {
     const parsed = ParseSkillFrontmatter(
-      readFileSync(join(ENVI_SKILLS_FOLDER, name, 'SKILL.md'), 'utf-8'),
+      readFileSync(join(folder, name, 'SKILL.md'), 'utf-8'),
       '',
     );
 

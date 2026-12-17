@@ -1,6 +1,8 @@
 ---
 name: idl-create-2d-plot
 description: 'Guide for IDL routines to use when creating 2D plots'
+metadata:
+  tags: IDL
 ---
 
 # IDL 2D Plotting Best Practices
