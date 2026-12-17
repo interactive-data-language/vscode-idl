@@ -6,9 +6,12 @@
 ;     Package metadata
 ;   config: in, required, List<String>
 ;     Skill folders, relative to the package directory
+;   tags: bidirectional, optional, List<String>
+;     Package tags. When a skill has an `ENVI` or `SAR` tag, the `ENVI Skill`
+;     or `SAR Skill` tag is added.
 ;
 ;-
-pro vscode_createManifest_manageSkills, dir, metadata, config
+pro vscode_createManifest_manageSkills, dir, metadata, config, tags
   compile_opt idl2, hidden
   on_error, 2
 
@@ -36,6 +39,13 @@ pro vscode_createManifest_manageSkills, dir, metadata, config
     folderName = file_basename(folder)
     if ~strcmp(id, folderName) then $
       message, `Skill folder "${folderName}" does not match the skill ID "${id}": ${skillFile}`
+
+    ; flag ENVI and SAR skills from their comma-separated tags
+    if isa(tags, 'list') && frontmatter.hasKey('tags') then begin
+      skillTags = strlowcase(strtrim(strsplit(frontmatter['tags'], ',', /extract), 2))
+      if (where(skillTags eq 'envi', /null) ne !null) then vscode_createManifest_addTag, tags, 'ENVI Skill'
+      if (where(skillTags eq 'sar', /null) ne !null) then vscode_createManifest_addTag, tags, 'SAR Skill'
+    endif
 
     skillMeta[id] = strjoin(vscode_createManifest_readFile(skillFile), `\n`)
   endforeach

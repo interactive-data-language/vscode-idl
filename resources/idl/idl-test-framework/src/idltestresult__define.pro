@@ -77,6 +77,7 @@ end
 ;-
 pro IDLTestResult__define
   compile_opt idl2, hidden
+  ; idl-disable-next-line unused-var
   struct = {IDLTestResult, $
     inherits IDLTestBase, $
     file: '', $

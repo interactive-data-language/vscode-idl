@@ -52,6 +52,7 @@ pro IDLTestExpectation::toFindInArray, compare, $
   endif
 
   ; check for value
+  ; idl-disable-next-line unused-var
   idx = where(self.value[0] eq compare, countMatch)
 
   ; process exception

@@ -72,7 +72,7 @@ pro vscode_createManifest, packageDir, debug = debug, $
         ; Check for skills
         ;-
         strcmp(key, 'agent_skills', /fold_case): begin
-          vscode_createManifest_manageSkills, dir, metadata, value
+          vscode_createManifest_manageSkills, dir, metadata, value, manifest['tags']
           vscode_createManifest_addTag, manifest['tags'], 'Agent Skill'
         end
 

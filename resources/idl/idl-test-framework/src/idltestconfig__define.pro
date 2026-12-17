@@ -86,6 +86,7 @@ end
 ;-
 pro IDLTestConfig::_CheckKeys, section, allowed, path
   compile_opt idl2, hidden
+  ; idl-disable-next-line unused-var
   foreach value, section, key do begin
     if (where(key eq allowed, /null) eq !null) then begin
       self._fail, (path eq '' ? '' : path + '.') + key, 'is not a known option. Valid options: ' + strjoin(allowed, ', ')
@@ -235,7 +236,7 @@ pro IDLTestConfig::_Load
     catch, err
     if (err ne 0) then begin
       catch, /cancel
-      message, 'Invalid configuration file ' + self.file + ': ' + !error_state.MSG, level = -1
+      message, 'Invalid configuration file ' + self.file + ': ' + !error_state.msg, level = -1
     endif
     data = json_parse(strjoin(idltest_read_file(self.file), string(10b)))
     catch, /cancel
@@ -439,6 +440,7 @@ end
 ;-
 pro IDLTestConfig__define
   compile_opt idl2, hidden
+  ; idl-disable-next-line unused-var
   struct = {IDLTestConfig, $
     inherits IDL_Object, $
     file: '', $

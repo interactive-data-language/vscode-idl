@@ -12,7 +12,7 @@
 ; :Returns: IDL_IDLBridge
 ;
 ;-
-function idltestbase::_GetBridgeProcess
+function IDLTestBase::_GetBridgeProcess
   compile_opt idl2, hidden
   if ~self.debug then on_error, 2
 
@@ -38,8 +38,8 @@ function idltestbase::_GetBridgeProcess
   state = self._getBridgeErrorState(obd)
 
   ; alert user if there was an error
-  if keyword_set(state.MSG) then begin
-    print, state.MSG, /implied_print
+  if keyword_set(state.msg) then begin
+    print, state.msg, /implied_print
     message, 'Error while creating child process. See above for more details', level = -1
   endif
 
@@ -68,7 +68,7 @@ end
 ;     `help, /LAST_MESSAGE` from the child process.
 ;
 ;-
-function idltestbase::_GetBridgeErrorState, bridge, last_message = last_message
+function IDLTestBase::_GetBridgeErrorState, bridge, last_message = last_message
   compile_opt idl2, hidden
   if ~self.debug then on_error, 2
 
@@ -112,7 +112,7 @@ end
 ;     suite.
 ;
 ;-
-pro idltestbase::_GetCodeCoverage, update = update, only_update_stats = only_update_stats
+pro IDLTestBase::_GetCodeCoverage, update = update, only_update_stats = only_update_stats
   compile_opt idl2, hidden
   if ~self.debug then on_error, 2
 
@@ -153,7 +153,7 @@ pro idltestbase::_GetCodeCoverage, update = update, only_update_stats = only_upd
               remove = list()
 
               ; process each line we have covered
-              foreach line, exec, idx do begin
+              foreach line, exec do begin
                 ; check if we already have our line (should always be true
                 rIdx = coverageInfo['not-executed'].where(line)
                 if (rIdx ne !null) then remove.add, rIdx
@@ -226,7 +226,7 @@ end
 ;     Set this keyword to skip updating the code coverage.
 ;
 ;-
-function idltestbase::_GetTestAnalysis, dir, no_update = no_update, no_profiler = no_profiler
+function IDLTestBase::_GetTestAnalysis, dir, no_update = no_update, no_profiler = no_profiler
   compile_opt idl2, hidden
   if ~self.debug then on_error, 2
 
@@ -246,7 +246,7 @@ function idltestbase::_GetTestAnalysis, dir, no_update = no_update, no_profiler 
     ; separate file, but the same as where the test comes from.
     if (dat ne !null) then begin
       ; get the names of our routines that have been profiles
-      names = strlowcase(dat.NAME)
+      names = strlowcase(dat.name)
 
       ; associate profile data with our coverage data
       ; check if we have anything to check for coverage
@@ -274,11 +274,11 @@ function idltestbase::_GetTestAnalysis, dir, no_update = no_update, no_profiler 
             info = dat[idxMatch[0]]
 
             ; save our stats!
-            coverageInfo['hits'] = info.COUNT
-            coverageInfo['time'] = info.ONLY_TIME
-            coverageInfo['time/hit'] = (info.COUNT gt 0) ? info.ONLY_TIME / info.COUNT : 0d
-            coverageInfo['time+sub'] = info.TIME
-            coverageInfo['time+sub/hit'] = (info.COUNT gt 0) ? info.TIME / info.COUNT : 0d
+            coverageInfo['hits'] = info.count
+            coverageInfo['time'] = info.only_time
+            coverageInfo['time/hit'] = (info.count gt 0) ? info.only_time / info.count : 0d
+            coverageInfo['time+sub'] = info.time
+            coverageInfo['time+sub/hit'] = (info.count gt 0) ? info.time / info.count : 0d
           endforeach
         endforeach
       endif
@@ -459,7 +459,7 @@ end
 ;     Specify the indentation to add before each line.
 ;
 ;-
-function idltestbase::_CodeSnippet, file, line, indent
+function IDLTestBase::_CodeSnippet, file, line, indent
   compile_opt idl2, hidden
   if ~self.debug then on_error, 2
 
@@ -509,7 +509,7 @@ end
 ;     Indentation to add before each line.
 ;
 ;-
-function idltestbase::_LocationLines, file, line, indent
+function IDLTestBase::_LocationLines, file, line, indent
   compile_opt idl2, hidden
   if ~self.debug then on_error, 2
 
@@ -527,7 +527,7 @@ end
 ;   Cleanup method.
 ;
 ;-
-pro idltestbase::Cleanup
+pro IDLTestBase::Cleanup
   compile_opt idl2, hidden
 end
 
@@ -542,7 +542,7 @@ end
 ;     Any property in the object definition.
 ;
 ;-
-pro idltestbase::GetProperty, _ref_extra = extra
+pro IDLTestBase::GetProperty, _ref_extra = extra
   compile_opt idl2, hidden
   if ~self.debug then on_error, 2
 
@@ -586,7 +586,7 @@ end
 ;     Any property in the object definition.
 ;
 ;-
-pro idltestbase::SetProperty, _ref_extra = extra
+pro IDLTestBase::SetProperty, _ref_extra = extra
   compile_opt idl2, hidden
   on_error, 2
 
@@ -623,7 +623,7 @@ end
 ;     New value for the property.
 ;
 ;-
-pro idltestbase::_SetProperty, property, prop_idx, new_value
+pro IDLTestBase::_SetProperty, property, prop_idx, new_value
   compile_opt idl2, hidden
   if isa(new_value, /null) then begin
     old_value = self.(3 + prop_idx)
@@ -650,11 +650,12 @@ end
 ; :Arguments:
 ;   varname: in, required, String
 ;     Name of the variable being printed.
-;
 ;-
-function idltestbase::_OverloadImpliedPrint, varname
+function IDLTestBase::_OverloadImpliedPrint, $
+  ; idl-disable-next-line unused-var
+  varname
   compile_opt idl2, hidden
-  return, self.idlTestbase::_overloadPrint()
+  return, self.idlTestBase::_overloadPrint()
 end
 
 ;+
@@ -667,7 +668,7 @@ end
 ; :Returns: String
 ;
 ;-
-function idltestbase::_OverloadPrint
+function IDLTestBase::_OverloadPrint
   compile_opt idl2, hidden
   tags = tag_names(self)
   sorted = sort(tags[3 : *])
@@ -688,7 +689,8 @@ function idltestbase::_OverloadPrint
     split = strsplit(o, /extract)
     type = split[1]
     add = ''
-    for j = 0, maxlen - strlen(tags[i]) do add += ' '
+    nAdd = maxlen - strlen(tags[i])
+    if nAdd gt 0 then add = strjoin(replicate(' ', nAdd))
     output.add, string(9b) + strupcase(tags[i]) + add + type
 
     case 1 of
@@ -755,7 +757,7 @@ end
 ;     Set if the message is a warning.
 ;
 ;-
-pro idltestbase::_print, msg, $
+pro IDLTestBase::_print, msg, $
   clear_log = clear_log, $
   console_only = console_only, $
   detail = detail, $
@@ -822,8 +824,9 @@ end
 ;     Non-zero to also print verbose messages.
 ;
 ;-
-pro idltestbase__define
+pro IDLTestBase__define
   compile_opt idl2, hidden
+  ; idl-disable-next-line unused-var
   struct = {IDLTestBase, $
     inherits IDL_Object, $
     quiet: 0, $

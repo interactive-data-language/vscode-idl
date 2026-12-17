@@ -229,7 +229,7 @@ function IDLTestRunner::Init, dir, $
 
   ; get the traceback for where we were called from
   trace = scope_traceback(/structure)
-  sourcefile = trace[-2].FILENAME
+  sourcefile = trace[-2].filename
   sourcedir = file_dirname(sourcefile)
 
   ; init defaults
@@ -310,7 +310,7 @@ function IDLTestRunner::Init, dir, $
 
   ; set property for where the task engine is
   ; check if windows or not
-  if (!version.OS eq 'Win32') then begin
+  if (!version.os eq 'Win32') then begin
     self.taskEngine = !dir + path_sep() + 'bin' + path_sep() + 'bin.' + !version.arch + path_sep() + 'idltaskengine.bat'
   endif else begin
     self.taskEngine = !dir + path_sep() + 'bin' + path_sep() + 'idltaskengine'
@@ -340,7 +340,7 @@ pro IDLTestRunner::_JoinCoverage, coverageList
   if ~self.debug then on_error, 2
 
   ; process all of our data!
-  foreach coverage, coverageList, idx do begin
+  foreach coverage, coverageList do begin
     ; process our test coverage!
     foreach routineHash, coverage, file do begin
       ; check if we have coverage already
@@ -362,7 +362,7 @@ pro IDLTestRunner::_JoinCoverage, coverageList
           remove = list()
 
           ; process each line we have covered
-          foreach line, coverageInfo['executed'], lIdx do begin
+          foreach line, coverageInfo['executed'] do begin
             ; check if our line is in the not-executed list
             rIdx = reference['not-executed'].where(line)
             if (rIdx ne !null) then remove.add, rIdx
@@ -776,8 +776,8 @@ pro IDLTestRunner::_ExecuteFile, file, obd, result, no_restart = no_restart
 
   ; alert user if there was an error compiling
   state = self._getBridgeErrorState(obd)
-  if keyword_set(state.MSG) then begin
-    message, 'Error while compiling file: ' + state.MSG, /noname
+  if keyword_set(state.msg) then begin
+    message, 'Error while compiling file: ' + state.msg, /noname
   endif
 
   ; compile again - something weird happens when we get error state from the child process
@@ -1114,7 +1114,7 @@ pro IDLTestRunner::_ValidateTestFiles
       state = self._getBridgeErrorState(obd)
 
       ; alert user if there was an error
-      if keyword_set(state.MSG) then begin
+      if keyword_set(state.msg) then begin
         print, state, /implied_print
         message, 'Error while compiling file. See above for more details. File:' + $
           string(10b) + file, level = -1
@@ -1131,19 +1131,17 @@ pro IDLTestRunner::_ValidateTestFiles
       allRoutines = json_parse(obd.getVar('info'))
 
       ; process our data
-      foreach routineInfo, allRoutines, type do begin
-        ; check if we are a function or procedure
-        add = type eq 'procedures' ? '' : '()'
-
+      foreach routineInfo, allRoutines do begin
         ; check if we have content
         if (total(routineInfo eq '') eq n_elements(routineInfo)) then continue
 
         ; check which routines we need to get code coverage for
-        foreach routine, routineInfo, idx do begin
+        foreach routine, routineInfo do begin
           ; skip main level program
           if (routine['NAME'] eq '$MAIN$') then continue
 
           ; check if we have a routine in one of our files
+          ; idl-disable-next-line unused-var
           idxMatch = where(routine['PATH'] eq filenames, countMatch)
           if (countMatch gt 0) then begin
             ; check if we have a key already
@@ -1200,6 +1198,7 @@ end
 ;-
 pro IDLTestRunner__define
   compile_opt idl2, hidden
+  ; idl-disable-next-line unused-var
   struct = {IDLTestRunner, $
     inherits IDLTestBase, $
     taskEngine: '', $ ; where is the task engine located

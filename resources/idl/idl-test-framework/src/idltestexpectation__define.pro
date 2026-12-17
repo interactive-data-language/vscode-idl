@@ -153,15 +153,12 @@ end
 ; :Returns: List<String>
 ;
 ; :Keywords:
-;   fancy: in, optional, Boolean
-;     Set this to generate fancy output for the log file or
-;     IDL Console in the workbench.
 ;   nfailed: out, optional, Number
 ;     Contains the number of tests that failed in our
 ;     children.
 ;
 ;-
-function IDLTestExpectation::_generateSummary, fancy = fancy, nfailed = nfailed
+function IDLTestExpectation::_generateSummary, nfailed = nfailed
   compile_opt idl2, hidden
   if ~self.debug then on_error, 2
 
@@ -173,7 +170,7 @@ function IDLTestExpectation::_generateSummary, fancy = fancy, nfailed = nfailed
 
   ; process each child and get our strings
   foreach msg, self.messages, mIdx do begin
-    strings.add, self.parent_test.parent_suite.framework._generateFancyString(msg, self.flags[mIdx], fancy = fancy)
+    strings.add, self.parent_test.parent_suite.framework._generateFancyString(msg, self.flags[mIdx])
     if ~self.flags[mIdx] then nfailed++
   endforeach
 
@@ -838,6 +835,7 @@ pro IDLTestExpectation::_runRoutine, arg1, arg2, arg3, arg4, arg5, arg6, arg7, a
       message, 'Expectation value set, but is not an object, required to evaluate method!', level = -2
     endif
   endif else begin
+    ; idl-disable-next-line unused-var
     routine = self.value[0]
     idltest_validate, hash('routine', ['string', 'required'])
   endelse
@@ -869,14 +867,12 @@ pro IDLTestExpectation::_runRoutine, arg1, arg2, arg3, arg4, arg5, arg6, arg7, a
     ; check for procedure methods
     idxPro = where(strpos(o, 'known procedure methods:') ne -1, countPro)
     if (countPro gt 0) then begin
-      pros = o[idxPro[0] + 1 : -1]
       o = o[0 : idxPro[0] - 1]
     endif
 
     ; check for function methods
     idxFunc = where(strpos(o, 'known function methods:') ne -1, countFunc)
     if (countFunc gt 0) then begin
-      funcs = o[idxFunc[0] + 1 : -1]
       o = o[0 : idxFunc[0] - 1]
     endif
 
@@ -910,6 +906,7 @@ pro IDLTestExpectation::_runRoutine, arg1, arg2, arg3, arg4, arg5, arg6, arg7, a
 
       ; get all routines to check
       routines = strlowcase(routine_info(functions = ~keyword_set(_procedure), /system))
+      ; idl-disable-next-line unused-var
       idxRoutine = where(routines eq self.value[0], countRoutine)
       if (countRoutine eq 0) then begin
         message, 'Attempt to call undefined ' + (keyword_set(_procedure) ? 'procedure: ' : 'function: ') + self.value[0], level = -2
@@ -919,7 +916,7 @@ pro IDLTestExpectation::_runRoutine, arg1, arg2, arg3, arg4, arg5, arg6, arg7, a
       isSystem = !true
 
       ; make fake info
-      info = {NUM_KW_ARGS: n_elements(_extra)}
+      info = {num_kw_args: n_elements(_extra)}
     endif else begin
       ; check if we are user provided
       path = routine_filepath(self.value[0], is_function = ~keyword_set(_procedure))
@@ -936,22 +933,22 @@ pro IDLTestExpectation::_runRoutine, arg1, arg2, arg3, arg4, arg5, arg6, arg7, a
   ; verify args/keywords if needed
   if ~keyword_set(isSystem) then begin
     ; check the arguments to make sure we can run this
-    if (_nparams gt info.NUM_ARGS) then begin
+    if (_nparams gt info.num_args) then begin
       message, 'Number of arguments specified exceeds the maximum number of allowed arguments!', level = -2
     endif
 
     ; validate keywords
-    if (info.NUM_KW_ARGS gt 0) then begin
+    if (info.num_kw_args gt 0) then begin
       ; check if we have ref extra which means "unlimited"
-      if (where(info.KW_ARGS eq '_REF_EXTRA', /null) eq !null) then begin
-        if (n_elements(_extra) gt info.NUM_KW_ARGS) then begin
+      if (where(info.kw_args eq '_REF_EXTRA', /null) eq !null) then begin
+        if (n_elements(_extra) gt info.num_kw_args) then begin
           message, 'Number of keywords specified is greater than the number of allowed keywords!', level = -2
         endif
 
         ; validate that each keyword can be called if we passed any in
         if (n_elements(_extra) gt 0) then begin
           foreach _keyword, _extra do begin
-            if (where(_keyword eq info.KW_ARGS, /null) eq !null) then begin
+            if (where(_keyword eq info.kw_args, /null) eq !null) then begin
               message, 'Keyword "' + _keyword + '" not allowed in call to "' + $
                 ((size(self.value[0], /type) eq 11) ? typename(self.value[0]) + '::' + strupcase(_method) : self.value[0]) + '"', $
                 level = -2
@@ -974,7 +971,7 @@ pro IDLTestExpectation::_runRoutine, arg1, arg2, arg3, arg4, arg5, arg6, arg7, a
       catch, /cancel
 
       ; make sure we stop journaling
-      if (n_elements(journalFile) gt 0) then void = self._journalStop(journalFile)
+      if (n_elements(journalFile) gt 0) then !null = self._journalStop(journalFile)
 
       ; grab the message before it is reset
       errorMessage = !error_state.msg
@@ -1018,7 +1015,7 @@ pro IDLTestExpectation::_runRoutine, arg1, arg2, arg3, arg4, arg5, arg6, arg7, a
   if (n_elements(_print_contains) gt 0) then journalFile = self._journalStart()
 
   ; check if we have keywords or not
-  if (info.NUM_KW_ARGS gt 0) then begin
+  if (info.num_kw_args gt 0) then begin
     ; procedure with keywords
     if keyword_set(_procedure) then begin
       if keyword_set(_method) then begin
@@ -1312,7 +1309,7 @@ pro IDLTestExpectation::_setCallLine
   trace = scope_traceback(/structure)
 
   ; update our property
-  self.latestLine = trace[-3].LINE
+  self.latestLine = trace[-3].line
 end
 
 ;+
@@ -1397,6 +1394,7 @@ end
 ;-
 pro idltestexpectation__define
   compile_opt idl2, hidden
+  ; idl-disable-next-line unused-var
   struct = {IDLTestExpectation, $
     inherits IDLTestBase, $
     is_not: 0l, $ ; flag if we have a not operator when evaluating tests

@@ -58,9 +58,6 @@ end
 ; :Returns: List<String>
 ;
 ; :Keywords:
-;   fancy: in, optional, Boolean
-;     Set this to generate fancy output for the log file or
-;     IDL Console in the workbench.
 ;   nfailed: out, optional, Number
 ;     Contains the number of tests that failed in our
 ;     children.
@@ -69,14 +66,14 @@ end
 ;     children.
 ;
 ;-
-function IDLTestSuite::_generateSummary, fancy = fancy, ntests = nTests, nfailed = nFailed
+function IDLTestSuite::_generateSummary, ntests = nTests, nfailed = nFailed
   compile_opt idl2, hidden
   if ~self.debug then on_error, 2
 
   ; init list to hold our strings
   strings = list()
   strings.add, ''
-  strings.add, self.framework._generateFancyString(self.description, self.passed, fancy = fancy)
+  strings.add, self.framework._generateFancyString(self.description, self.passed)
 
   ; count the number of tests
   nTests = 0
@@ -85,7 +82,7 @@ function IDLTestSuite::_generateSummary, fancy = fancy, ntests = nTests, nfailed
   ; process each child and get our strings
   foreach child, self.children, idx do begin
     if (idx gt 0) then strings.add, ''
-    strings.add, child._generateSummary(fancy = fancy, ntests = nTestsChild, nfailed = nFailedChild), /extract
+    strings.add, child._generateSummary(ntests = nTestsChild, nfailed = nFailedChild), /extract
     nTests += nTestsChild
     nFailed += nFailedChild
   endforeach
@@ -118,6 +115,7 @@ function IDLTestSuite::_getIndentation, is_test = is_test, is_expectation = is_e
   ; build our output string
   str = ''
   if (self.nLevels gt 0) then begin
+    ; idl-disable-next-line unused-var
     for i = 0, (self.nLevels + 1) - 1 do str += '  '
   endif
 
@@ -361,6 +359,7 @@ end
 ;-
 pro IDLTestSuite__define
   compile_opt idl2, hidden
+  ; idl-disable-next-line unused-var
   struct = {IDLTestSuite, $
     inherits IDLTestBase, $
     is_workbench: 0l, $ ; are we in the workbench
