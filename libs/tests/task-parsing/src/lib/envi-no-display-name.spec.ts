@@ -17,7 +17,9 @@ describe(`[auto generated] Correctly parse task without display_name`, () => {
     // load our task
     const task = await LoadTask(filepath);
 
-    // define expected local variables
+    const actual = TaskToGlobalToken(task);
+
+    // define expected global tokens
     const expected: IGlobalsToTrack = {
       function: {
         type: 'f',
@@ -91,6 +93,6 @@ describe(`[auto generated] Correctly parse task without display_name`, () => {
     };
 
     // verify results
-    expect(expected).toEqual(TaskToGlobalToken(task));
+    expect(actual).toEqual(expected);
   });
 });
