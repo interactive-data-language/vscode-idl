@@ -22,7 +22,7 @@ source2 = file_search(strjoin([repoDir, 'resources', 'idl', 'idl-test-framework'
 ; validate source
 if (nSource1 eq 0 || nSource2 eq 0) then message, 'Unable to find test files'
 
-r = IDLTestRunner(thisDir, test_source = [source1, source2], /debug)
+r = IDLTestRunner(thisDir, test_source = [source1, source2])
 status = r.runTests()
 r.generateTestSummary
 end

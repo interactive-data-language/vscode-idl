@@ -30,7 +30,7 @@ end
 
 compile_opt idl2, hidden
 
-f = IDLTestFramework(/debug)
+f = IDLTestFramework()
 
   suite = f.suite('toBeSameObject')
 
