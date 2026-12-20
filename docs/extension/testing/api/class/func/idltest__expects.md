@@ -11,7 +11,7 @@ Member of [IDLTest](/testing/api/class/idltest.md)
 
 ```idl:no-line-numbers
 ;+
-; :Returns: IDLTestExpectation
+; :Returns: idltestexpectation
 ;-
 result = IDLTest.expects(value)
 ```

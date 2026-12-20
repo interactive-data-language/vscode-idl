@@ -118,6 +118,7 @@ function IDLTestRunner::_GetTestSummary
       ; a file that errored (e.g. crashed before running tests) reports 0 failed tests, so show its status
       status = 'PASSED'
       if self.results.hasKey(file) then begin
+        if (self.results[file].status eq 'skipped') then status = 'SKIPPED'
         if ~self.results[file].passed then status = (self.results[file].status eq 'error') ? '%ERROR%' : '%FAILED%'
       endif
 
@@ -279,6 +280,7 @@ function IDLTestRunner::Init, dir, $
   if keyword_set(test_source) then begin
     idltest_validate, hash('test_source', ['required', 'string', 'array'])
     ; make sure that every file exists
+    ; idl-disable-next-line unused-var
     idxBad = where(~file_test(test_source), countBad)
     if (countBad gt 0) then begin
       message, 'SOURCE_FILES specified, but some are not valid files on disk', level = -1
@@ -508,12 +510,16 @@ function IDLTestRunner::RunTests, no_restart = no_restart, filter = filter
   nFilesRun = self.results.count()
   nFilesBad = 0l
   nFilesErr = 0l
+  nSkipped = 0l
   foreach item, self.results do begin
+    if (item.status eq 'skipped') then nSkipped++
     if ~item.passed then nFilesBad++
     if (item.status eq 'error') then nFilesErr++
   endforeach
   fileCounts = strtrim(nFilesRun, 2) + ' total'
-  if (nFilesRun - nFilesBad gt 0) then fileCounts = strtrim(nFilesRun - nFilesBad, 2) + ' passed, ' + fileCounts
+  nPassed = nFilesRun - nFilesBad - nSkipped
+  if (nPassed gt 0) then fileCounts = strtrim(nPassed, 2) + ' passed, ' + fileCounts
+  if (nSkipped gt 0) then fileCounts = strtrim(nSkipped, 2) + ' skipped, ' + fileCounts
   if (nFilesErr gt 0) then fileCounts = strtrim(nFilesErr, 2) + ' errored, ' + fileCounts
   if (nFilesBad - nFilesErr gt 0) then fileCounts = strtrim(nFilesBad - nFilesErr, 2) + ' failed, ' + fileCounts
 
@@ -610,6 +616,11 @@ pro IDLTestRunner::_PrintFileResult, result, index, total
   position = strtrim(index, 2) + ' of ' + strtrim(total, 2)
   display = ' (' + self._displayPath(result.file) + ')'
 
+  if (result.status eq 'skipped') then begin
+    self._print, '  ' + result.message + display
+    return
+  endif
+
   if (result.status eq 'passed') then begin
     self._print, '  Processed file ' + position + ' in ' + string(result.duration, format = '(F0.1)') + ' s' + display
     return
@@ -661,6 +672,7 @@ function IDLTestRunner::RunFile, file
   self._record, result
 
   self._print, '  ' + file_basename(file) + ': ' + result.status
+  if (result.status eq 'skipped') then self._print, '    ' + result.message
   if (result.status eq 'error') then self._print, '    ' + result.message, /warning
   return, result
 end
@@ -804,6 +816,13 @@ pro IDLTestRunner::_ExecuteFile, file, obd, result, no_restart = no_restart
     catch, /cancel
     msg = !error_state.msg
     if ~self._isIgnorableError(msg) then begin
+      obd.execute, 'idltest_skip = idltestregistry("skipReason")'
+      reason = obd.getVar('idltest_skip')
+      if (reason ne '') then begin
+        result.setProperty, status = 'skipped', message = reason
+        self._closeBridge, obd
+        return
+      endif
       result.setProperty, location = self._errorLocation(obd)
       msg = msg.replace('IDL_IDLBRIDGE Error: ', '')
       self._summarizeFailedRun, obd, msg
@@ -1051,6 +1070,7 @@ pro IDLTestRunner::WriteReport, file, format = format
     'junit': begin
       nFailures = 0l
       nErrors = 0l
+      nSkipped = 0l
       time = 0d
       cases = list()
       foreach result, results do begin
@@ -1058,6 +1078,10 @@ pro IDLTestRunner::WriteReport, file, format = format
         name = idltest_xml_escape(self._relativePath(result.file))
         body = ''
         case result.status of
+          'skipped': begin
+            nSkipped++
+            body = '      <skipped message="' + idltest_xml_escape(result.message) + '"/>'
+          end
           'failed': begin
             nFailures++
             body = '      <failure message="' + strtrim(result.nFailed, 2) + ' of ' + strtrim(result.nTests, 2) + ' tests failed"/>'
@@ -1074,6 +1098,7 @@ pro IDLTestRunner::WriteReport, file, format = format
 
       counts = 'tests="' + strtrim(n_elements(results), 2) + '" failures="' + strtrim(nFailures, 2) + $
         '" errors="' + strtrim(nErrors, 2) + '" time="' + strtrim(time, 2) + '"'
+      if (nSkipped gt 0) then counts += ' skipped="' + strtrim(nSkipped, 2) + '"'
       strings = ['<?xml version="1.0" encoding="UTF-8"?>', $
         '<testsuites ' + counts + '>', $
         '  <testsuite name="IDLTestRunner" ' + counts + '>', $

@@ -40,7 +40,7 @@ Test description.
 
 ### expectations {#prop-expectations}
 
-<Badge type="warning" text="type=List<IDLTestExpectation>" />
+<Badge type="warning" text="type=List<idltestexpectation>" />
 
 Expectations that belong to this test.
 
@@ -80,7 +80,7 @@ File that results are logged to.
 
 ### parent\_suite {#prop-parent-suite}
 
-<Badge type="warning" text="type=IDLTestSuite" />
+<Badge type="warning" text="type=idltestsuite" />
 
 Parent suite.
 

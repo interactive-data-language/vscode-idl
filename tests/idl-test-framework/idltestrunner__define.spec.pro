@@ -97,6 +97,37 @@ f = IDLTestFramework()
         (it.expects(sourceError)).toContainString, 'some are not valid files on disk'
       endforeach
 
+    it = suite.test('skips matching OS filters before setup and runs other architectures')
+      tmpDir = filepath('idltest_filter_' + strtrim(long64(systime(/seconds) * 1000), 2), /tmp)
+      file_mkdir, tmpDir
+      osFile = tmpDir + path_sep() + 'os.spec.pro'
+      pairFile = tmpDir + path_sep() + 'pair.spec.pro'
+      runFile = tmpDir + path_sep() + 'run.spec.pro'
+      stopIfRun = ['message, "should not run setup"', 'end']
+      idltest_write_file, osFile, ['compile_opt idl2', 'f = IDLTestFramework(os_filter = !version.os)', stopIfRun]
+      idltest_write_file, pairFile, ['compile_opt idl2', $
+        'f = IDLTestFramework(os_filter = ["other", strupcase(!version.os + ":" + !version.arch)])', stopIfRun]
+      idltest_write_file, runFile, ['compile_opt idl2', $
+        'f = IDLTestFramework(os_filter = [!version.os + ":other", "other:" + !version.arch])', $
+        's = f.suite("suite")', 't = s.test("runs")', '(t.expects(1)).toEqual, 1', 'end']
+
+      r = IDLTestRunner(tmpDir)
+      (it.expects(r.runTests())).toBeTrue
+      foreach file, [osFile, pairFile] do begin
+        result = r.results[file]
+        (it.expects(result.status)).toEqual, 'skipped'
+        (it.expects(result.message)).toEqual, 'Skipped test based on OS filter'
+        (it.expects(result.nTests)).toEqual, 0
+      endforeach
+      (it.expects(r.results[runFile].status)).toEqual, 'passed'
+      (it.expects(r.testStats['nTests'])).toEqual, 1
+      xmlFile = tmpDir + path_sep() + 'report.xml'
+      r.writeReport, xmlFile
+      xml = strjoin(idltest_read_file(xmlFile), string(10b))
+      (it.expects(xml)).toContainString, 'skipped="2"'
+      (it.expects(xml)).toContainString, '<skipped message="Skipped test based on OS filter"/>'
+      file_delete, tmpDir, /recursive, /quiet
+
     it = suite.test('writes JSON and JUnit reports')
       r = IDLTestRunner(testDir)
       !null = r.runTests()

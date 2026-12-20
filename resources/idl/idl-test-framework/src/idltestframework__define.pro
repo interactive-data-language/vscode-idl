@@ -448,6 +448,10 @@ end
 ;   no_routines: in, optional, Boolean
 ;     When set, this keyword indicates that there are no routines
 ;     to check for syntax errors.
+;   os_filter: in, optional, String | Array<String>
+;     Skip this spec if any entry matches `!version.os` or `!version.os + ':' + !version.arch`
+;     (case insensitive). For example, `os_filter = ['darwin:arm64', 'linux']`.
+;     Specify on the first framework object in the file.
 ;   profile: in, optional, Boolean
 ;     If set, then all routines will be watched by the profiler
 ;     to determine performance information about them.
@@ -486,6 +490,7 @@ function IDLTestFramework::init, routines, $
   log_file = log_file, $
   no_log = no_log, $
   no_routines = no_routines, $
+  os_filter = os_filter, $
   profile = profile, $
   _ref_extra = extra
   compile_opt idl2, hidden
@@ -494,6 +499,20 @@ function IDLTestFramework::init, routines, $
   self.setProperty, _extra = extra
   if ~keyword_set(extra) then extra = ['']
   if ~self.debug then on_error, 2
+
+  if (n_elements(os_filter) gt 0) then begin
+    idltest_validate, hash('os_filter', ['string']), called_from = '$MAIN$'
+    filters = strlowcase(strtrim(os_filter, 2))
+    if ~min(stregex(filters, '^[^:[:space:]]+(:[^:[:space:]]+)?$', /boolean)) then $
+      message, 'OS_FILTER entries must be OS or OS:ARCH', level = -1
+    os = strlowcase(!version.os)
+    if max((filters eq os) or (filters eq (os + ':' + strlowcase(!version.arch)))) then begin
+      ; Stop the main program before it can execute platform-specific setup.
+      reason = 'Skipped test based on OS filter'
+      !null = IDLTestRegistry('skip', reason)
+      message, reason, /noname
+    endif
+  endif
 
   ; get the traceback for where we were called from
   trace = scope_traceback(/structure)

@@ -4,7 +4,7 @@
 
 compile_opt idl2, hidden
 
-f = IDLTestFramework()
+f = IDLTestFramework(os_filter = 'darwin:arm64')
 
   suite = f.suite('toExecuteENVITask')
 
