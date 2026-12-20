@@ -163,6 +163,7 @@
         "apps/agents/sandbox/**/*",
         "apps/agents/server/**/*",
         "apps/agents/server-e2e/**/*",
+        "apps/build/cspell-dictionary/**/*",
         "apps/build/docs-parser/**/*",
         "apps/build/i18n/**/*",
         "apps/build/idl-docs/**/*",
@@ -339,6 +340,7 @@
       },
       "include": [
         "apps/agents/server/**/*",
+        "apps/build/cspell-dictionary/**/*",
         "apps/build/docs-parser/**/*",
         "apps/build/i18n/**/*",
         "apps/build/idl-docs/**/*",

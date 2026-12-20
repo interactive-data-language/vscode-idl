@@ -16,7 +16,11 @@ Tests and Skills for IDL Agent! IDL Agent can now create and run tests for IDL c
 - Write tests
 - Run tests
 
-## Unreleased
+With our new skills and test framework as a preview, please try it out and let us know of improvements for functionality or bugs that pop up.
+
+Automatic integration with the Code Spell Checker extension! This preview feature includes a dictionary of routines, keywords, properties, and more for the IDL Language, removing false positives from the spell checker's detections.
+
+## 7.0.0 - December 2026
 
 New settings for ENVI's MCP Tools:
 
