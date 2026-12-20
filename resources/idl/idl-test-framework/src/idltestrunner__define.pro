@@ -83,9 +83,10 @@ function IDLTestRunner::_GetTestSummary
   strings.add, ''
 
   ; lets make a table with number of tests passed/failed in each file
-  ; first, get longest filename relative to self.dir
+  ; first, get longest filename relative to self.dir, which may or may not end with a path separator
+  root = self.dir.endsWith(path_sep()) ? self.dir : self.dir + path_sep()
   len = 0
-  foreach file, self.testInfo.keys() do len >= strlen(file.replace(self.dir, ''))
+  foreach file, self.testInfo.keys() do len >= strlen(file.replace(root, ''))
 
   ; make sure the length is at least 4 characters
   len >= 4
@@ -109,12 +110,11 @@ function IDLTestRunner::_GetTestSummary
     strings.add, string('File' + buffer, 'Total', 'Failed', 'Status', format = formatHeader)
     foreach stats, self.testInfo, file do begin
       ; get the name of the file that we want to print
-      pName = (file.replace(self.dir + path_sep(), '')).replace(path_sep(), '/')
+      pName = (file.replace(root, '')).replace(path_sep(), '/')
 
       ; add a buffer so that it lines up with the left
-      nameBuffer = strlen(pName) ne len ? string(replicate(32b, len - strlen(pName))) : ''
+      nameBuffer = strlen(pName) lt len ? string(replicate(32b, len - strlen(pName))) : ''
 
-      ; add the awesome string!
       ; a file that errored (e.g. crashed before running tests) reports 0 failed tests, so show its status
       status = 'PASSED'
       if self.results.hasKey(file) then begin
@@ -278,6 +278,11 @@ function IDLTestRunner::Init, dir, $
   ; check if we specified our test source
   if keyword_set(test_source) then begin
     idltest_validate, hash('test_source', ['required', 'string', 'array'])
+    ; make sure that every file exists
+    idxBad = where(~file_test(test_source), countBad)
+    if (countBad gt 0) then begin
+      message, 'SOURCE_FILES specified, but some are not valid files on disk', level = -1
+    endif
     self.testSource = list(test_source, /extract)
   endif else begin
     ; search for PRO files to check for code coverage

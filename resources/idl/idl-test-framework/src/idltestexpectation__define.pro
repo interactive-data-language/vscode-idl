@@ -717,6 +717,12 @@ function idltestexpectation_is_method, obj, method, procedure = procedure, info 
       endelse
       catch, /cancel
     endif else begin
+      ; a class that is already defined can't be recompiled while it is running (i.e. this framework
+      ; testing itself), so skip to looking for the method in its own file
+      if (where(strlowcase(routine_info()) eq strlowcase(obj + '__define'), /null) ne !null) then begin
+        message, 'class already compiled'
+      endif
+
       ; resolve as if we are coming from an obj__define PRO code source
       resolve_routine, obj + '__define', /compile_full_file, /either
 

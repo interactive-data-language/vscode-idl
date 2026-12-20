@@ -1,5 +1,5 @@
 {
-  "include": ["*.spec.pro"],
+  "include": ["**/*.spec.pro"],
   "exclude": [],
   "run": { "isolation": "process", "stopOnFailure": false },
   "coverage": { "enabled": true, "profile": false },

@@ -728,8 +728,11 @@ pro IDLTestFramework::_validateRoutines, routines, files
           ; find all routine defs
           !null = where((strpos(strComp, 'pro ') eq 0) or (strpos(strComp, 'function ') eq 0), countDef)
 
-          ; if routines, but cant resolve/compile issue error
-          if (countDef gt 0) then begin
+          ; if routines, but cant resolve/compile issue error. a spec file is not the source
+          ; of the routine we guessed from its name, so its own helper routines don't count
+          sourceFile = strlowcase(files[idx])
+          isSpec = sourceFile.endsWith('.spec.pro')
+          if (countDef gt 0) and ~isSpec then begin
             message, /reissue_last
           endif
         endelse
