@@ -1,11 +1,12 @@
 import {
-  FixENVIFactory,
   MCP_ENVIDeepLearningONNXModel,
   MCP_ENVIMachineLearningModel,
   MCP_ENVIRaster,
   MCP_ENVIROI,
   MCP_ENVISpectralLibrary,
   MCP_ENVIVector,
+  SanitizeENVIResult,
+  SlimENVIZodSchema,
 } from '@idl/mcp/envi-to-mcp';
 import type { MCPServer } from '@idl/mcp/server';
 import { IDL_TRANSLATION } from '@idl/translation';
@@ -28,16 +29,19 @@ export function RegisterMCPTool_QueryDatasetWithENVI(server: MCPServer) {
         ],
       description: QUERY_DATASET_WITH_ENVI_DESCRIPTION,
       inputSchema: {
-        raster: MCP_ENVIRaster()
+        raster: SlimENVIZodSchema(MCP_ENVIRaster(), server.slimENVIParameters)
           .optional()
           .describe('An ENVI Raster to query (e.g. .dat, .tif, .img).'),
-        vector: MCP_ENVIVector()
+        vector: SlimENVIZodSchema(MCP_ENVIVector(), server.slimENVIParameters)
           .optional()
           .describe('An ENVI vector file (shapefile, .shp) to query.'),
         roi: MCP_ENVIROI()
           .optional()
           .describe('An ENVI ROI file (.xml) to query.'),
-        spectralLibrary: MCP_ENVISpectralLibrary()
+        spectralLibrary: SlimENVIZodSchema(
+          MCP_ENVISpectralLibrary(),
+          server.slimENVIParameters,
+        )
           .optional()
           .describe('An ENVI spectral library (.sli) to query.'),
         deepLearningModel: MCP_ENVIDeepLearningONNXModel()
@@ -107,8 +111,8 @@ export function RegisterMCPTool_QueryDatasetWithENVI(server: MCPServer) {
         resp.result = [{}];
       }
 
-      // fix the factory
-      FixENVIFactory(resp.result);
+      // normalize factory names and omit auxiliary details when configured
+      SanitizeENVIResult(resp.result, server.slimENVIParameters);
 
       return {
         isError: !resp.success,
