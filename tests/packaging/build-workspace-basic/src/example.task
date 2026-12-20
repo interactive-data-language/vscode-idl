@@ -1,0 +1,9 @@
+{
+  "schema": "idltask_1.1",
+  "name": "PkgTestExample",
+  "display_name": "Package Test Example",
+  "description": "Task used to test building workspaces",
+  "base_class": "IDLTaskFromProcedure",
+  "routine": "pkgtest_build_basic",
+  "parameters": []
+}

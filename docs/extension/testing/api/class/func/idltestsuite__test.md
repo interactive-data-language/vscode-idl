@@ -11,7 +11,7 @@ Member of [IDLTestSuite](/testing/api/class/idltestsuite.md)
 
 ```idl:no-line-numbers
 ;+
-; :Returns: idltest
+; :Returns: IDLTest
 ;-
 result = IDLTestSuite.test(description)
 ```

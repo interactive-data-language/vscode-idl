@@ -76,9 +76,6 @@
       ],
       "@idl/mcp/server-tools": ["../../../libs/mcp/server-tools/src/index.ts"],
       "@idl/mcp/tasks": ["../../../libs/mcp/tasks/src/index.ts"],
-      "@idl/mcp/tool-workflows": [
-        "../../../libs/mcp/tool-workflows/src/index.ts"
-      ],
       "@idl/notebooks/encoders": [
         "../../../libs/notebooks/encoders/src/index.ts"
       ],

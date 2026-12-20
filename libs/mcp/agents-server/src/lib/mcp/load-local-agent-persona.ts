@@ -1,6 +1,7 @@
 import { GetExtensionPath, type IFolderRecursion } from '@idl/idl/files';
 import { IDL_LSP_LOG } from '@idl/logger';
-import { ENVI_TOOL_WORKFLOW_REGISTRY } from '@idl/mcp/server-tools';
+import { MCP_SKILL_REGISTRY } from '@idl/mcp/server-tools';
+import { MigrateLegacyWorkflows } from '@idl/mcp/skills';
 import { existsSync } from 'fs';
 import { join } from 'path';
 
@@ -16,7 +17,7 @@ export async function LoadLocalAgentPersona(idlSearchPath: IFolderRecursion) {
   /**
    * Check for configuration packaged with our app
    *
-   * This allows us to include extensions, custom_code, and tool workflows
+   * This allows us to include extensions, custom_code, and skills
    * without having to install in other locations
    *
    * Premise of this is a simpler setup/use without manipulating file systems
@@ -63,17 +64,44 @@ export async function LoadLocalAgentPersona(idlSearchPath: IFolderRecursion) {
     }
 
     /**
-     * See if we have workflows
+     * Skills, including ones for ENVI that chain ENVI Tools together
      */
-    const workflows = join(configDir, 'envi-tool-workflows');
-    if (existsSync(workflows)) {
+    const skills = join(configDir, 'skills');
+
+    /**
+     * ENVI Tool Workflows are skills now, convert old ones so they keep working
+     */
+    const legacyWorkflows = join(configDir, 'envi-tool-workflows');
+    if (existsSync(legacyWorkflows)) {
+      LOG_MANAGER.log({
+        log: IDL_LSP_LOG,
+        type: 'warn',
+        content: `Found config/envi-tool-workflows which is replaced by skills in config/skills, converting`,
+      });
+      const migration = MigrateLegacyWorkflows({
+        from: legacyWorkflows,
+        to: skills,
+      });
+      if (migration.failed.length > 0) {
+        LOG_MANAGER.log({
+          log: IDL_LSP_LOG,
+          type: 'error',
+          content: [
+            `Problems converting config/envi-tool-workflows`,
+            migration.failed,
+          ],
+        });
+      }
+    }
+
+    if (existsSync(skills)) {
       LOG_MANAGER.log({
         log: IDL_LSP_LOG,
         type: 'info',
-        content: `Registering config/envi-tool-workflows`,
+        content: `Registering config/skills`,
       });
       // load and overwrite any that we already have
-      ENVI_TOOL_WORKFLOW_REGISTRY.loadWorkflowsFromFolder(workflows, true);
+      MCP_SKILL_REGISTRY.loadSkillsFromFolder(skills, true);
     }
 
     /**

@@ -1,0 +1,8 @@
+{
+  "name": "BuildBasicPackage",
+  "version": "1.0.0",
+  "description": "Workspace used to test vscode_buildWorkspace",
+  "declarations": {
+    "idl_tasks": ["src/example.task"]
+  }
+}

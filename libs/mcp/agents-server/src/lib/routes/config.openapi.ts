@@ -67,8 +67,8 @@ export const CONFIG_OPENAPI_PATHS: OpenAPIPaths = {
     'Agent Instructions',
   ),
   '/api/config/list/agent-skills': ListOperation(
-    'List agent skills',
-    'ListEnabledItemsResponse',
+    'List agent skills with their tags',
+    'ListAgentSkillsResponse',
     'Agent Skills',
   ),
   '/api/config/list/mcp-tools': ListOperation(
@@ -80,11 +80,6 @@ export const CONFIG_OPENAPI_PATHS: OpenAPIPaths = {
     'List ENVI tools (empty until the language server is ready)',
     'ListEnabledItemsResponse',
     'ENVI tools',
-  ),
-  '/api/config/list/envi-tool-workflows': ListOperation(
-    'List ENVI tool workflows',
-    'ListEnabledItemsResponse',
-    'ENVI Tool workflows',
   ),
   '/api/config/list/idl-locations': ListOperation(
     'List matching IDL installations',

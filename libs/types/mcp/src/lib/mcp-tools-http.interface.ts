@@ -17,10 +17,6 @@ import type {
   MCPToolParams_GetENVIToolParameters,
 } from './http/mcp-tool-get-envi-tool-parameters.interface';
 import type {
-  MCPTool_GetENVIToolWorkflow,
-  MCPToolParams_GetENVIToolWorkflows,
-} from './http/mcp-tool-get-envi-tool-workflow.interface';
-import type {
   MCPTool_GetResource,
   MCPToolParams_GetResource,
 } from './http/mcp-tool-get-resource.interface';
@@ -45,9 +41,9 @@ import type {
   MCPToolParams_ListSkills,
 } from './http/mcp-tool-list-skills.interface';
 import type {
-  MCPTool_SaveENVIToolWorkflow,
-  MCPToolParams_SaveENVIToolWorkflow,
-} from './http/mcp-tool-save-envi-tool-workflow.interface';
+  MCPTool_SaveSkill,
+  MCPToolParams_SaveSkill,
+} from './http/mcp-tool-save-skill.interface';
 import type {
   MCPTool_SearchForFiles,
   MCPToolParams_SearchForFiles,
@@ -68,14 +64,13 @@ export type MCPTools_HTTP =
   | MCPTool_CreateENVIModelerWorkflow
   | MCPTool_CreateFolder
   | MCPTool_GetENVIToolParameters
-  | MCPTool_GetENVIToolWorkflow
   | MCPTool_GetResource
   | MCPTool_GetRoutineDocs
   | MCPTool_GetSkill
   | MCPTool_ListAllResources
   | MCPTool_ListENVITools
   | MCPTool_ListSkills
-  | MCPTool_SaveENVIToolWorkflow
+  | MCPTool_SaveSkill
   | MCPTool_SearchForFiles
   | MCPTool_SearchForRoutine
   | MCPTool_SearchResources;
@@ -91,29 +86,27 @@ export type MCPToolParams_HTTP<T extends MCPTools_HTTP> =
       ? MCPToolParams_CreateFolder
       : T extends MCPTool_GetENVIToolParameters
         ? MCPToolParams_GetENVIToolParameters
-        : T extends MCPTool_GetENVIToolWorkflow
-          ? MCPToolParams_GetENVIToolWorkflows
-          : T extends MCPTool_GetResource
-            ? MCPToolParams_GetResource
-            : T extends MCPTool_GetRoutineDocs
-              ? MCPToolParams_GetRoutineDocs
-              : T extends MCPTool_GetSkill
-                ? MCPToolParams_GetSkill
-                : T extends MCPTool_ListAllResources
-                  ? MCPToolParams_ListAllResources
-                  : T extends MCPTool_ListENVITools
-                    ? MCPToolParams_ListENVITools
-                    : T extends MCPTool_ListSkills
-                      ? MCPToolParams_ListSkills
-                      : T extends MCPTool_SaveENVIToolWorkflow
-                        ? MCPToolParams_SaveENVIToolWorkflow
-                        : T extends MCPTool_SearchForFiles
-                          ? MCPToolParams_SearchForFiles
-                          : T extends MCPTool_SearchForRoutine
-                            ? MCPToolParams_SearchForRoutine
-                            : T extends MCPTool_SearchResources
-                              ? MCPToolParams_SearchResources
-                              : never;
+        : T extends MCPTool_GetResource
+          ? MCPToolParams_GetResource
+          : T extends MCPTool_GetRoutineDocs
+            ? MCPToolParams_GetRoutineDocs
+            : T extends MCPTool_GetSkill
+              ? MCPToolParams_GetSkill
+              : T extends MCPTool_ListAllResources
+                ? MCPToolParams_ListAllResources
+                : T extends MCPTool_ListENVITools
+                  ? MCPToolParams_ListENVITools
+                  : T extends MCPTool_ListSkills
+                    ? MCPToolParams_ListSkills
+                    : T extends MCPTool_SaveSkill
+                      ? MCPToolParams_SaveSkill
+                      : T extends MCPTool_SearchForFiles
+                        ? MCPToolParams_SearchForFiles
+                        : T extends MCPTool_SearchForRoutine
+                          ? MCPToolParams_SearchForRoutine
+                          : T extends MCPTool_SearchResources
+                            ? MCPToolParams_SearchResources
+                            : never;
 
 /**
  * CallToolResult with content restricted to TextContent only

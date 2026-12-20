@@ -42,7 +42,7 @@ it = suite.test('returns the sum of two numbers')
 
 ### parent_suite {#arg-0}
 
-<Badge type="tip" text="required" /><Badge type="info" text="input" /><Badge type="warning" text="type=IDLTestSuite" />
+<Badge type="tip" text="required" /><Badge type="info" text="input" /><Badge type="warning" text="type=idltestsuite" />
 
 Specify the parent object.
 

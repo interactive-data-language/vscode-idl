@@ -1,10 +1,7 @@
 import { FindMatchingIDLInstalls } from '@idl/idl/files';
 import { MCP_TASK_REGISTRY } from '@idl/mcp/language-server-tools';
 import { MCPServer } from '@idl/mcp/server';
-import {
-  ENVI_TOOL_WORKFLOW_REGISTRY,
-  MCP_SKILL_REGISTRY,
-} from '@idl/mcp/server-tools';
+import { MCP_SKILL_REGISTRY } from '@idl/mcp/server-tools';
 import {
   AGENT_SERVER_CONFIG_SCHEMA,
   type IAgentServerConfig,
@@ -13,7 +10,6 @@ import type {
   ListAgentInstructionsResponse,
   ListAgentSkillsResponse,
   ListENVIToolsResponse,
-  ListENVIToolWorkflowsResponse,
   ListIDLLocationsResponse,
   ListMCPToolsResponse,
 } from '@idl/types/chat';
@@ -173,18 +169,25 @@ export function CreateConfigRoutes(
   );
 
   /**
-   * Returns agent skill names and descriptions
+   * Returns all skills with their descriptions and tags
+   *
+   * Includes skills that are hidden from the default list, like the ones tagged
+   * "ENVI", so that a UI can filter by tag
    */
   addListRoute<ListAgentSkillsResponse>(
     '/list/agent-skills',
     'Agent Skills',
     async () =>
-      Object.entries(
-        await MCP_SKILL_REGISTRY.list({ ignoreFilters: true }),
-      ).map(([name, description]) => ({
+      (
+        await MCP_SKILL_REGISTRY.listDetails({
+          ignoreFilters: true,
+          includeHidden: true,
+        })
+      ).map(({ name, description, tags }) => ({
         id: name,
         name,
         description,
+        tags,
         enabled: MCP_SKILL_REGISTRY.filters.isAllowedByFilters(name),
       })),
   );
@@ -219,23 +222,6 @@ export function CreateConfigRoutes(
         description,
         enabled: !!MCP_TASK_REGISTRY?.filters?.isAllowedByFilters(name),
       })),
-  );
-
-  /**
-   * GET /api/config/list/envi-tool-workflows
-   * Returns the names of ENVI Tool workflows
-   */
-  addListRoute<ListENVIToolWorkflowsResponse>(
-    '/list/envi-tool-workflows',
-    'ENVI Tool workflows',
-    async () =>
-      (await ENVI_TOOL_WORKFLOW_REGISTRY.list({ ignoreFilters: true })).map(
-        (name) => ({
-          id: name,
-          name,
-          enabled: ENVI_TOOL_WORKFLOW_REGISTRY.filters.isAllowedByFilters(name),
-        }),
-      ),
   );
 
   /**

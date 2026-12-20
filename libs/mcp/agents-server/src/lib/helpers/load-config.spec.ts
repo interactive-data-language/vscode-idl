@@ -2,6 +2,7 @@ import {
   type AgentServerConfig,
   DEFAULT_AGENT_SERVER_CONFIG,
   type IAgentServerConfig,
+  MIGRATE_1_0_0_TO_2_0_0,
   MIGRATE_LEGACY_TO_1_0_0,
   MigrateAgentServerConfig,
 } from '@idl/types/agents';
@@ -29,7 +30,7 @@ describe('Agent Server Config Migration and Loading', () => {
   });
 
   describe('MigrateAgentServerConfig', () => {
-    it('migrates a legacy unversioned config to version 1.0.0', () => {
+    it('migrates a legacy unversioned config to the latest version', () => {
       const before = {
         agent: {
           engine: 'copilot',
@@ -85,8 +86,6 @@ describe('Agent Server Config Migration and Loading', () => {
           mcp: {
             enviToolBlacklist: [],
             enviToolWhitelist: ['ImageIntersection', 'SpectralIndex'],
-            enviToolWorkflowBlacklist: [],
-            enviToolWorkflowWhitelist: [],
             instructionsBlacklist: [],
             instructionsWhitelist: [],
             mcpToolBlackList: ['run-idl-code', 'run-idl-file'],
@@ -102,7 +101,7 @@ describe('Agent Server Config Migration and Loading', () => {
           language: 'en',
           port: 3000,
         },
-        version: '1.0.0',
+        version: '2.0.0',
       };
 
       const result = MigrateAgentServerConfig(before);
@@ -111,7 +110,7 @@ describe('Agent Server Config Migration and Loading', () => {
       expect(result.config).toEqual(expectedAfter);
     });
 
-    it('returns hasChanges=false when config is already up-to-date 1.0.0', () => {
+    it('returns hasChanges=false when config is already up-to-date', () => {
       const upToDateConfig: IAgentServerConfig = copy(
         DEFAULT_AGENT_SERVER_CONFIG,
       );
@@ -178,6 +177,83 @@ describe('Agent Server Config Migration and Loading', () => {
       expect(result.hasChanges).toBe(false);
       expect(result.config.agent.llm.config.headers).toEqual({ 'x-test': 'a' });
     });
+
+    describe('1.0.0 to 2.0.0', () => {
+      /** Creates a 1.0.0 config with the MCP properties we want to change */
+      const Config_1_0_0 = (mcp: Record<string, string[]>) => ({
+        agent: {
+          llm: { config: {}, model: 'copilot' },
+          reasoning: {},
+          mcp,
+        },
+        server: { port: 3000 },
+        version: '1.0.0',
+      });
+
+      it('merges workflow filters into skill filters using skill names', () => {
+        const result = MigrateAgentServerConfig(
+          Config_1_0_0({
+            enviToolWorkflowBlacklist: ['SARscape Change Detection'],
+            enviToolWorkflowWhitelist: ['Spectral Indices', 'sarscape-x'],
+            skillBlacklist: ['old-skill'],
+            skillWhitelist: ['envi-image-analysis', 'spectral-indices'],
+          }),
+        );
+
+        expect(result.hasChanges).toBe(true);
+        expect(result.config.version).toBe('2.0.0');
+        expect(result.config.agent.mcp).not.toHaveProperty(
+          'enviToolWorkflowWhitelist',
+        );
+        expect(result.config.agent.mcp.skillWhitelist).toEqual([
+          'envi-image-analysis',
+          'spectral-indices',
+          'sarscape-x',
+        ]);
+        expect(result.config.agent.mcp.skillBlacklist).toEqual([
+          'old-skill',
+          'sarscape-change-detection',
+        ]);
+      });
+
+      it('replaces removed tools in the tool lists without blocking all skills', () => {
+        const result = MigrateAgentServerConfig(
+          Config_1_0_0({
+            mcpToolBlackList: [
+              'list-envi-tool-workflows',
+              'get-envi-tool-workflow',
+              'save-envi-tool-workflow',
+              'run-idl-code',
+            ],
+            mcpToolWhitelist: [
+              'list-envi-tool-workflows',
+              'get-envi-tool-workflow',
+              'list-skills',
+              'create-folder',
+            ],
+          }),
+        );
+
+        expect(result.config.agent.mcp.mcpToolWhitelist).toEqual([
+          'list-skills',
+          'get-skill',
+          'create-folder',
+        ]);
+        expect(result.config.agent.mcp.mcpToolBlackList).toEqual([
+          'save-skill',
+          'run-idl-code',
+        ]);
+      });
+
+      it('handles configs that are missing the workflow properties', () => {
+        const migrated = MIGRATE_1_0_0_TO_2_0_0.migrate(
+          Config_1_0_0({ skillWhitelist: ['a'] }) as any,
+        );
+
+        expect(migrated.agent.mcp.skillWhitelist).toEqual(['a']);
+        expect(migrated.agent.mcp.skillBlacklist).toEqual([]);
+      });
+    });
   });
 
   describe('LoadConfig and SaveConfig', () => {
@@ -237,8 +313,6 @@ describe('Agent Server Config Migration and Loading', () => {
           mcp: {
             enviToolBlacklist: [],
             enviToolWhitelist: [],
-            enviToolWorkflowBlacklist: [],
-            enviToolWorkflowWhitelist: [],
             instructionsBlacklist: [],
             instructionsWhitelist: [],
             mcpToolBlackList: ['run-idl-code'],
@@ -254,7 +328,7 @@ describe('Agent Server Config Migration and Loading', () => {
           language: 'en',
           port: 4142,
         },
-        version: '1.0.0',
+        version: '2.0.0',
       };
 
       writeFileSync(tempConfigFile, JSON.stringify(before, null, 2), 'utf-8');

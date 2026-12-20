@@ -15,7 +15,7 @@
     "build-client": "nx run-many --target=build --projects=vscode-client,vscode-webview --prod",
     "build-client-web": "npm run merge-client-web-paths && nx build vscode-client-web --prod",
     "build-docs": "node ./tools/node/build-and-copy-docs.js",
-    "build-extension": "npm-run-all -s clean build-package-json build-docs build-client build-notebook build-server build-client-web",
+    "build-extension": "npm-run-all -s clean build-package-json build-docs build-client build-notebook build-server build-client-web build-cspell-dictionary",
     "build-i18n": "nx build build-i18n && node ./dist/apps/build/i18n/main.js",
     "build-mcp-tools": "node ./tools/node/update-mcp-tools.js",
     "build-notebook": "nx build notebook-renderer --prod",
@@ -44,11 +44,12 @@
     "package": "node ./tools/node/check-mcp-sav-files.js && npm i && npm-run-all build-extension pre-package && vsce package --allow-star-activation",
     "package-and-test": "npm i && npm-run-all build-extension pre-package test-parsing build-test integration-test && vsce package --allow-star-activation",
     "parse-docs": "nx build build-docs-parser --prod-false && node dist/apps/build/docs-parser/main.js",
+    "build-cspell-dictionary": "nx build build-cspell-dictionary && node dist/apps/build/cspell-dictionary/main.js",
     "build-idl-docs": "nx build build-idl-docs --prod-false && node dist/apps/build/idl-docs/main.js",
     "post-migrate": "rimraf ./node_modules/.cache",
     "pre-dev": "npm-run-all build-package-json build-webview",
     "pre-package": "rimraf ./node_modules/__ngcc_entry_points__.json",
-    "start": "npm run build-package-json && npm run build-notebook-dev && npm run build-docs && nx run-many --target=build --projects=vscode-parsing-worker,vscode-server,vscode-client --watch --parallel",
+    "start": "npm run build-package-json && npm run build-cspell-dictionary && npm run build-notebook-dev && npm run build-docs && nx run-many --target=build --projects=vscode-parsing-worker,vscode-server,vscode-client --watch --parallel",
     "start-client": "nx run-many --target=build --projects=vscode-client --watch --parallel",
     "start-notebook": "nx run-many --target=build --projects=notebook-renderer,notebook-components --watch --parallel --configuration=development",
     "start-perf": "nx run-many --target=build --projects=vscode-parsing-worker,dev-performance --watch --parallel",
@@ -256,31 +257,25 @@
     ],
     "chatSkills": [
       {
-        "path": "./resources/agents/skills/envi-batch-processing/SKILL.md"
+        "path": "./resources/agents/skills/core/envi-batch-processing/SKILL.md"
       },
       {
-        "path": "./resources/agents/skills/envi-image-analysis/SKILL.md"
+        "path": "./resources/agents/skills/core/envi-image-analysis/SKILL.md"
       },
       {
-        "path": "./resources/agents/skills/envi-modeler-workflow/SKILL.md"
+        "path": "./resources/agents/skills/core/idl-init-package/SKILL.md"
       },
       {
-        "path": "./resources/agents/skills/idl-create-2d-plot/SKILL.md"
+        "path": "./resources/agents/skills/core/idl-run-tests/SKILL.md"
       },
       {
-        "path": "./resources/agents/skills/idl-init-package/SKILL.md"
+        "path": "./resources/agents/skills/core/idl-test-setup/SKILL.md"
       },
       {
-        "path": "./resources/agents/skills/idl-run-tests/SKILL.md"
+        "path": "./resources/agents/skills/core/idl-write-tests/SKILL.md"
       },
       {
-        "path": "./resources/agents/skills/idl-test-setup/SKILL.md"
-      },
-      {
-        "path": "./resources/agents/skills/idl-write-tests/SKILL.md"
-      },
-      {
-        "path": "./resources/agents/skills/save-envi-tool-workflow/SKILL.md"
+        "path": "./resources/agents/skills/core/save-envi-skill/SKILL.md"
       }
     ],
     "commands": [

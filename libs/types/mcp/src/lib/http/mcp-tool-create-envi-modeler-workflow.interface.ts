@@ -25,13 +25,13 @@ export interface MCPToolParams_CreateENVIModelerWorkflow {
    */
   edges: ENVIModelerEdge[];
   /**
-   * Ordered array of nodes that make up the workflow graph.
-   * Nodes are laid out left-to-right in the order they appear here.
-   */
-  nodes: ENVIModelerNode[];
-  /**
    * Fully qualified output file path.  Should end in ".model".
    * Example: "C:/Users/me/Documents/my-workflow.model"
    */
   filePath: string;
+  /**
+   * Ordered array of nodes that make up the workflow graph.
+   * Nodes are laid out left-to-right in the order they appear here.
+   */
+  nodes: ENVIModelerNode[];
 }

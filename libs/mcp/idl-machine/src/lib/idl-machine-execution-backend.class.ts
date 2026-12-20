@@ -1,8 +1,6 @@
 import {
-  RunMCPTool_ListENVIToolWorkflows,
   RunMCPTool_OpenDatasetsInENVI,
   RunMCPTool_QueryDatasetWithENVI,
-  RunMCPTool_ReturnNotes,
   RunMCPTool_RunENVITool,
   RunMCPTool_TakeENVIScreenshot,
 } from '@idl/mcp/envi';
@@ -245,9 +243,6 @@ export class IDLMachineExecutionBackend implements IIDLMCPExecutionBackend {
       case MCP_TOOL_LOOKUP.GET_IDL_STATE:
         return RunMCPTool_GetIDLState(this, params as any) as any;
 
-      case MCP_TOOL_LOOKUP.LIST_ENVI_TOOL_WORKFLOWS:
-        return RunMCPTool_ListENVIToolWorkflows(this, params as any) as any;
-
       case MCP_TOOL_LOOKUP.OPEN_DATASETS_IN_ENVI:
         return RunMCPTool_OpenDatasetsInENVI(
           this,
@@ -264,9 +259,6 @@ export class IDLMachineExecutionBackend implements IIDLMCPExecutionBackend {
 
       case MCP_TOOL_LOOKUP.QUERY_IDL_SESSION:
         return RunMCPTool_QueryIDLSession(this, params as any) as any;
-
-      case MCP_TOOL_LOOKUP.RETURN_NOTES:
-        return RunMCPTool_ReturnNotes(this, params as any) as any;
 
       case MCP_TOOL_LOOKUP.RUN_ENVI_TOOL:
         return RunMCPTool_RunENVITool(this, params as any, onProgress) as any;

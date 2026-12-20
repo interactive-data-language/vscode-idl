@@ -16,7 +16,11 @@ Tests and Skills for IDL Agent! IDL Agent can now create and run tests for IDL c
 - Write tests
 - Run tests
 
-## Unreleased
+With our new skills and test framework as a preview, please try it out and let us know of improvements for functionality or bugs that pop up.
+
+Automatic integration with the Code Spell Checker extension! This preview feature includes a dictionary of routines, keywords, properties, and more for the IDL Language, removing false positives from the spell checker's detections.
+
+## 7.0.0 - December 2026
 
 New settings for ENVI's MCP Tools:
 
@@ -40,6 +44,16 @@ Migrate from prompts to skills for the extension, which has a few changes:
 - Migrated to VS Code's formal contribution point for skills. As part of this, we no longer search user folders for skills.
 
 As part of this migration, we automatically remove any folders from the "~/.idl" directory for the "chat.promptFilesLocations" setting.
+
+ENVI Tool Workflows are now skills (following agentskills.io), which is a breaking change:
+
+- Workflows are skills with `metadata.tags` of `ENVI`, or `SAR` for workflows that need SARscape. Tags are a comma-separated string (i.e. `tags: ENVI, SAR`) because the agentskills.io specification only allows strings in `metadata`, and are compared case-insensitive
+- Use `list-skills` with the tags `["ENVI"]` to find them (or `["SAR"]` for SARscape workflows) and `get-skill` to read them. By default, `list-skills` only returns general skills, ENVI and SAR skills are only returned when you ask for their tag (and never together) so they don't crowd the context window
+- The "list-envi-tool-workflows", "get-envi-tool-workflow", and "save-envi-tool-workflow" MCP tools are removed. A new "save-skill" tool saves skills (including skills with the `ENVI` and `SAR` tags) to "~/.idl/agents/skills". You can also create skills in that folder by hand, new skills are picked up the next time skills are listed
+- Skill frontmatter supports all fields from the agentskills.io specification (`license`, `compatibility`, `metadata`, `allowed-tools`). Skills that don't follow the specification still load, but a warning is logged
+- Existing workflows in "~/.idl/agents/envi-tool-workflows" are converted to skills automatically, and the old folder is renamed with a ".migrated" suffix
+- The `idlpackage.json` metadata properties `envi_tool_workflows` and `idl_tool_workflows` are removed, use `agent_skills` and tag the skills
+- Agent server config version 2.0.0 merges the ENVI Tool Workflow whitelist and blacklist into the skill whitelist and blacklist (existing config files are migrated). The "list/envi-tool-workflows" REST endpoint is removed and "list/agent-skills" includes the tags for each skill
 
 Moved the instructions that we manage to "~/.copilot/instructions" (native GitHub Copilot location). Any files from the old "~/.idl/agents/user-instructions" folder are moved there so they are preserved, and the old folders are removed from the "chat.instructionsFilesLocations" setting.
 

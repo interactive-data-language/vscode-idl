@@ -24,7 +24,7 @@ Init method for test expectations.
 
 ### parent_test {#arg-0}
 
-<Badge type="tip" text="required" /><Badge type="info" text="input" /><Badge type="warning" text="type=idltest" />
+<Badge type="tip" text="required" /><Badge type="info" text="input" /><Badge type="warning" text="type=IDLTest" />
 
 Specify the parent object.
 

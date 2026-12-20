@@ -1,0 +1,10 @@
+{
+  "name": "MyAgentInstructionsPackage",
+  "version": "1.0.0",
+  "description": "Example package with agent instructions",
+  "declarations": {
+    "agent_instructions": [
+      "src/idl.instructions.md"
+    ]
+  }
+}

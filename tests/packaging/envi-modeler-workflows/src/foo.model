@@ -1,0 +1,179 @@
+{
+    "schema": "envimodel_1.0",
+    "nodes": [
+        {
+            "display_name": "Input Parameters",
+            "location": [1117, 1391],
+            "name": "parameters_1",
+            "type": "inputparameters",
+            "parameters": [
+                {
+                    "name": "INPUT_RASTER",
+                    "display_name": "Input Raster",
+                    "description": "Specify the raster to subset.",
+                    "type": "ENVIRASTER"
+                },
+                {
+                    "name": "INPUT_MODEL",
+                    "display_name": "Input Model",
+                    "description": "Specify an ONNX model that will be used to classify the INPUT_RASTER specified.",
+                    "type": "ENVIONNXMODEL"
+                },
+                {
+                    "name": "CONFIDENCE_THRESHOLD",
+                    "display_name": "Confidence Threshold",
+                    "description": "Specify the minimum confidence threshold for detections. Bounding boxes with a confidence score less than CONFIDENCE_THRESHOLD are discarded.",
+                    "type": "DOUBLE"
+                },
+                {
+                    "name": "OUTPUT_VECTOR_URI",
+                    "display_name": "Output Vector URI",
+                    "description": "Specify a string with the fully-qualified path and filename for OUTPUT_VECTOR.",
+                    "type": "ENVIURI"
+                }
+            ]
+        },
+        {
+            "display_name": "ONNX Object Classification",
+            "location": [1513, 1453],
+            "name": "task_1",
+            "type": "task",
+            "envitask": {
+                "name": "OnnxObjectClassification",
+                "static_input": {
+                    "confidence_threshold": 0.94999998807907104
+                },
+                "revision": "1.0.0"
+            }
+        },
+        {
+            "display_name": "Subset Raster",
+            "location": [1189, 1546],
+            "name": "task_2",
+            "type": "task",
+            "envitask": {
+                "name": "SubsetRaster",
+                "static_input": {
+                    "output_raster_uri": "*",
+                    "bands": [0, 1, 2]
+                },
+                "revision": "1.2.0"
+            }
+        },
+        {
+            "display_name": "Vector Records to Centroid",
+            "location": [1736, 1391],
+            "name": "task_3",
+            "type": "task",
+            "envitask": {
+                "name": "VectorRecordsToCentroid",
+                "static_input": {
+                    "output_vector_uri": "#"
+                },
+                "revision": "1.1.0"
+            }
+        },
+        {
+            "display_name": "Output Parameters",
+            "location": [1882, 1390],
+            "name": "parameters_2",
+            "type": "outputparameters"
+        },
+        {
+            "display_name": "PIck first 3 bands for RGB",
+            "location": [1185, 1610],
+            "name": "comment_1",
+            "type": "comment"
+        },
+        {
+            "display_name": "Data Manager",
+            "location": [1883, 1501],
+            "name": "dataManager_1",
+            "revision": "1.0.0",
+            "type": "datamanager"
+        },
+        {
+            "display_name": "Optimized Linear Stretch Raster",
+            "location": [1363, 1598],
+            "name": "task_4",
+            "type": "task",
+            "envitask": {
+                "name": "OptimizedLinearStretchRaster",
+                "static_input": {
+                    "output_raster_uri": "*"
+                },
+                "revision": "1.1.0"
+            }
+        },
+        {
+            "display_name": "Stretch data to prepare for the model",
+            "location": [1388, 1678],
+            "name": "comment_2",
+            "type": "comment"
+        },
+        {
+            "display_name": "Convert to centroids",
+            "location": [1738, 1305],
+            "name": "comment_3",
+            "type": "comment"
+        }
+    ],
+    "edges": [
+        {
+            "from_node": "parameters_1",
+            "from_parameters": [                "input_raster"],
+            "to_node": "task_2",
+            "to_parameters": [                "input_raster"]
+        },
+        {
+            "from_node": "parameters_1",
+            "from_parameters": [                "input_model",
+                "confidence_threshold"],
+            "to_node": "task_1",
+            "to_parameters": [                "input_model",
+                "confidence_threshold"]
+        },
+        {
+            "from_node": "task_1",
+            "from_parameters": [                "output_vector"],
+            "to_node": "task_3",
+            "to_parameters": [                "input_vector"]
+        },
+        {
+            "from_node": "task_3",
+            "from_parameters": [                "output_vector"],
+            "to_node": "parameters_2",
+            "to_parameters": [                "output_vector"]
+        },
+        {
+            "from_node": "parameters_1",
+            "from_parameters": [                "output_vector_uri"],
+            "to_node": "task_3",
+            "to_parameters": [                "output_vector_uri"]
+        },
+        {
+            "from_node": "task_3",
+            "from_parameters": [                "output_vector"],
+            "to_node": "dataManager_1",
+            "to_parameters": [                "input_vector"]
+        },
+        {
+            "from_node": "task_2",
+            "from_parameters": [                "output_raster"],
+            "to_node": "task_4",
+            "to_parameters": [                "input_raster"]
+        },
+        {
+            "from_node": "task_4",
+            "from_parameters": [                "output_raster"],
+            "to_node": "task_1",
+            "to_parameters": [                "input_raster"]
+        },
+        {
+            "from_node": "task_1",
+            "from_parameters": [                "output_vector"],
+            "to_node": "dataManager_1",
+            "to_parameters": [                "input_vector"]
+        }
+    ]
+}

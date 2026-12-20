@@ -72,29 +72,11 @@ export class AnalyticsRepositoryRegistry {
   }
 
   /**
-   * Retrieve packages that have ENVI Tool Workflows
-   */
-  async getENVIToolWorkflowPackages() {
-    return await this.searchRepositories({
-      tags: [REPOSITORY_TAGS.ENVI_TOOL_WORKFLOW],
-    });
-  }
-
-  /**
    * Retrieve packages that have IDL Tasks
    */
   async getIDLTaskPackages() {
     return await this.searchRepositories({
       tags: [REPOSITORY_TAGS.IDL_TASK],
-    });
-  }
-
-  /**
-   * Retrieve packages that have IDL Tool Workflows
-   */
-  async getIDLToolWorkflowPackages() {
-    return await this.searchRepositories({
-      tags: [REPOSITORY_TAGS.IDL_TOOL_WORKFLOW],
     });
   }
 

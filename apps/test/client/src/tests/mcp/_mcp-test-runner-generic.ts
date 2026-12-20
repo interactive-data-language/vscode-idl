@@ -23,6 +23,12 @@ import { RunMCPTestSearchForFiles_Single } from './tools/general/search-for-file
 import { RunMCPTestInvalidSkillName } from './tools/general/skills/mcp-test-invalid-skill-name';
 import { RunMCPTestListGetSkill } from './tools/general/skills/mcp-test-list-get-skill';
 import { RunMCPTestListAllSkills } from './tools/general/skills/mcp-test-list-skills';
+import { RunMCPTestListSkillsRescan } from './tools/general/skills/mcp-test-list-skills-rescan';
+import {
+  RunMCPTestSaveSkill,
+  RunMCPTestSaveSkill_InvalidInput,
+} from './tools/general/skills/mcp-test-save-skill';
+import { RunMCPTestSkillTags } from './tools/general/skills/mcp-test-skill-tags';
 
 /*
  * Logger to be used for tests related to debugging
@@ -68,6 +74,26 @@ MCP_GENERIC_TEST_RUNNER.addTest({
 MCP_GENERIC_TEST_RUNNER.addTest({
   fn: RunMCPTestInvalidSkillName,
   name: 'Verify error when requesting an invalid skill name',
+});
+
+MCP_GENERIC_TEST_RUNNER.addTest({
+  fn: RunMCPTestListSkillsRescan,
+  name: 'Verify skills added and removed on disk are found when listing',
+});
+
+MCP_GENERIC_TEST_RUNNER.addTest({
+  fn: RunMCPTestSaveSkill_InvalidInput,
+  name: 'Verify saving a skill with invalid input fails',
+});
+
+MCP_GENERIC_TEST_RUNNER.addTest({
+  fn: RunMCPTestSaveSkill,
+  name: 'Verify we can save a skill, list it, retrieve it, and not save a duplicate',
+});
+
+MCP_GENERIC_TEST_RUNNER.addTest({
+  fn: RunMCPTestSkillTags,
+  name: 'Verify ENVI skills are hidden by default, found by tag, and retrieved by name',
 });
 
 /**

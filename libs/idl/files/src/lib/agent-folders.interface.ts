@@ -75,7 +75,18 @@ export const USER_CUSTOM_AGENT_PROMPTS_FOLDER = join(
 );
 
 /**
- * Folder that contains user ENVI Tool Workflows
+ * Folder that contains user skills
+ *
+ * Tools like `save-skill` save here, and anyone can add skills by creating a
+ * folder with a SKILL.md file. These skills are for IDL, ENVI, and anything else,
+ * tags like "ENVI" and "SAR" control when they are listed.
+ */
+export const USER_SKILLS_FOLDER = join(USER_AGENTS_FOLDER, 'skills');
+
+/**
+ * Legacy folder that contained user ENVI Tool Workflows as flat markdown files
+ *
+ * @deprecated Workflows are skills now, contents are migrated to `USER_SKILLS_FOLDER`
  */
 export const USER_ENVI_WORKFLOWS_FOLDER = join(
   USER_AGENTS_FOLDER,

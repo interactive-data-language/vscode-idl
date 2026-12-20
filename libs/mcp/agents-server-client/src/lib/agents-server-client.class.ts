@@ -9,7 +9,6 @@ import type {
   ListAgentInstructionsResponse,
   ListAgentSkillsResponse,
   ListENVIToolsResponse,
-  ListENVIToolWorkflowsResponse,
   ListIDLLocationsResponse,
   ListMCPToolsResponse,
 } from '@idl/types/chat';
@@ -235,20 +234,6 @@ export class AgentsServerClient {
     return (
       await this.axios.get<ListENVIToolsResponse>(
         '/api/config/list/envi-tools',
-        options,
-      )
-    ).data;
-  }
-
-  /**
-   * Lists the ENVI Tool Workflows that the agent server has
-   */
-  async listENVIToolWorkflows(
-    options?: IAgentsServerRequestOptions,
-  ): Promise<ListENVIToolWorkflowsResponse> {
-    return (
-      await this.axios.get<ListENVIToolWorkflowsResponse>(
-        '/api/config/list/envi-tool-workflows',
         options,
       )
     ).data;
