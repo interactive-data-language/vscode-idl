@@ -5,10 +5,10 @@ import {
   PackageSource,
 } from '@idl/mcp/analytics-repository';
 import {
+  type IAgentPolicy,
   type IRegistryListOptions,
   RegistryFileWatcher,
   RegistryLocationHelpers,
-  RuleBasedFilter,
 } from '@idl/mcp/shared';
 import type { IAnalyticRepository_ServerPackage } from '@idl/types/analytics-repository';
 import type { ChatInstructionOption } from '@idl/types/chat';
@@ -26,9 +26,6 @@ import {
  * Helper class that tracks and manages access to system instruction files and content
  */
 export class MCPInstructionsRegistry {
-  /** Object class that handles filtering items from the instructions registry */
-  filters = new RuleBasedFilter();
-
   /**
    * Lookup of instructions by ID and location metadata
    */
@@ -66,7 +63,7 @@ export class MCPInstructionsRegistry {
   private watcher?: RegistryFileWatcher;
 
   constructor(options: IMCPInstructionsRegistryOptions = {}) {
-    const { repository, filters, localDir, logger } = options;
+    const { repository, localDir, logger } = options;
     this.localDir = localDir;
     this.repository = repository;
     this.logger = logger;
@@ -89,11 +86,6 @@ export class MCPInstructionsRegistry {
         onDelete: (location) =>
           this.removeInstructionFromFile(location.meta.path),
       });
-    }
-
-    // save filters
-    if (filters !== undefined) {
-      this.filters.updateFilters(filters);
     }
   }
 
@@ -208,21 +200,19 @@ export class MCPInstructionsRegistry {
   /**
    * Returns all registered instruction IDs allowed by filters
    */
-  getInstructionNames(): string[] {
-    return Object.keys(this.instructions).filter((id) =>
-      this.filters.isAllowedByFilters(id),
-    );
+  getInstructionNames(policy?: IAgentPolicy): string[] {
+    const ids = Object.keys(this.instructions);
+    return policy ? ids.filter(policy.instruction) : ids;
   }
 
   /**
    * Returns available chat instruction options formatted for the API / UI
    */
-  getInstructionOptionsForUI(ignoreFilters = false): ChatInstructionOption[] {
+  getInstructionOptionsForUI(policy?: IAgentPolicy): ChatInstructionOption[] {
     return Object.values(this.instructions)
       .filter(
         (item) =>
-          (ignoreFilters ||
-            this.filters.isAllowedByFilters(item.metadata.id)) &&
+          (!policy || policy.instruction(item.metadata.id)) &&
           !item.metadata.hidden,
       )
       .map((item) => {
@@ -265,7 +255,7 @@ export class MCPInstructionsRegistry {
       }
     }
 
-    return this.getInstructionOptionsForUI(options?.ignoreFilters);
+    return this.getInstructionOptionsForUI(options?.policy);
   }
 
   /**

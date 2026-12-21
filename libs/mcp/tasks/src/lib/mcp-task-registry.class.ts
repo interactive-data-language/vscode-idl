@@ -7,11 +7,11 @@ import {
 import { SanitizeENVIResult, SlimENVISchema } from '@idl/mcp/envi-to-mcp';
 import { IDLParameterToMCPParameter } from '@idl/mcp/idl-to-mcp';
 import {
+  type IAgentPolicy,
   type IRegistryListOptions,
   type RegistryLocation,
   type RegistryLocation_File,
   type RegistryLocationKind,
-  RuleBasedFilter,
 } from '@idl/mcp/shared';
 import { TaskToGlobalToken } from '@idl/parsing/tasks';
 import { IDLTypeHelper, TASK_REGEX } from '@idl/parsing/type-parser';
@@ -43,9 +43,6 @@ import type {
  * All task names are tracked by lower case
  */
 export class MCPTaskRegistry {
-  /** Object class that handles filtering items from the task registry */
-  filters = new RuleBasedFilter();
-
   /** Do we trim auxiliary details from returned schemas and results? */
   slim = true;
 
@@ -75,7 +72,7 @@ export class MCPTaskRegistry {
   private tasks: { [key: string]: ITaskRegistryEntry } = {};
 
   constructor(options: IMCPTaskRegistryOptions) {
-    const { repository, filters, logger, slim, strict } = options;
+    const { repository, logger, slim, strict } = options;
     this.logger = logger;
     // only override class defaults when explicitly provided
     if (slim !== undefined) {
@@ -85,9 +82,6 @@ export class MCPTaskRegistry {
       this.strict = strict;
     }
     this.repository = repository;
-    if (filters !== undefined) {
-      this.filters.updateFilters(filters);
-    }
   }
 
   /**
@@ -124,11 +118,11 @@ export class MCPTaskRegistry {
    * Returns all task descriptions by task name, filtered by the current
    * whitelist and blacklist
    */
-  getDescriptions(ignoreFilters = false) {
+  getDescriptions(policy?: IAgentPolicy) {
     const descriptions: { [key: string]: string } = {};
     const entries = Object.entries(this.tasks);
     for (let i = 0; i < entries.length; i++) {
-      if (!ignoreFilters && !this.filters.isAllowedByFilters(entries[i][0])) {
+      if (policy && !policy.enviTool(entries[i][0])) {
         continue;
       }
       descriptions[entries[i][1].displayName] = entries[i][1].description;
@@ -188,7 +182,7 @@ export class MCPTaskRegistry {
       }
     }
 
-    return this.getDescriptions(options?.ignoreFilters);
+    return this.getDescriptions(options?.policy);
   }
 
   /**

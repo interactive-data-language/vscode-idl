@@ -2,6 +2,28 @@
 
 Standalone agents server
 
+## Agent selection and administrative inventory
+
+Chat and tool discovery use the current `agent.mcp` settings. Instruction IDs,
+skills, MCP tools and ENVI tools have independent lists. Matching ignores case
+and surrounding whitespace. An empty whitelist permits all otherwise eligible
+items; a blacklist always takes precedence.
+
+For example, these settings let chat select `idl` but not `envi`:
+
+```json
+{
+  "instructionsWhitelist": ["idl", "envi"],
+  "instructionsBlacklist": [" ENVI "]
+}
+```
+
+`GET /api/chat/instructions` omits `envi`, while
+`GET /api/config/list/agent-instructions` still shows it with `enabled: false`.
+If nothing is selectable, chat returns an empty options array and an empty
+default string. No custom instruction text is added except instructions
+explicitly required by the host.
+
 ## Deferred MCP toolsets
 
 Agent-server conversations initially expose only the `core` MCP tools and a

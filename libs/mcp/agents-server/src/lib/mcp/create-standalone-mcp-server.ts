@@ -15,6 +15,7 @@ import {
 import { MCPServer } from '@idl/mcp/server';
 import { RegisterStaticMCPResources } from '@idl/mcp/server-resources';
 import { RegisterAllMCPTools } from '@idl/mcp/server-tools';
+import { CreateAgentPolicy } from '@idl/mcp/shared';
 import type { WebSocketToolBridge } from '@idl/mcp/websocket';
 import { IDLIndex } from '@idl/parsing/index';
 import type { IAgentServerConfig } from '@idl/types/agents';
@@ -172,6 +173,7 @@ export async function CreateStandaloneMCPServer(
 
   // start the MCP server with the execution callback, mounting on the provided Express app
   MCPServer.start({
+    getPolicy: () => CreateAgentPolicy(config.agent.mcp),
     app,
     logManager: LOG_MANAGER,
     idlExecutionCallback: (id, tool, params) => {
@@ -221,9 +223,6 @@ export async function CreateStandaloneMCPServer(
 
   // register MCP task tools
   if (isEnviInstalled) {
-    RegisterMCPTaskTools(MCPServer.instance, index, {
-      whitelist: config.agent.mcp.enviToolWhitelist,
-      blacklist: config.agent.mcp.enviToolBlacklist,
-    });
+    RegisterMCPTaskTools(MCPServer.instance, index);
   }
 }

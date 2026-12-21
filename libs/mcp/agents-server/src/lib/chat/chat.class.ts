@@ -1,5 +1,5 @@
 import { IDL_AGENT_SERVER } from '@idl/logger';
-import { RuleBasedFilter } from '@idl/mcp/shared';
+import { CreateAgentPolicy } from '@idl/mcp/shared';
 import type { IAgentServerConfig } from '@idl/types/agents';
 import type {
   AvailableModel,
@@ -40,11 +40,6 @@ export class Chat {
    */
   private readonly framework: CopilotChatFramework;
 
-  /**
-   * Filters for which MCP tools are allowed or not
-   */
-  private mcpToolFilters = new RuleBasedFilter();
-
   constructor(
     config: IAgentServerConfig,
     alwaysIncludeInstructions: ChatInstructionType[] = [],
@@ -55,12 +50,6 @@ export class Chat {
     ];
 
     this.framework = new CopilotChatFramework(this, config);
-
-    // update filters
-    this.mcpToolFilters.updateFilters({
-      blacklist: this.config.agent.mcp.mcpToolBlackList,
-      whitelist: this.config.agent.mcp.mcpToolWhitelist,
-    });
   }
 
   /**
@@ -206,7 +195,7 @@ export class Chat {
     const tools: string[] = Object.values(MCP_TOOL_LOOKUP);
 
     // filter and return
-    return tools.filter((val) => this.mcpToolFilters.isAllowedByFilters(val));
+    return tools.filter(CreateAgentPolicy(this.config.agent.mcp).mcpTool);
   }
 
   /**
@@ -214,6 +203,26 @@ export class Chat {
    */
   getStaticHeaders(): Record<string, string> {
     return this.config.agent.llm.config.headers;
+  }
+
+  /**
+   * An empty picker leaves only instructions explicitly required by the host.
+   */
+  getSystemInstructions(
+    selection: ChatInstructionType,
+    toolset: string,
+  ): string {
+    const policy = CreateAgentPolicy(this.config.agent.mcp);
+    const options = MCP_INSTRUCTION_REGISTRY.getInstructionOptionsForUI(policy);
+    if (options.length === 0) {
+      return this.loadManyInstructions([]);
+    }
+    if (!options.some((item) => item.id === selection.toLowerCase())) {
+      throw new Error('Unknown or disabled instruction selection');
+    }
+    return [this.loadManyInstructions(['todo', 'fs', selection]), toolset].join(
+      '\n\n',
+    );
   }
 
   /**
@@ -230,14 +239,16 @@ export class Chat {
    * should be selected by default
    */
   async listChatInstructions(): Promise<ChatInstructionsResponse> {
-    const options = await MCP_INSTRUCTION_REGISTRY.list();
+    const options = await MCP_INSTRUCTION_REGISTRY.list({
+      policy: CreateAgentPolicy(this.config.agent.mcp),
+    });
     const configured = this.config.agent.defaultInstructions;
 
     // configured default must be one of the selectable options
     const defaultInstructions =
       configured !== undefined && options.some((item) => item.id === configured)
         ? configured
-        : options[options.length - 1].id;
+        : (options[options.length - 1]?.id ?? '');
 
     return { options, defaultInstructions };
   }
@@ -330,6 +341,7 @@ export class Chat {
     });
 
     return [...instructions, ...additional]
+      .filter((item) => item !== '')
       .map((item) => this.loadInstructions(item, seen))
       .filter((item) => item.trim())
       .join('\n\n---\n\n');

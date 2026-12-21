@@ -656,14 +656,10 @@ export class CopilotChatFramework {
         sections: {
           custom_instructions: {
             action: 'append',
-            content: [
-              this.parent.loadManyInstructions([
-                'todo',
-                'fs',
-                request.instructions,
-              ]),
+            content: this.parent.getSystemInstructions(
+              request.instructions,
               MCP_TOOLSET_INSTRUCTIONS,
-            ].join('\n\n'),
+            ),
           },
         },
       },

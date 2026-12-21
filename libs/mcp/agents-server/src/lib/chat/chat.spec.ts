@@ -26,7 +26,10 @@ jest.mock('./copilot/copilot-chat-framework.class', () => ({
 }));
 
 function CreateChat(instructions: string[] = []) {
-  return new Chat(copy(DEFAULT_AGENT_SERVER_CONFIG), instructions);
+  const config = copy(DEFAULT_AGENT_SERVER_CONFIG);
+  config.agent.mcp.instructionsWhitelist = ['envi', 'idl', 'envi-idl', 'none'];
+  config.agent.mcp.instructionsBlacklist = ['app-help'];
+  return new Chat(config, instructions);
 }
 
 describe('Chat host instructions', () => {
@@ -43,10 +46,28 @@ describe('Chat host instructions', () => {
     })) {
       MCP_INSTRUCTION_REGISTRY.addInstruction(id, content, true);
     }
-    MCP_INSTRUCTION_REGISTRY.filters.updateFilters({
-      whitelist: ['envi', 'idl', 'envi-idl', 'none'],
-      blacklist: ['app-help'],
-    });
+  });
+
+  it('uses blank instructions when nothing is selectable', async () => {
+    const config = copy(DEFAULT_AGENT_SERVER_CONFIG);
+    config.agent.mcp.instructionsWhitelist = ['not-installed'];
+    const chat = new Chat(config);
+    const result = await chat.listChatInstructions();
+    expect(result).toEqual({ options: [], defaultInstructions: '' });
+    expect(
+      chat.getSystemInstructions(result.defaultInstructions, 'Tools'),
+    ).toBe('');
+    expect(
+      new Chat(config, ['app-help']).getSystemInstructions('', 'Tools'),
+    ).toBe(Join('App help', 'Guide'));
+  });
+
+  it('prevents direct selection of a hidden host instruction', () => {
+    const chat = CreateChat();
+    expect(() => chat.getSystemInstructions('app-help', 'Tools')).toThrow();
+    expect(chat.getSystemInstructions('envi', 'Tools')).toBe(
+      `${Join('Tasks', 'Files', 'ENVI')}\n\nTools`,
+    );
   });
 
   it('preserves the existing composition when the host omits the list', () => {

@@ -7,16 +7,6 @@ import { UpdateServerConfig } from './update-server-config';
 jest.mock('@idl/mcp/analytics-repository', () => ({
   ANALYTICS_REPOSITORY_REGISTRY: { setServers: jest.fn() },
 }));
-jest.mock('@idl/mcp/language-server-tools', () => ({
-  MCP_TASK_REGISTRY: undefined,
-}));
-jest.mock('@idl/mcp/server', () => ({ MCPServer: { isStarted: false } }));
-jest.mock('@idl/mcp/server-tools', () => ({
-  MCP_SKILL_REGISTRY: { filters: { updateFilters: jest.fn() } },
-}));
-jest.mock('../mcp/create-standalone-mcp-server', () => ({
-  MCP_INSTRUCTION_REGISTRY: { filters: { updateFilters: jest.fn() } },
-}));
 
 describe('UpdateServerConfig', () => {
   it('ensures analytics repository URLs have a protocol', () => {

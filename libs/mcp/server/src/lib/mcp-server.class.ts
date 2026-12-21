@@ -1,6 +1,6 @@
 import { ObjectifyError } from '@idl/error-shared';
 import { IDL_MCP_LOG, type LogManager } from '@idl/logger';
-import { RuleBasedFilter } from '@idl/mcp/shared';
+import { CreateAgentPolicy, type IAgentPolicy } from '@idl/mcp/shared';
 import type { IDLIndex } from '@idl/parsing/index';
 import { SimplePromiseQueue, VERSION } from '@idl/shared/extension';
 import { IDL_TRANSLATION } from '@idl/translation';
@@ -69,8 +69,8 @@ export class MCPServer {
   /** The singleton instance */
   private static _instance: MCPServer | undefined;
 
-  /** Filters that determine which tools are enabled */
-  filters = new RuleBasedFilter();
+  /** Resolve current host settings without storing mutable filters. */
+  readonly getPolicy: () => IAgentPolicy;
 
   /** Access IDL index */
   idlIndex: IDLIndex;
@@ -118,6 +118,7 @@ export class MCPServer {
   private usingExternalApp: boolean;
 
   private constructor(options: IMCPServerOptions) {
+    this.getPolicy = options.getPolicy ?? (() => CreateAgentPolicy({}));
     this.logManager = options.logManager;
     this.slimENVIParameters = options.slimENVIParameters ?? true;
     this.idlExecutionCallback = options.idlExecutionCallback;
@@ -155,13 +156,15 @@ export class MCPServer {
   /**
    * Lists the registered tools with their ID, title, description, and icons
    */
-  listTools(): IMCPToolListItem[] {
-    return Object.entries(this.tools).map(([id, tool]) => ({
-      id,
-      title: tool.info.title,
-      description: tool.info.description,
-      icons: tool.info.icons,
-    }));
+  listTools(policy?: IAgentPolicy): IMCPToolListItem[] {
+    return Object.entries(this.tools)
+      .filter(([id]) => !policy || policy.mcpTool(id))
+      .map(([id, tool]) => ({
+        id,
+        title: tool.info.title,
+        description: tool.info.description,
+        icons: tool.info.icons,
+      }));
   }
 
   /**

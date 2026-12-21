@@ -6,6 +6,7 @@ import {
 import { MCPServer } from '@idl/mcp/server';
 import { RegisterStaticMCPResources } from '@idl/mcp/server-resources';
 import { RegisterAllMCPTools } from '@idl/mcp/server-tools';
+import { CreateAgentPolicy } from '@idl/mcp/shared';
 import { IDL_TRANSLATION } from '@idl/translation';
 import { LANGUAGE_SERVER_MESSAGE_LOOKUP } from '@idl/vscode/events/messages';
 
@@ -44,6 +45,7 @@ export function InitializeMCPServer(port: number, isEnviInstalled: boolean) {
   try {
     // start the unified MCP server
     MCPServer.start({
+      getPolicy: () => CreateAgentPolicy(MCP_CONFIG),
       port,
       logManager: IDL_LANGUAGE_SERVER_LOGGER,
       idlExecutionCallback: (executionId, tool, params) => {

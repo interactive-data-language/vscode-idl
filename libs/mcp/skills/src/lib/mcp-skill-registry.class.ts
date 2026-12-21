@@ -4,7 +4,7 @@ import {
   LatestPackages,
   PackageSource,
 } from '@idl/mcp/analytics-repository';
-import { RegistryLocationHelpers, RuleBasedFilter } from '@idl/mcp/shared';
+import { RegistryLocationHelpers } from '@idl/mcp/shared';
 import type { IAnalyticRepository_ServerPackage } from '@idl/types/analytics-repository';
 import { existsSync, readdirSync, readFileSync } from 'fs';
 import { basename, dirname, join } from 'path';
@@ -39,9 +39,6 @@ interface ISkillFolder {
  * Helper class that tracks and manages access to skills
  */
 export class MCPSkillRegistry {
-  /** Object class that handles filtering items from the task registry */
-  filters = new RuleBasedFilter();
-
   /**
    * Lower-case tags that hide skills from listings unless they are requested
    */
@@ -79,12 +76,9 @@ export class MCPSkillRegistry {
   private skills: { [key: string]: ISkill } = {};
 
   constructor(options: IMCPSkillRegistryOptions = {}) {
-    const { repository, filters, hiddenTags, logger } = options;
+    const { repository, hiddenTags, logger } = options;
     this.logger = logger;
     this.repository = repository;
-    if (filters !== undefined) {
-      this.filters.updateFilters(filters);
-    }
     for (const tag of hiddenTags ?? []) {
       this.hiddenTags.add(tag.toLowerCase());
     }
@@ -448,8 +442,7 @@ export class MCPSkillRegistry {
 
     return Object.values(this.skills).filter((skill) => {
       switch (true) {
-        case !options?.ignoreFilters &&
-          !this.filters.isAllowedByFilters(skill.name):
+        case options?.policy?.skill(skill.name) === false:
           return false;
         case !SkillHasTags(skill.tags, requested):
           return false;

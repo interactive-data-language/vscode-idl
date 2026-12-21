@@ -2,7 +2,6 @@ import type { LogManager } from '@idl/logger';
 import type { AnalyticsRepositoryRegistry } from '@idl/mcp/analytics-repository';
 import type {
   IRegistryListOptions,
-  IRuleBasedFilters,
   RegistryLocation,
   RegistryLocation_File,
   RegistryLocation_Memory,
@@ -28,8 +27,6 @@ export const SKILL_TAGS = {
  * Options for creating a skill registry
  */
 export interface IMCPSkillRegistryOptions {
-  /** Initial whitelist and blacklist */
-  filters?: Partial<IRuleBasedFilters>;
   /**
    * Skills with any of these tags are left out of listings unless every one of
    * the tags that they have is in `tags`, or `includeHidden` is set. Compared

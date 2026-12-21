@@ -1,3 +1,4 @@
+import { CreateAgentPolicy } from '@idl/mcp/shared';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
@@ -87,17 +88,23 @@ describe('MCPSkillRegistry folders and tags', () => {
     WriteSkill(folder, 'a', 'a');
     WriteSkill(folder, 'b', 'b', ['ENVI']);
 
-    const registry = new MCPSkillRegistry({ filters: { blacklist: ['A'] } });
+    const registry = new MCPSkillRegistry();
     registry.loadSkillsFromFolder(folder);
 
-    expect(Object.keys(await registry.list({ includeHidden: true }))).toEqual([
-      'b',
+    const [first, second, inventory] = await Promise.all([
+      registry.list({
+        includeHidden: true,
+        policy: CreateAgentPolicy({ skillBlacklist: ['A'] }),
+      }),
+      registry.list({
+        includeHidden: true,
+        policy: CreateAgentPolicy({ skillWhitelist: ['A'] }),
+      }),
+      registry.list({ includeHidden: true }),
     ]);
-    expect(
-      Object.keys(
-        await registry.list({ includeHidden: true, ignoreFilters: true }),
-      ),
-    ).toEqual(['a', 'b']);
+    expect(Object.keys(first)).toEqual(['b']);
+    expect(Object.keys(second)).toEqual(['a']);
+    expect(Object.keys(inventory)).toEqual(['a', 'b']);
   });
 
   it('scans folders again to pick up added and removed skills', async () => {

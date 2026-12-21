@@ -1,7 +1,6 @@
 import type { LogManager } from '@idl/logger';
 import type { AnalyticsRepositoryRegistry } from '@idl/mcp/analytics-repository';
 import type {
-  IRuleBasedFilters,
   RegistryLocation,
   RegistryLocation_File,
   RegistryLocation_Memory,
@@ -13,8 +12,6 @@ import type { ChatInstructionType } from '@idl/types/chat';
  * Options for creating an instructions registry
  */
 export interface IMCPInstructionsRegistryOptions {
-  /** Initial whitelist and blacklist */
-  filters?: Partial<IRuleBasedFilters>;
   /** Local folder to load (and watch) instructions from */
   localDir?: string;
   /** Logger for reporting problems */

@@ -46,7 +46,9 @@ export function RegisterMCPTool_ListSkills(
         content: [
           {
             type: 'text',
-            text: JSON.stringify(await registry.list({ tags })),
+            text: JSON.stringify(
+              await registry.list({ tags, policy: server.getPolicy() }),
+            ),
           },
         ],
       };

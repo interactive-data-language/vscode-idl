@@ -2,10 +2,10 @@
 
 ## 1. Derive access from settings
 
-- [ ] 1.1 Define a shared read-only policy derived from settings. Test whitespace, case, empty lists and blacklist precedence across all four capability types.
-- [ ] 1.2 Replace stored filters in Chat, MCPServer and the three registries with explicit policy inputs. Test simultaneous opposing policies against the same catalog and preserve mandatory host instructions.
-- [ ] 1.3 Remove filter synchronization from UpdateServerConfig and use the policy for configuration inventory. Test enabled flags after live edits and verify repository updates still work.
-- [ ] 1.4 Document selection versus administrative inventory in the agents-server README with an example of overlapping lists.
+- [x] 1.1 Define a shared read-only policy derived from settings. Test whitespace, case, empty lists and blacklist precedence across all four capability types.
+- [x] 1.2 Replace stored filters in Chat, MCPServer and the three registries with explicit policy inputs. Test simultaneous opposing policies against the same catalog and preserve mandatory host instructions.
+- [x] 1.3 Remove filter synchronization from UpdateServerConfig and use the policy for configuration inventory. Test enabled flags after live edits and verify repository updates still work.
+- [x] 1.4 Document selection versus administrative inventory in the agents-server README with an example of overlapping lists.
 
 ## 2. Scope MCP invocations
 

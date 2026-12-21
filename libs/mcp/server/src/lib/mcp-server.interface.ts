@@ -1,4 +1,5 @@
 import type { LogManager } from '@idl/logger';
+import type { IAgentPolicy } from '@idl/mcp/shared';
 import type { IDLIndex } from '@idl/parsing/index';
 import type {
   MCPSendRequestCallback,
@@ -72,6 +73,8 @@ export interface IMCPToolListItem {
  * Options for starting the MCPServer
  */
 export interface IMCPServerOptions {
+  /** Resolve the current host policy for standalone requests. */
+  getPolicy?: () => IAgentPolicy;
   /** Optional external Express app to mount MCP routes on (skips creating a standalone server) */
   app?: Application;
   /** Callback when the server encounters a fatal error */

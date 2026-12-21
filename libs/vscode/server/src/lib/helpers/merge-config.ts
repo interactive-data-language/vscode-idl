@@ -1,5 +1,4 @@
 import type { IFolderRecursion } from '@idl/idl/files';
-import { MCP_TASK_REGISTRY } from '@idl/mcp/language-server-tools';
 import {
   IDL_PROBLEM_CODE_SHORTHAND_CODE_LOOKUP,
   IDL_PROBLEM_CODE_SHORTHAND_LOOKUP,
@@ -248,12 +247,6 @@ export function MergeConfig() {
   MCP_CONFIG.enabled = mcpEnabled;
   MCP_CONFIG.enviToolWhitelist = Array.from(enviToolWhitelistSet);
   MCP_CONFIG.enviToolBlacklist = Array.from(enviToolBlacklistSet);
-
-  // propagate filter changes to the task registry without requiring a server restart
-  MCP_TASK_REGISTRY?.filters?.updateFilters({
-    whitelist: MCP_CONFIG.enviToolWhitelist,
-    blacklist: MCP_CONFIG.enviToolBlacklist,
-  });
 
   return {
     folders: {

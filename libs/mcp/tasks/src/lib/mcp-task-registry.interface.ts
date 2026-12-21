@@ -1,10 +1,6 @@
 import type { LogManager } from '@idl/logger';
 import type { AnalyticsRepositoryRegistry } from '@idl/mcp/analytics-repository';
-import type {
-  IRuleBasedFilters,
-  RegistryLocation,
-  RegistryLocationKind,
-} from '@idl/mcp/shared';
+import type { RegistryLocation, RegistryLocationKind } from '@idl/mcp/shared';
 import type {
   GlobalStructureToken,
   IGlobalIndexedToken,
@@ -15,8 +11,6 @@ import type { z } from 'zod';
  * Options for creating a task registry
  */
 export interface IMCPTaskRegistryOptions {
-  /** Initial whitelist and blacklist */
-  filters?: Partial<IRuleBasedFilters>;
   /** Logger for reporting problems */
   logger: LogManager;
   /** Analytics repositories to pull tasks from */

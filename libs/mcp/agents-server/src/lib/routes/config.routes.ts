@@ -2,6 +2,7 @@ import { FindMatchingIDLInstalls } from '@idl/idl/files';
 import { MCP_TASK_REGISTRY } from '@idl/mcp/language-server-tools';
 import { MCPServer } from '@idl/mcp/server';
 import { MCP_SKILL_REGISTRY } from '@idl/mcp/server-tools';
+import { CreateAgentPolicy, type IAgentPolicy } from '@idl/mcp/shared';
 import {
   AGENT_SERVER_CONFIG_SCHEMA,
   type IAgentServerConfig,
@@ -138,11 +139,11 @@ export function CreateConfigRoutes(
   const addListRoute = <T>(
     path: string,
     label: string,
-    list: () => Promise<T> | T,
+    list: (policy: IAgentPolicy) => Promise<T> | T,
   ) => {
     router.get(path, async (_req, res) => {
       try {
-        res.json(await list());
+        res.json(await list(CreateAgentPolicy(config.agent.mcp)));
       } catch (error) {
         console.error(error);
         res.status(500).json({
@@ -159,13 +160,11 @@ export function CreateConfigRoutes(
   addListRoute<ListAgentInstructionsResponse>(
     '/list/agent-instructions',
     'Agent Instructions',
-    async () =>
-      (await MCP_INSTRUCTION_REGISTRY.list({ ignoreFilters: true })).map(
-        (item) => ({
-          ...item,
-          enabled: MCP_INSTRUCTION_REGISTRY.filters.isAllowedByFilters(item.id),
-        }),
-      ),
+    async (policy) =>
+      (await MCP_INSTRUCTION_REGISTRY.list()).map((item) => ({
+        ...item,
+        enabled: policy.instruction(item.id),
+      })),
   );
 
   /**
@@ -177,10 +176,9 @@ export function CreateConfigRoutes(
   addListRoute<ListAgentSkillsResponse>(
     '/list/agent-skills',
     'Agent Skills',
-    async () =>
+    async (policy) =>
       (
         await MCP_SKILL_REGISTRY.listDetails({
-          ignoreFilters: true,
           includeHidden: true,
         })
       ).map(({ name, description, tags }) => ({
@@ -188,23 +186,27 @@ export function CreateConfigRoutes(
         name,
         description,
         tags,
-        enabled: MCP_SKILL_REGISTRY.filters.isAllowedByFilters(name),
+        enabled: policy.skill(name),
       })),
   );
 
   /**
    * Returns details for the tools our MCP server has, empty until it starts
    */
-  addListRoute<ListMCPToolsResponse>('/list/mcp-tools', 'MCP tools', () => {
-    if (!MCPServer.isStarted) {
-      return [];
-    }
+  addListRoute<ListMCPToolsResponse>(
+    '/list/mcp-tools',
+    'MCP tools',
+    (policy) => {
+      if (!MCPServer.isStarted) {
+        return [];
+      }
 
-    return MCPServer.instance.listTools().map((tool) => ({
-      ...tool,
-      enabled: MCPServer.instance.filters.isAllowedByFilters(tool.id),
-    }));
-  });
+      return MCPServer.instance.listTools().map((tool) => ({
+        ...tool,
+        enabled: policy.mcpTool(tool.id),
+      }));
+    },
+  );
 
   /**
    * Returns descriptions for ENVI tools, empty until the language server has
@@ -213,15 +215,15 @@ export function CreateConfigRoutes(
   addListRoute<ListENVIToolsResponse>(
     '/list/envi-tools',
     'ENVI tools',
-    async () =>
-      Object.entries(
-        (await MCP_TASK_REGISTRY?.list({ ignoreFilters: true })) || {},
-      ).map(([name, description]) => ({
-        id: name,
-        name,
-        description,
-        enabled: !!MCP_TASK_REGISTRY?.filters?.isAllowedByFilters(name),
-      })),
+    async (policy) =>
+      Object.entries((await MCP_TASK_REGISTRY?.list()) ?? {}).map(
+        ([name, description]) => ({
+          id: name,
+          name,
+          description,
+          enabled: policy.enviTool(name),
+        }),
+      ),
   );
 
   /**
