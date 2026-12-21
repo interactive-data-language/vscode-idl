@@ -20,7 +20,7 @@ export function RegisterMCPTool_GetResource(server: MCPServer) {
           .describe('The names of the resources to fetch'),
       },
     },
-    async (id, { resourceNames }) => {
+    async (_context, { resourceNames }) => {
       /** Init results by names of sources */
       const results: { [key: string]: string } = {};
 

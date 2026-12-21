@@ -20,9 +20,9 @@ export function RegisterMCPTool_GetSkill(
         skillName: z.string().describe('The name of the skill to fetch'),
       },
     },
-    async (id, { skillName }) => {
+    async ({ policy }, { skillName }) => {
       // check for invalid ID
-      if (!registry.hasSkill(skillName)) {
+      if (!policy.skill(skillName) || !registry.hasSkill(skillName)) {
         return {
           isError: true,
           content: [

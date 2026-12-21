@@ -23,9 +23,9 @@ export function RegisterMCPTool_RunIDLFile(server: MCPServer) {
           ),
       },
     },
-    async (id, { filePath }) => {
+    async ({ executionId }, { filePath }) => {
       const resp = await server.sendIDLRequest(
-        id,
+        executionId,
         MCP_TOOL_LOOKUP.RUN_IDL_FILE,
         {
           filePath,

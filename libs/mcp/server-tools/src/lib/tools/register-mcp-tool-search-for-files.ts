@@ -33,7 +33,7 @@ export function RegisterMCPTool_SearchForFiles(server: MCPServer) {
           .describe('Set to true to search sub-folders. Default is true.'),
       },
     },
-    async (id, { folderPath, extensions, recursive }) => {
+    async (_context, { folderPath, extensions, recursive }) => {
       /**
        * Make sure folder exists
        */

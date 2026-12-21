@@ -20,7 +20,7 @@ export function RegisterMCPTool_TakeENVIScreenshot(server: MCPServer) {
         'Takes a screenshot of the current ENVI display and returns the image as a base64-encoded JPEG. ENVI must already be running with an active display. **CRITICAL**: If you can, run a sub-agent to retrieve the image and analyze it to reduce token costs.',
       inputSchema: {},
     },
-    async (id) => {
+    async ({ executionId }) => {
       // make sure ENVI is installed
       if (!IS_ENVI_INSTALLED) {
         return {
@@ -36,7 +36,7 @@ export function RegisterMCPTool_TakeENVIScreenshot(server: MCPServer) {
 
       // send request
       const resp = await server.sendIDLRequest(
-        id,
+        executionId,
         MCP_TOOL_LOOKUP.TAKE_ENVI_SCREENSHOT,
         {},
       );

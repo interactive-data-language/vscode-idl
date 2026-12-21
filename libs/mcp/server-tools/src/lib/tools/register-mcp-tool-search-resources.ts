@@ -25,7 +25,7 @@ export function RegisterMCPTool_SearchResources(server: MCPServer) {
           ),
       },
     },
-    async (id, { queries }) => {
+    async (_context, { queries }) => {
       /** Init results */
       let results: string[] = [];
 

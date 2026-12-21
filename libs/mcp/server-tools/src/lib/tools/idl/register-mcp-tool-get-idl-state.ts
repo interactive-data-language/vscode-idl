@@ -41,9 +41,9 @@ export function RegisterMCPTool_GetIDLState(server: MCPServer) {
           .describe('File path required for get-coverage.'),
       },
     },
-    async (id, { action, frameId, filePath }) => {
+    async ({ executionId }, { action, frameId, filePath }) => {
       const resp = await server.sendIDLRequest(
-        id,
+        executionId,
         MCP_TOOL_LOOKUP.GET_IDL_STATE,
         { action, frameId, filePath },
       );

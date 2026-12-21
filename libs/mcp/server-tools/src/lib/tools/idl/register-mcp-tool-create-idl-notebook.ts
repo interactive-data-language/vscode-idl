@@ -42,7 +42,7 @@ export function RegisterMCPTool_CreateIDLNotebook(server: MCPServer) {
           .describe('The content for the IDL Notebook file'),
       },
     },
-    async (id, { filePath, cells }) => {
+    async ({ executionId }, { filePath, cells }) => {
       /**
        * Note: This "sends and IDL request" meaning that it
        * doesn't actually invoke anything in IDL.
@@ -60,7 +60,7 @@ export function RegisterMCPTool_CreateIDLNotebook(server: MCPServer) {
        * This is the helper we use: libs\mcp\idl\src\lib\create-idl-notebook.ts
        */
       const resp = await server.sendIDLRequest(
-        id,
+        executionId,
         MCP_TOOL_LOOKUP.CREATE_IDL_NOTEBOOK,
         {
           filePath: CleanPath(filePath),

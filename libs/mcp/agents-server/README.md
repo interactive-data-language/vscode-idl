@@ -48,12 +48,15 @@ within the current turn. Tools stay loaded for that conversation; repeated loads
 are harmless. Successful loads are restored from the SDK event history when a
 conversation resumes after eviction or a server restart.
 
-The MCP server may still be queried for its full tool catalogue by the SDK.
+The SDK can query the full catalogue permitted by the MCP request's policy.
 Deferral controls which schemas are sent to the model, not server-side
 registration or connection setup. Existing MCP whitelists and blacklists still
 apply: the loader reports excluded tools and fails if a requested group or a
 dependency has no permitted tools. Loading a group neither executes its tools nor
 changes their permissions.
+
+See the [MCP callback contract](../server/README.md#tool-callbacks) for
+dispatch checks, cancellation and shared IDL state.
 
 ## Tool-call log
 

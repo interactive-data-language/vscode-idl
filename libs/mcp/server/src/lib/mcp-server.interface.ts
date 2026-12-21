@@ -2,6 +2,7 @@ import type { LogManager } from '@idl/logger';
 import type { IAgentPolicy } from '@idl/mcp/shared';
 import type { IDLIndex } from '@idl/parsing/index';
 import type {
+  IMCPToolProgress,
   MCPSendRequestCallback,
   MCPToolHTTPResponse,
   MCPToolInvokedCallback,
@@ -11,9 +12,7 @@ import type { NodeStreamableHTTPServerTransport } from '@modelcontextprotocol/no
 import {
   type Icon,
   type McpServer,
-  type ServerContext,
   SUPPORTED_PROTOCOL_VERSIONS,
-  type ToolCallback,
 } from '@modelcontextprotocol/server';
 import type { Application } from 'express';
 import type { z, ZodRawShape } from 'zod';
@@ -27,18 +26,31 @@ export const MCP_SERVER_SUPPORTED_PROTOCOL_VERSIONS: string[] = [
   ...SUPPORTED_PROTOCOL_VERSIONS,
 ];
 
-/**
- * Callback that adds a new argument to each function so that
- * we have an ID we can send/receive progress messages on
- *
- * Note: We define this directly instead of inferring from ToolCallback<Args>
- * to avoid TypeScript's recursive type detection which can be triggered
- * when using nested conditional types with inference.
- */
+/** Identity and permissions resolved by the host, never from tool parameters. */
+export interface IMCPToolScope {
+  /** Settings applicable to this invocation */
+  readonly policy: IAgentPolicy;
+  /** Standalone clients have no chat session. */
+  readonly session?: {
+    readonly agentId: string;
+    readonly sessionId: string;
+  };
+}
+
+/** Application context for a single tool call. */
+export interface IMCPToolExecutionContext extends IMCPToolScope {
+  /** Correlation ID for backend requests */
+  readonly executionId: string;
+  /** Send progress to the originating caller */
+  readonly notify: (progress: IMCPToolProgress) => Promise<void>;
+  /** Cancellation of this call only */
+  readonly signal: AbortSignal;
+}
+
+/** The SDK validates arguments before dispatching a tool. */
 export type MCPToolCallback<Args extends ZodRawShape, Tool extends MCPTools> = (
-  id: string,
+  context: IMCPToolExecutionContext,
   args: z.infer<z.ZodObject<Args>>,
-  extra: ServerContext,
 ) => MCPToolHTTPResponse<Tool> | Promise<MCPToolHTTPResponse<Tool>>;
 
 /**
@@ -73,12 +85,12 @@ export interface IMCPToolListItem {
  * Options for starting the MCPServer
  */
 export interface IMCPServerOptions {
-  /** Resolve the current host policy for standalone requests. */
-  getPolicy?: () => IAgentPolicy;
   /** Optional external Express app to mount MCP routes on (skips creating a standalone server) */
   app?: Application;
   /** Callback when the server encounters a fatal error */
   failCallback: (err: any) => void;
+  /** Resolve the current host policy for standalone requests. */
+  getPolicy?: () => IAgentPolicy;
   /** Callback when an MCP tool runs that requires communication with IDL or ENVI */
   idlExecutionCallback: MCPSendRequestCallback;
   /** Reference to the IDL index which does parsing */
@@ -97,10 +109,10 @@ export interface IMCPServerOptions {
  * Entry stored in the tool registry for each registered tool
  */
 export interface IRegisteredTool {
-  /** Tool info (title, description, inputSchema) after conversion to a full Zod object schema */
-  info: MCPRegistryToolInfo<any>;
-  /** The wrapped callback we pass to sdk McpServer.registerTool */
-  wrappedCb: ToolCallback<z.ZodObject<ZodRawShape>>;
+  /** Capture the schema and matching callback together. */
+  attach: (server: McpServer, resolve: () => IMCPToolScope) => void;
+  /** Public catalog entry */
+  info: IMCPToolListItem;
 }
 
 /**

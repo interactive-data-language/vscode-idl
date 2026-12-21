@@ -9,10 +9,10 @@
 
 ## 2. Scope MCP invocations
 
-- [ ] 2.1 Separate registered definitions and execution behind the MCPServer facade. Verify duplicate rejection, strict schemas and serialized execution with focused tests.
-- [ ] 2.2 Adapt callbacks to a typed invocation context and update standalone and language-server registrations. Type-check consumers and test progress routing and cleanup on success, error and cancellation.
-- [ ] 2.3 Filter discovery and enforce direct and nested access at dispatch. Test denied skill retrieval, instruction selection, ENVI parameter requests and task calls with no backend side effects.
-- [ ] 2.4 Document the callback contract and shared IDL state limitations; verify standalone discovery remains independent of chat toolsets.
+- [x] 2.1 Separate registered definitions and execution behind the MCPServer facade. Verify duplicate rejection, strict schemas and serialized execution with focused tests.
+- [x] 2.2 Adapt callbacks to a typed invocation context and update standalone and language-server registrations. Type-check consumers and test progress routing and cleanup on success, error and cancellation.
+- [x] 2.3 Filter discovery and enforce direct and nested access at dispatch. Test denied skill retrieval, instruction selection, ENVI parameter requests and task calls with no backend side effects.
+- [x] 2.4 Document the callback contract and shared IDL state limitations; verify standalone discovery remains independent of chat toolsets.
 
 ## 3. Connect Copilot to scoped MCP
 

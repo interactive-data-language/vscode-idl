@@ -160,13 +160,20 @@ export class MCPInstructionsRegistry {
    * Reads and resolves instruction content on-demand from disk or memory.
    * Handles dynamic recursive `includes` resolution (e.g., 'idl-envi' loading 'idl' and 'envi').
    */
-  getInstruction(instructionId: string, seen = new Set<string>()): string {
+  getInstruction(
+    instructionId: string,
+    seen = new Set<string>(),
+    policy?: IAgentPolicy,
+  ): string {
     // get lower case ID
     const lc = instructionId.toLowerCase();
 
     // return if no instructions, or we already visited this ID (circular includes)
     if (!(lc in this.instructions) || seen.has(lc)) {
       return '';
+    }
+    if (policy && !policy.instruction(lc)) {
+      throw new Error('Unknown or disabled instruction selection');
     }
     seen.add(lc);
 
@@ -175,7 +182,7 @@ export class MCPInstructionsRegistry {
 
     // get all instructions we require
     const includes = (entry.metadata.includes || []).map((id) =>
-      this.getInstruction(id, seen),
+      this.getInstruction(id, seen, policy),
     );
 
     // file and repository content is raw, so always strip the frontmatter

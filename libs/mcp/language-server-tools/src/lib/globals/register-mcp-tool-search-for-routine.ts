@@ -10,6 +10,7 @@ import { z } from 'zod';
 
 import {
   ENVI_TOOL_ROUTINE_TYPE,
+  IsRoutineAllowed,
   SPECIAL_ROUTINE_TYPES,
 } from './register-mcp-tool-get-routine-docs.interface';
 import {
@@ -74,7 +75,7 @@ export function RegisterMCPTool_ResourcesSearchForRoutine(
           ),
       },
     },
-    async (id, { routines, limit }) => {
+    async ({ policy }, { routines, limit }) => {
       /** Init results, one per query */
       const response: { [key: string]: string[] }[] = [];
 
@@ -102,6 +103,7 @@ export function RegisterMCPTool_ResourcesSearchForRoutine(
             })
             .map((g) => special.toolName(g.meta.display))
             .filter((toolName) => toolName !== undefined)
+            .filter(policy.enviTool)
             .slice(0, limit);
 
           response.push(queryResults);
@@ -129,7 +131,8 @@ export function RegisterMCPTool_ResourcesSearchForRoutine(
               fuzzyLimit: limit,
               workspaceFilter: getWorkspacesCallback(),
             })
-            .map((g) => g.meta.display);
+            .map((g) => g.meta.display)
+            .filter((display) => IsRoutineAllowed(display, policy));
         }
 
         // save results for this query

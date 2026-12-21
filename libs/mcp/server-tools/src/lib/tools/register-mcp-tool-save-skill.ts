@@ -54,7 +54,13 @@ export function RegisterMCPTool_SaveSkill(
           ),
       },
     },
-    async (id, { name, description, tags, content }) => {
+    async ({ policy }, { name, description, tags, content }) => {
+      if (!policy.skill(name)) {
+        return {
+          isError: true,
+          content: [{ type: 'text', text: 'Skill name is not permitted.' }],
+        };
+      }
       /** Check for a problem with what we were sent */
       const problem =
         ValidateSkillName(name) ??

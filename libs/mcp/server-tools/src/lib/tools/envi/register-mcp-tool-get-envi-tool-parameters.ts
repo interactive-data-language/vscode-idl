@@ -40,7 +40,7 @@ export function RegisterMCPTool_GetENVIToolParameters(
           ),
       },
     },
-    async (_id, { toolName }) => {
+    async ({ policy }, { toolName }) => {
       // make sure ENVI is installed
       if (!IS_ENVI_INSTALLED) {
         return {
@@ -55,7 +55,7 @@ export function RegisterMCPTool_GetENVIToolParameters(
       }
 
       // make sure we have the requested task
-      if (!registry.hasTask(toolName)) {
+      if (!policy.enviTool(toolName) || !registry.hasTask(toolName)) {
         return {
           isError: true,
           content: [

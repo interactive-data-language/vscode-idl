@@ -75,7 +75,7 @@ export function RegisterMCPTool_QueryIDLSession(server: MCPServer) {
           ),
       },
     },
-    async (id, { command }) => {
+    async ({ executionId }, { command }) => {
       /**
        * Validate the command
        */
@@ -93,7 +93,7 @@ export function RegisterMCPTool_QueryIDLSession(server: MCPServer) {
       }
 
       const resp = await server.sendIDLRequest(
-        id,
+        executionId,
         MCP_TOOL_LOOKUP.QUERY_IDL_SESSION,
         { command },
       );

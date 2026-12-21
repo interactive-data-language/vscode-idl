@@ -1,5 +1,5 @@
 import { IDL_AGENT_SERVER } from '@idl/logger';
-import { CreateAgentPolicy } from '@idl/mcp/shared';
+import { CreateAgentPolicy, type IAgentPolicy } from '@idl/mcp/shared';
 import type { IAgentServerConfig } from '@idl/types/agents';
 import type {
   AvailableModel,
@@ -214,15 +214,16 @@ export class Chat {
   ): string {
     const policy = CreateAgentPolicy(this.config.agent.mcp);
     const options = MCP_INSTRUCTION_REGISTRY.getInstructionOptionsForUI(policy);
-    if (options.length === 0) {
+    if (options.length === 0 && selection === '') {
       return this.loadManyInstructions([]);
     }
     if (!options.some((item) => item.id === selection.toLowerCase())) {
       throw new Error('Unknown or disabled instruction selection');
     }
-    return [this.loadManyInstructions(['todo', 'fs', selection]), toolset].join(
-      '\n\n',
-    );
+    return [
+      this.loadManyInstructions(['todo', 'fs', selection], policy),
+      toolset,
+    ].join('\n\n');
   }
 
   /**
@@ -314,10 +315,15 @@ export class Chat {
   loadInstructions(
     instructions: ChatInstructionType,
     seen = new Set<string>(),
+    policy?: IAgentPolicy,
   ): string {
     switch (true) {
       case MCP_INSTRUCTION_REGISTRY.hasInstruction(instructions):
-        return MCP_INSTRUCTION_REGISTRY.getInstruction(instructions, seen);
+        return MCP_INSTRUCTION_REGISTRY.getInstruction(
+          instructions,
+          seen,
+          policy,
+        );
       default:
         throw new Error('Unknown instructions type');
     }
@@ -326,7 +332,10 @@ export class Chat {
   /**
    * Appends host instructions and resolves each ID once, including recursive includes.
    */
-  loadManyInstructions(instructions: ChatInstructionType[]) {
+  loadManyInstructions(
+    instructions: ChatInstructionType[],
+    policy?: IAgentPolicy,
+  ) {
     const seen = new Set<string>();
     const additional = this.alwaysIncludeInstructions.filter((id) => {
       if (MCP_INSTRUCTION_REGISTRY.hasInstruction(id)) {
@@ -342,7 +351,11 @@ export class Chat {
 
     return [...instructions, ...additional]
       .filter((item) => item !== '')
-      .map((item) => this.loadInstructions(item, seen))
+      .map((item) => {
+        const required =
+          item === 'todo' || item === 'fs' || additional.includes(item);
+        return this.loadInstructions(item, seen, required ? undefined : policy);
+      })
       .filter((item) => item.trim())
       .join('\n\n---\n\n');
   }

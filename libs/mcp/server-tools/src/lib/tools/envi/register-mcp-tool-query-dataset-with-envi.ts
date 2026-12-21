@@ -53,7 +53,7 @@ export function RegisterMCPTool_QueryDatasetWithENVI(server: MCPServer) {
       },
     },
     async (
-      id,
+      { executionId },
       {
         raster,
         vector,
@@ -99,7 +99,7 @@ export function RegisterMCPTool_QueryDatasetWithENVI(server: MCPServer) {
       }
 
       const resp = await server.sendIDLRequest(
-        id,
+        executionId,
         MCP_TOOL_LOOKUP.QUERY_DATASET_WITH_ENVI,
         {
           dataset,

@@ -1,40 +1,32 @@
-import { ObjectifyError } from '@idl/error-shared';
 import { IDL_MCP_LOG, type LogManager } from '@idl/logger';
 import { CreateAgentPolicy, type IAgentPolicy } from '@idl/mcp/shared';
 import type { IDLIndex } from '@idl/parsing/index';
-import { SimplePromiseQueue, VERSION } from '@idl/shared/extension';
-import { IDL_TRANSLATION } from '@idl/translation';
+import { VERSION } from '@idl/shared/extension';
 import type {
   IMCPToolProgress,
   MCPSendRequestCallback,
-  MCPToolHTTPResponse,
-  MCPToolInvokedCallback,
   MCPToolParams,
   MCPToolResponse,
   MCPTools,
   MCPTools_IDL,
 } from '@idl/types/mcp';
 import { NodeStreamableHTTPServerTransport } from '@modelcontextprotocol/node';
-import {
-  McpServer,
-  type ServerContext,
-  type ToolCallback,
-} from '@modelcontextprotocol/server';
+import { McpServer } from '@modelcontextprotocol/server';
 import express from 'express';
-import { nanoid } from 'nanoid';
-import { z, type ZodRawShape } from 'zod';
+import type { ZodRawShape } from 'zod';
 
 import { LOCAL_IPS } from './local-ips.interface';
 import {
   type IMCPConnection,
   type IMCPServerOptions,
   type IMCPToolListItem,
-  type IRegisteredTool,
   MCP_SERVER_CONFIG,
   MCP_SERVER_SUPPORTED_PROTOCOL_VERSIONS,
   type MCPRegistryToolInfo,
   type MCPToolCallback,
 } from './mcp-server.interface';
+import { MCPToolExecutor } from './mcp-tool-executor.class';
+import { MCPToolRegistry } from './mcp-tool-registry.class';
 
 /**
  * Unified MCP server class that combines:
@@ -69,9 +61,6 @@ export class MCPServer {
   /** The singleton instance */
   private static _instance: MCPServer | undefined;
 
-  /** Resolve current host settings without storing mutable filters. */
-  readonly getPolicy: () => IAgentPolicy;
-
   /** Access IDL index */
   idlIndex: IDLIndex;
 
@@ -81,22 +70,20 @@ export class MCPServer {
   /** Whether ENVI tool schemas and results omit auxiliary details */
   readonly slimENVIParameters: boolean;
 
-  /** Callback when a tool is invoked */
-  toolInvokedCallback: MCPToolInvokedCallback<MCPTools>;
-
   /** Reference to express */
   private app: express.Application;
 
   /** Express app that is listening */
   private appInstance?: ReturnType<express.Application['listen']>;
 
-  /** Tool execution contexts that we are currently handling */
-  private contexts: {
-    [key: string]: ServerContext;
-  } = {};
+  /** Shared queue and active progress routes */
+  private readonly executor: MCPToolExecutor;
 
   /** Callback for error failures */
   private failCallback: (err: any) => void;
+
+  /** Resolve current host settings without storing mutable filters. */
+  private readonly getPolicy: () => IAgentPolicy;
 
   /** Callback for when IDL or ENVI should be invoked */
   private idlExecutionCallback: MCPSendRequestCallback;
@@ -104,15 +91,8 @@ export class MCPServer {
   /** Port server runs on */
   private mcpPort: number;
 
-  /** Queue to throttle MCP server requests - only one tool runs at a time */
-  private toolExecutionQueue = new SimplePromiseQueue();
-
-  /**
-   * Registry of all tools, keyed by tool name.
-   * When a new connection is established, every tool in this registry
-   * gets registered on that connection's SDK McpServer.
-   */
-  private tools: { [name: string]: IRegisteredTool } = {};
+  /** Definitions shared by all stateless requests */
+  private readonly registry: MCPToolRegistry;
 
   /** Whether we are using an externally-provided Express app */
   private usingExternalApp: boolean;
@@ -123,7 +103,11 @@ export class MCPServer {
     this.slimENVIParameters = options.slimENVIParameters ?? true;
     this.idlExecutionCallback = options.idlExecutionCallback;
     this.idlIndex = options.idlIndex;
-    this.toolInvokedCallback = options.toolInvokedCallback;
+    this.executor = new MCPToolExecutor(
+      this.logManager,
+      options.toolInvokedCallback,
+    );
+    this.registry = new MCPToolRegistry(this.executor);
     this.failCallback = options.failCallback;
     this.mcpPort = options.port ?? MCP_SERVER_CONFIG.PORT;
     this.app = options.app ?? express();
@@ -157,110 +141,18 @@ export class MCPServer {
    * Lists the registered tools with their ID, title, description, and icons
    */
   listTools(policy?: IAgentPolicy): IMCPToolListItem[] {
-    return Object.entries(this.tools)
-      .filter(([id]) => !policy || policy.mcpTool(id))
-      .map(([id, tool]) => ({
-        id,
-        title: tool.info.title,
-        description: tool.info.description,
-        icons: tool.info.icons,
-      }));
+    return this.registry.list(policy);
   }
 
   /**
-   * Registers a tool with the MCP server and handles special logic like errors
-   * and progress which individual tools shouldn't manage.
-   *
-   * This also manages concurrent execution of tools so that only one runs
-   * at a time.
-   *
-   * Tools are stored in the registry and automatically registered on all
-   * current and future connections.
-   *
-   * @param name - The tool name
-   * @param info - Tool information (title, description, input schema)
-   * @param cb - Callback function to execute when the tool is invoked
+   * Register a definition for subsequent stateless connections.
    */
   registerTool<Tool extends MCPTools, Args extends ZodRawShape>(
     name: Tool,
     info: MCPRegistryToolInfo<Args>,
     cb: MCPToolCallback<Args, Tool>,
   ) {
-    // Prevent duplicate tool registration
-    if (name in this.tools) {
-      throw new Error(`MCP tool "${name}" is already registered`);
-    }
-
-    // Build the wrapped callback that handles context, queue, and errors
-    const wrappedCb = (async (
-      params: z.infer<z.ZodObject<Args>>,
-      context: ServerContext,
-    ) => {
-      /** Track context */
-      const id = this.registerToolExecutionContext(context);
-
-      // write to logs
-      this.logManager.log({
-        log: IDL_MCP_LOG,
-        type: 'info',
-        content: [`Run MCP tool: "${name}" with ID "${id}"`, params],
-      });
-
-      try {
-        // init result
-        let res!: MCPToolHTTPResponse<Tool>;
-
-        // call invoked callback
-        this.toolInvokedCallback(name, params);
-
-        // run tool one at a time
-        await this.toolExecutionQueue.add(async () => {
-          res = await cb(id, params, context);
-        });
-
-        // cleanup
-        this.removeToolExecutionContext(id);
-
-        // return result
-        return res;
-      } catch (err) {
-        // cleanup
-        this.removeToolExecutionContext(id);
-
-        // write to logs
-        this.logManager.log({
-          log: IDL_MCP_LOG,
-          type: 'error',
-          content: ['Unknown error while executing tool', err],
-          alert: IDL_TRANSLATION.mcp.errors.unknownMCPToolError,
-        });
-
-        return {
-          isError: true,
-          content: [
-            {
-              type: 'text',
-              text: `Unknown error while running tool: ${JSON.stringify(
-                ObjectifyError(err as Error),
-              )}`,
-            },
-          ],
-        };
-      }
-    }) as ToolCallback<z.ZodObject<ZodRawShape>>;
-
-    // try setting tool icons
-    // this.tools[name].info.icons = MCP_IDL_ICONS;
-
-    // Store in registry
-    // tools are added when connections are made
-    this.tools[name] = {
-      info: {
-        ...info,
-        inputSchema: z.strictObject(info.inputSchema),
-      },
-      wrappedCb,
-    };
+    this.registry.register(name, info, cb);
   }
 
   /**
@@ -278,33 +170,7 @@ export class MCPServer {
    * For a given context ID, sends a notification to the agent we are interacting with
    */
   async sendToolExecutionNotification(id: string, progress: IMCPToolProgress) {
-    if (id in this.contexts) {
-      try {
-        await this.contexts[id].mcpReq.notify({
-          method: 'notifications/message',
-          params: {
-            level: 'info',
-            data: progress,
-          },
-        });
-      } catch (err) {
-        // filter out connection errors
-        if (
-          (err as Error).message !== 'Not connected' &&
-          !(err as Error).message.startsWith('No connection established')
-        ) {
-          this.logManager.log({
-            log: IDL_MCP_LOG,
-            type: 'error',
-            content: [
-              'Error while sending tool notification',
-              err,
-              { id, progress },
-            ],
-          });
-        }
-      }
-    }
+    await this.executor.notify(id, progress);
   }
 
   /**
@@ -357,12 +223,7 @@ export class MCPServer {
       },
     );
 
-    // Register all known tools on this new server instance
-    const toolNames = Object.keys(this.tools);
-    for (let i = 0; i < toolNames.length; i++) {
-      const entry = this.tools[toolNames[i]];
-      mcpServer.registerTool(toolNames[i], entry.info, entry.wrappedCb);
-    }
+    this.registry.attach(mcpServer, () => ({ policy: this.getPolicy() }));
 
     // Stateless transport - no session ID tracking across requests
     const transport = new NodeStreamableHTTPServerTransport({
@@ -382,24 +243,6 @@ export class MCPServer {
     await mcpServer.connect(transport);
 
     return { mcpServer, transport };
-  }
-
-  /**
-   * Registers a context and returns an ID for the context
-   */
-  private registerToolExecutionContext(context: ServerContext): string {
-    const id = nanoid();
-    this.contexts[id] = context;
-    return id;
-  }
-
-  /**
-   * Removes a context for a running tool
-   */
-  private removeToolExecutionContext(id: string) {
-    if (id in this.contexts) {
-      delete this.contexts[id];
-    }
   }
 
   /**

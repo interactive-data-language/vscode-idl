@@ -46,7 +46,10 @@ export function RegisterMCPTool_RunENVITool(
           ),
       },
     },
-    async (id, { toolName, inputParameters, interactive }) => {
+    async (
+      { executionId, policy },
+      { toolName, inputParameters, interactive },
+    ) => {
       // make sure ENVI is installed
       if (!IS_ENVI_INSTALLED) {
         return {
@@ -60,7 +63,7 @@ export function RegisterMCPTool_RunENVITool(
         };
       }
 
-      if (!registry.hasTask(toolName)) {
+      if (!policy.enviTool(toolName) || !registry.hasTask(toolName)) {
         return {
           isError: true,
           content: [
@@ -139,7 +142,7 @@ export function RegisterMCPTool_RunENVITool(
       }
 
       const resp = (await server.sendIDLRequest(
-        id,
+        executionId,
         MCP_TOOL_LOOKUP.RUN_ENVI_TOOL,
         params,
       )) as MCPToolResponse<MCPTool_RunENVITool>;

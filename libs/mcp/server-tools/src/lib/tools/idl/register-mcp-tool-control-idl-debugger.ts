@@ -45,9 +45,9 @@ export function RegisterMCPTool_ControlIDLDebugger(server: MCPServer) {
           ),
       },
     },
-    async (id, { action, filePath, line }) => {
+    async ({ executionId }, { action, filePath, line }) => {
       const resp = await server.sendIDLRequest(
-        id,
+        executionId,
         MCP_TOOL_LOOKUP.CONTROL_IDL_DEBUGGER,
         { action, filePath, line },
       );

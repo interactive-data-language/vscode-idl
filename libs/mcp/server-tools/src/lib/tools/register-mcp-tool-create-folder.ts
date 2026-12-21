@@ -21,7 +21,7 @@ export function RegisterMCPTool_CreateFolder(server: MCPServer) {
           .describe('The fully qualified path of the folder to create'),
       },
     },
-    async (id, { folderPath }) => {
+    async (_context, { folderPath }) => {
       try {
         if (existsSync(folderPath)) {
           return {

@@ -27,7 +27,7 @@ export function RegisterMCPTool_ListENVITools(
       description: `Lists all image processing, SAR processing, and spectral analysis tools (ENVI Tools) that ENVI has available. *CRITICAL* load this entire response into your context window to make sure you can properly answer questions. After choosing an ENVI Tool, call "${MCP_TOOL_LOOKUP.GET_ENVI_TOOL_PARAMETERS}" for its parameter schema, then run it with "${MCP_TOOL_LOOKUP.RUN_ENVI_TOOL}". If you have not loaded an ENVI skill, retrieve "envi-image-analysis" from "${MCP_TOOL_LOOKUP.GET_SKILL}" first.`,
       inputSchema: {},
     },
-    async (id, inputParameters) => {
+    async ({ policy }) => {
       // make sure ENVI is installed
       if (!IS_ENVI_INSTALLED) {
         return {
@@ -55,9 +55,7 @@ export function RegisterMCPTool_ListENVITools(
              * - apps/test/client/src/tests/mcp/tools/envi/mcp-test-list-envi-tools.ts
              * - apps/test/client/src/tests/mcp/tools/envi/regression-tests/mcp-test-list-envi-tools-regression.ts
              */
-            text: JSON.stringify(
-              await registry.list({ policy: server.getPolicy() }),
-            ),
+            text: JSON.stringify(await registry.list({ policy })),
           },
         ],
       };

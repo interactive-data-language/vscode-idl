@@ -23,10 +23,10 @@ export function RegisterMCPTool_RunIDLCode(server: MCPServer) {
           ),
       },
     },
-    async (id, { code }) => {
+    async ({ executionId }, { code }) => {
       // send request
       const resp = await server.sendIDLRequest(
-        id,
+        executionId,
         MCP_TOOL_LOOKUP.RUN_IDL_CODE,
         { code },
       );

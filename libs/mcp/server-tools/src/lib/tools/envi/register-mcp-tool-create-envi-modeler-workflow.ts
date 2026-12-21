@@ -198,7 +198,17 @@ export function RegisterMCPTool_CreateENVIModelerWorkflow(
           .describe('Directed connections between node outputs and inputs.'),
       },
     },
-    async (id, { filePath, nodes, edges }) => {
+    async ({ executionId, policy }, { filePath, nodes, edges }) => {
+      if (
+        nodes.some((node) => node.taskName && !policy.enviTool(node.taskName))
+      ) {
+        return {
+          isError: true,
+          content: [
+            { type: 'text', text: 'Workflow contains a disabled task.' },
+          ],
+        };
+      }
       /** Validate the nodes and check for errors */
       const errors = ValidateENVIModelerWorkflow(
         nodes as ENVIModelerNode[],
@@ -258,7 +268,7 @@ export function RegisterMCPTool_CreateENVIModelerWorkflow(
 
       // send request to open the ENVI Modeler Workflow
       const resp = await server.sendIDLRequest(
-        id,
+        executionId,
         MCP_TOOL_LOOKUP.RUN_IDL_CODE,
         { code: `agent_openENVIModelerWorkflow, '${filePath}'` },
       );

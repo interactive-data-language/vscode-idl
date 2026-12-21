@@ -17,7 +17,7 @@ export function RegisterMCPTool_ListAllResources(server: MCPServer) {
       description: `Returns a list of the names of all resources available for IDL. Includes tutorials, how-to guides, example IDL notebooks, and language specifics. This tool provides an alternate way to return resources instead of searching with "${MCP_TOOL_LOOKUP.SEARCH_RESOURCES}". Do not use this to list ENVI's available tools, use the tool "${MCP_TOOL_LOOKUP.LIST_ENVI_TOOLS}" instead. Pass IDs for content you want to retrieve to the tool "${MCP_TOOL_LOOKUP.GET_RESOURCE}" to fetch the resource.`,
       inputSchema: {},
     },
-    async (id) => {
+    async () => {
       return {
         isError: false,
         content: [

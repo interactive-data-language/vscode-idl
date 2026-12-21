@@ -70,6 +70,17 @@ describe('Chat host instructions', () => {
     );
   });
 
+  it('rejects blocked instructions selected directly or through includes', () => {
+    const config = copy(DEFAULT_AGENT_SERVER_CONFIG);
+    config.agent.mcp.instructionsWhitelist = ['envi-idl', 'envi'];
+    const chat = new Chat(config);
+    for (const id of ['idl', 'envi-idl']) {
+      expect(() => chat.getSystemInstructions(id, 'Tools')).toThrow(
+        'Unknown or disabled instruction selection',
+      );
+    }
+  });
+
   it('preserves the existing composition when the host omits the list', () => {
     expect(CreateChat().loadManyInstructions(['todo', 'fs', 'envi'])).toBe(
       Join('Tasks', 'Files', 'ENVI'),

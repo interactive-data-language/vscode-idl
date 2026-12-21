@@ -40,15 +40,13 @@ export function RegisterMCPTool_ListSkills(
           ),
       },
     },
-    async (id, { tags }) => {
+    async ({ policy }, { tags }) => {
       return {
         isError: false,
         content: [
           {
             type: 'text',
-            text: JSON.stringify(
-              await registry.list({ tags, policy: server.getPolicy() }),
-            ),
+            text: JSON.stringify(await registry.list({ tags, policy })),
           },
         ],
       };

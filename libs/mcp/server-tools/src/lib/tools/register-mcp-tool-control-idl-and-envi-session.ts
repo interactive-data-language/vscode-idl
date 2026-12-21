@@ -35,7 +35,7 @@ export function RegisterMCPTool_ControlIDLAndENVISession(server: MCPServer) {
           ),
       },
     },
-    async (id, { action }) => {
+    async ({ executionId }, { action }) => {
       // check actions and make sure ENVI is installed
       if (
         (action === 'restart-envi' ||
@@ -56,7 +56,7 @@ export function RegisterMCPTool_ControlIDLAndENVISession(server: MCPServer) {
       }
 
       const resp = await server.sendIDLRequest(
-        id,
+        executionId,
         MCP_TOOL_LOOKUP.CONTROL_IDL_AND_ENVI_SESSION,
         {
           action,

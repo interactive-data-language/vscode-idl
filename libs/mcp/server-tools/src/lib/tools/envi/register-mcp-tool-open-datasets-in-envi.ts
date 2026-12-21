@@ -83,7 +83,7 @@ export function RegisterMCPTool_OpenDatasetsInENVI(server: MCPServer) {
       },
     },
     async (
-      id,
+      { executionId },
       { rasters, rasterSeries, vectors, resetView, automaticZoom },
     ) => {
       // make sure ENVI is installed
@@ -141,7 +141,7 @@ export function RegisterMCPTool_OpenDatasetsInENVI(server: MCPServer) {
       }
 
       const resp = await server.sendIDLRequest(
-        id,
+        executionId,
         MCP_TOOL_LOOKUP.OPEN_DATASETS_IN_ENVI,
         {
           datasets,

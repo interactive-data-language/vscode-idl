@@ -44,7 +44,8 @@ describe.each([true, false])('ENVI dataset tools with slim=%s', (slim) => {
       rasters: [{ ...raster, order: 0 }],
       vectors: [{ ...vector, order: 1 }],
     });
-    const response = await callback('id', params);
+    const response = await callback({ executionId: 'open' }, params);
+    expect(sendIDLRequest.mock.calls[0][0]).toBe('open');
     const datasets = sendIDLRequest.mock.calls[0][2].datasets;
     expect(datasets).toEqual([
       slim
@@ -82,7 +83,8 @@ describe.each([true, false])('ENVI dataset tools with slim=%s', (slim) => {
     expect(jsonSchema.includes('"auxiliary_url"')).toBe(!slim);
 
     const params = schema.parse({ raster });
-    const response = await callback('id', params);
+    const response = await callback({ executionId: 'query' }, params);
+    expect(sendIDLRequest.mock.calls[0][0]).toBe('query');
     expect(sendIDLRequest.mock.calls[0][2].dataset).toEqual(
       slim
         ? { factory: 'URLRaster', url: 'image.dat', dataset_index: 1 }
