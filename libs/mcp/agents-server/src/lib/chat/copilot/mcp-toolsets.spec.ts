@@ -164,6 +164,24 @@ describe('Copilot MCP toolsets', () => {
     );
   });
 
+  it('does not replay a load whose dependencies are now disabled', async () => {
+    const tools = ['create-envi-modeler-workflow', 'list-envi-tools'];
+    const original = new CopilotMCPToolsets(tools);
+    await original.load('modeler', jest.fn());
+    expect(original.getAvailableTools()).toContain(
+      'mcp:idl-mcp-create-envi-modeler-workflow',
+    );
+
+    const revised = new CopilotMCPToolsets(['create-envi-modeler-workflow']);
+    revised.restore(LoadEvents('modeler', true));
+    expect(
+      revised.getAvailableTools().filter((t) => t.startsWith('mcp:')),
+    ).toEqual([]);
+    await expect(revised.load('modeler', jest.fn())).rejects.toThrow(
+      'envi-processing',
+    );
+  });
+
   it('restores successful loads and dependencies, but not failed or unfinished calls', () => {
     const toolsets = new CopilotMCPToolsets(
       allowedTools.filter((tool) => tool !== 'run-envi-tool'),

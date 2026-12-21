@@ -23,11 +23,11 @@
 
 ## 4. Isolate agent runtimes
 
-- [ ] 4.1 Introduce AgentManager with a default runtime and lazy per-agent Chat/framework instances. Verify two providers use separate credentials and shutdown releases both clients and timers.
-- [ ] 4.2 Scope session cache, SDK persistence and cancellation by agent and conversation. Test matching external IDs, reserved identifiers, restart, eviction and legacy resume after a default change.
-- [ ] 4.3 Apply current policy to core, loaded and restored toolsets. Extend toolset tests to prove removed permissions cannot return through replay.
-- [ ] 4.4 Extract run/cancel and event contracts from chat transport concerns. Test a non-HTTP consumer and verify existing SSE events, titles and to-dos still work.
-- [ ] 4.5 Document session ownership and the future A2A adapter boundary without advertising an A2A endpoint.
+- [x] 4.1 Introduce AgentManager with a default runtime and lazy per-agent Chat/framework instances. Verify two providers use separate credentials and shutdown releases both clients and timers.
+- [x] 4.2 Scope session cache, SDK persistence and cancellation by agent and conversation. Test matching external IDs, reserved identifiers, restart, eviction and legacy resume after a default change.
+- [x] 4.3 Apply current policy to core, loaded and restored toolsets. Extend toolset tests to prove removed permissions cannot return through replay.
+- [x] 4.4 Extract run/cancel and event contracts from chat transport concerns. Test a non-HTTP consumer and verify existing SSE events, titles and to-dos still work.
+- [x] 4.5 Document session ownership and the future A2A adapter boundary without advertising an A2A endpoint.
 
 ## 5. Publish configuration and selection APIs
 

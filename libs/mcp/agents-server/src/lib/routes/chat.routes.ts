@@ -7,6 +7,7 @@ import type {
 } from '@idl/types/chat';
 import { Router } from 'express';
 
+import type { AgentManager } from '../chat/agent-manager.class';
 import type { Chat } from '../chat/chat.class';
 import { ValidateRequestHeaders } from '../helpers/validate-request-headers';
 
@@ -19,8 +20,9 @@ const KEEPALIVE_INTERVAL_MS = 15000;
 /**
  * Create chat routes
  */
-export function CreateChatRoutes(chat: Chat): Router {
+export function CreateChatRoutes(source: AgentManager | Chat): Router {
   const router = Router();
+  const getChat = () => ('resolve' in source ? source.resolve() : source);
 
   /**
    * POST /api/chat/models
@@ -37,6 +39,7 @@ export function CreateChatRoutes(chat: Chat): Router {
         return;
       }
 
+      const chat = getChat();
       const models = await chat.listModels(requestHeaders);
       const defaultModel = await chat.defaultModelID();
       const resp: AvailableModelsResponse = {
@@ -60,7 +63,7 @@ export function CreateChatRoutes(chat: Chat): Router {
   router.get('/example-prompts', (_req, res) => {
     try {
       const resp: ExamplePromptsResponse = {
-        prompts: chat.listExamplePrompts(),
+        prompts: getChat().listExamplePrompts(),
       };
 
       res.json(resp);
@@ -81,7 +84,8 @@ export function CreateChatRoutes(chat: Chat): Router {
    */
   router.get('/instructions', async (_req, res) => {
     try {
-      const resp: ChatInstructionsResponse = await chat.listChatInstructions();
+      const resp: ChatInstructionsResponse =
+        await getChat().listChatInstructions();
       res.json(resp);
     } catch (error) {
       console.error(error);
@@ -101,7 +105,7 @@ export function CreateChatRoutes(chat: Chat): Router {
    */
   router.post('/:sessionId/cancel', async (req, res) => {
     try {
-      await chat.cancelSession(req.params.sessionId);
+      await getChat().cancel(req.params.sessionId);
       res.status(204).end();
     } catch (error) {
       console.error('Error in /:sessionId/cancel endpoint:', error);
@@ -134,6 +138,8 @@ export function CreateChatRoutes(chat: Chat): Router {
         res.status(400).json({ error: headerError });
         return;
       }
+
+      const chat = getChat();
 
       // Set SSE headers
       res.setHeader('Content-Type', 'text/event-stream');

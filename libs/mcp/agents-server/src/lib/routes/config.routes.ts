@@ -39,7 +39,7 @@ import { MCP_INSTRUCTION_REGISTRY } from '../mcp/create-standalone-mcp-server';
 export function CreateConfigRoutes(
   config: IAgentServerConfig,
   configFile?: string,
-  onAgentChange?: () => void,
+  onAgentChange?: (agent: IAgentServerConfig['agent']) => void,
 ): Router {
   /**
    * Snapshot of what the running server was started with, used to figure out
@@ -113,7 +113,7 @@ export function CreateConfigRoutes(
       }
 
       if (!isDeepStrictEqual(config.agent, next.agent)) {
-        onAgentChange?.();
+        onAgentChange?.(next.agent);
       }
 
       // update in place so everything holding the reference sees the change

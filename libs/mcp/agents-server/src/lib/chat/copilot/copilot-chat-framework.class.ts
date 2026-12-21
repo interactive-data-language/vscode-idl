@@ -13,17 +13,13 @@ import {
   MCP_SCOPED_PATH,
   MCPServer,
 } from '@idl/mcp/server';
-import { CreateAgentPolicy } from '@idl/mcp/shared';
 import type { IAgentServerConfig } from '@idl/types/agents';
-import type {
-  ChatMessageRequest,
-  ChatStreamChunk,
-  TodoItem,
-} from '@idl/types/chat';
+import type { TodoItem } from '@idl/types/chat';
 import { join } from 'path';
 
 import { GetCopilotExecutable } from '../../helpers/get-copilot-executable';
 import { GetToolDisplayName } from '../../helpers/get-tool-display-name';
+import type { AgentEvent, AgentRunRequest } from '../agent-runner.interface';
 import type { Chat } from '../chat.class';
 import {
   COPILOT_SESSION_CACHE_CONFIG,
@@ -44,6 +40,29 @@ import { MCP_TOOLSET_INSTRUCTIONS } from './mcp-toolsets.interface';
  */
 const DEFAULT_CLIENT_NAME = 'idl-chat-agent';
 
+/** Reserved for persisted agent conversations, never accepted from clients. */
+const SESSION_PREFIX = 'idl-agent-';
+
+/** Encode both components without case, path separator or delimiter collisions. */
+function GetSessionId(agentId: string, sessionId: string): string {
+  if (
+    typeof sessionId !== 'string' ||
+    !sessionId ||
+    sessionId.toLowerCase().startsWith(SESSION_PREFIX) ||
+    /[/\\\0]/.test(sessionId) ||
+    sessionId === '.' ||
+    sessionId === '..'
+  ) {
+    throw new Error('Invalid or reserved conversation ID.');
+  }
+  // Migration assigns the old single agent this stable ID, not a moving alias.
+  if (agentId === 'default') {
+    return sessionId;
+  }
+  const pair = JSON.stringify([agentId, sessionId]);
+  return SESSION_PREFIX + Buffer.from(pair).toString('hex');
+}
+
 /**
  * Timeout for tool connection and how long tools can run
  */
@@ -52,8 +71,7 @@ const TIMEOUT = 60 * 60 * 1000; // 1 hour
 /**
  * Streaming chat completion service backed by the GitHub Copilot SDK.
  *
- * Sessions persist on disk under `COPILOT_HOME` keyed by the frontend
- * `sessionId`, so multi-turn conversations resume cheaply without replaying
+ * Sessions persist on disk by agent and conversation, so turns resume without replaying
  * history through the agent loop. Tools come from the co-hosted local MCP
  * server plus a small set of internal to-do tools that mutate per-request
  * state.
@@ -82,7 +100,11 @@ export class CopilotChatFramework {
       /**
        * Root folder for things related to chats to live
        */
-      baseDirectory: join(USER_AGENTS_FOLDER, '.copilot'),
+      // Keep legacy SDK short-ID lookups out of the named session namespace.
+      baseDirectory: join(
+        USER_AGENTS_FOLDER,
+        parent.agentId === 'default' ? '.copilot' : '.copilot-agents',
+      ),
       logLevel: 'error',
       // `empty` mode disables all Copilot CLI ambient tools (git, curl, etc.)
       // so only the tools explicitly registered via `availableTools` on each
@@ -112,12 +134,6 @@ export class CopilotChatFramework {
       // eslint-disable-next-line @typescript-eslint/no-empty-function
       onGitHubTelemetry: () => {},
     });
-
-    // start the client
-    this.clientStarted = this.client.start();
-
-    // start evicting sessions that have been idle too long
-    this.cleanupUnusedSessions();
   }
 
   /** Invalidate the current policy revision without waiting for SDK interrupts. */
@@ -181,16 +197,13 @@ export class CopilotChatFramework {
   /**
    * Stream a chat completion using the Copilot SDK.
    *
-   * Subscribes to the session event stream and translates SDK events into the
-   * existing `ChatStreamChunk` SSE wire contract used by the frontend.
-   *
-   * @param request - The chat message request with history and model selection
-   * @yields Chat stream chunks (tokens, tool calls, tool results, done signal, or errors)
+   * Translate SDK events into transport-independent turn events.
    */
-  async *streamChatCompletion(
-    request: ChatMessageRequest,
+  async *streamChatCompletion<Extra extends { type: string } = never>(
+    request: AgentRunRequest,
     connection?: AbortSignal,
-  ): AsyncIterable<ChatStreamChunk> {
+    onStart?: (publish: (event: Extra) => void) => void,
+  ): AsyncIterable<AgentEvent | Extra> {
     const { sessionId } = request;
     if (this.disconnected || this.activeTurns.has(sessionId)) {
       yield {
@@ -215,6 +228,7 @@ export class CopilotChatFramework {
     let unsubscribe: (() => void) | undefined;
 
     try {
+      const sdkId = GetSessionId(this.parent.agentId, sessionId);
       if (connection?.aborted) {
         turn.abort();
       }
@@ -223,16 +237,15 @@ export class CopilotChatFramework {
       turn.signal.throwIfAborted();
 
       // Per-request to-do list, mutated in place by the todo tools.
-      const todos: TodoItem[] = request.currentTodos
-        ? [...request.currentTodos]
-        : [];
+      const todos = request.currentTodos?.map((todo) => ({ ...todo })) ?? [];
 
       binding = MCPServer.instance.bindTurn(
-        { agentId: 'default', sessionId },
-        CreateAgentPolicy(this.config.agent.mcp),
+        { agentId: this.parent.agentId, sessionId },
+        this.parent.policy,
         turn.signal,
       );
       session = await this.getOrCreateSession(
+        sdkId,
         request,
         todos,
         turn.signal,
@@ -241,10 +254,10 @@ export class CopilotChatFramework {
       turn.signal.throwIfAborted();
 
       /** Buffered event queue feeding the async iterator. */
-      const queue: (ChatStreamChunk | null)[] = [];
+      const queue: (AgentEvent | Extra | null)[] = [];
       let resolveNext: (() => void) | undefined;
 
-      const enqueue = (chunk: ChatStreamChunk | null) => {
+      const enqueue = (chunk: AgentEvent | Extra | null) => {
         queue.push(chunk);
         if (resolveNext !== undefined) {
           const fn = resolveNext;
@@ -252,24 +265,6 @@ export class CopilotChatFramework {
           fn();
         }
       };
-
-      /**
-       * If this is our first message, then generate a title in parallel
-       *
-       * To starting our conversation
-       */
-      if (request.conversationHistory.length === 0) {
-        this.parent
-          .generateTitle(request.message, request.model, request.requestHeaders)
-          ?.then((title) => {
-            if (title) {
-              enqueue({ type: 'title', title });
-            }
-          })
-          .catch((err: unknown) => {
-            console.error('[CopilotChatService] Error generating title:', err);
-          });
-      }
 
       /** Map of in-flight tool call id -> tool name (start-event names are authoritative). */
       const toolNameById = new Map<string, string>();
@@ -540,7 +535,10 @@ export class CopilotChatFramework {
                * Special todo update message
                */
               case TODO_TOOL_NAMES.has(toolName):
-                enqueue({ type: 'todo_update', todos: [...todos] });
+                enqueue({
+                  type: 'todo_update',
+                  todos: todos.map((todo) => ({ ...todo })),
+                });
                 break;
               /**
                * Tool success
@@ -609,6 +607,13 @@ export class CopilotChatFramework {
           }
           default:
             break;
+        }
+      });
+
+      // Let the adapter publish alongside SDK events without delaying send or completion.
+      onStart?.((event) => {
+        if (!turn.signal.aborted) {
+          enqueue(event);
         }
       });
 
@@ -685,7 +690,7 @@ export class CopilotChatFramework {
    * Excludes the create-only `sessionId` field.
    */
   private buildSessionConfig(
-    request: ChatMessageRequest,
+    request: AgentRunRequest,
     todos: TodoItem[],
     toolsets: CopilotMCPToolsets,
     signal: AbortSignal,
@@ -798,6 +803,7 @@ export class CopilotChatFramework {
   private async ensureClientStarted(): Promise<void> {
     if (this.clientStarted === undefined) {
       this.clientStarted = this.client.start();
+      this.cleanupUnusedSessions();
     }
     await this.clientStarted;
   }
@@ -807,7 +813,8 @@ export class CopilotChatFramework {
    * doesn't exist on disk yet.
    */
   private async getOrCreateSession(
-    request: ChatMessageRequest,
+    sdkId: string,
+    request: AgentRunRequest,
     todos: TodoItem[],
     signal: AbortSignal,
     binding: string,
@@ -826,13 +833,13 @@ export class CopilotChatFramework {
     let session: CopilotSession;
     let resumed = false;
     try {
-      session = await this.client.resumeSession(request.sessionId, baseConfig);
+      session = await this.client.resumeSession(sdkId, baseConfig);
       resumed = true;
     } catch {
       // Session does not exist yet — create it with the same id.
       signal.throwIfAborted();
       const createConfig: SessionConfig = {
-        sessionId: request.sessionId,
+        sessionId: sdkId,
         ...baseConfig,
       };
       session = await this.client.createSession(createConfig);

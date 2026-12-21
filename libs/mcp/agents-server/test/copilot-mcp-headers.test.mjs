@@ -55,16 +55,31 @@ test('Copilot sends the current turn header for discovery and execution', async 
     key,
     platform === 'win32' ? 'copilot-runtime.exe' : 'copilot-runtime',
   );
-  const client = new CopilotClient({
-    mode: 'empty',
-    baseDirectory: home.path,
-    connection: RuntimeConnection.forStdio({ path, args: [] }),
-    onGitHubTelemetry: () => undefined,
-  });
-  const sessionId = randomUUID();
+  function CreateClient() {
+    return new CopilotClient({
+      mode: 'empty',
+      baseDirectory: home.path,
+      connection: RuntimeConnection.forStdio({ path, args: [] }),
+      onGitHubTelemetry: () => undefined,
+    });
+  }
+  let client = CreateClient();
+  const sessionId = `idl-agent-${Buffer.from(
+    JSON.stringify(['specialist', randomUUID()]),
+  ).toString('hex')}`;
   try {
     await client.start();
-    for (const turn of ['first', 'replacement', 'after-disconnect']) {
+    for (const turn of [
+      'first',
+      'replacement',
+      'after-disconnect',
+      'after-restart',
+    ]) {
+      if (turn === 'after-restart') {
+        await client.stop();
+        client = CreateClient();
+        await client.start();
+      }
       observed.length = 0;
       const config = {
         availableTools: ['mcp:fixture'],
@@ -85,6 +100,7 @@ test('Copilot sends the current turn header for discovery and execution', async 
         turn === 'first'
           ? await client.createSession({ sessionId, ...config })
           : await client.resumeSession(sessionId, config);
+      equal(session.sessionId, sessionId);
       const { mcp } = session.rpc;
       await mcp.list();
       const serverName = 'fixture';

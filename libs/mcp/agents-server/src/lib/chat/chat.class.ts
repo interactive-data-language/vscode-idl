@@ -7,6 +7,7 @@ import type {
   ChatInstructionType,
   ChatMessageRequest,
   ChatStreamChunk,
+  ChatStreamChunk_Title,
   ExamplePrompt,
   TodoItem,
 } from '@idl/types/chat';
@@ -18,15 +19,20 @@ import {
   LOG_MANAGER,
   MCP_INSTRUCTION_REGISTRY,
 } from '../mcp/create-standalone-mcp-server';
+import type {
+  AgentEvent,
+  AgentRunRequest,
+  IAgentRunner,
+} from './agent-runner.interface';
 import { CopilotChatFramework } from './copilot/copilot-chat-framework.class';
 
 /**
- * Public chat service facade. Delegates to either CopilotChatService
- * or LangChainChatService based on the `agent.engine` config option.
- *
- * All consumers import from this module - the engine selection is transparent.
+ * Chat service for one agent revision and its conversations.
  */
-export class Chat {
+export class Chat implements IAgentRunner {
+  /** The same revision governs instructions, SDK tool filters and MCP calls. */
+  readonly policy: IAgentPolicy;
+
   /** Host-selected instruction IDs, separate from user-editable config. */
   private readonly alwaysIncludeInstructions: ChatInstructionType[];
 
@@ -43,13 +49,20 @@ export class Chat {
   constructor(
     config: IAgentServerConfig,
     alwaysIncludeInstructions: ChatInstructionType[] = [],
+    readonly agentId = 'default',
   ) {
     this.config = config;
+    this.policy = CreateAgentPolicy(config.agent.mcp);
     this.alwaysIncludeInstructions = [
       ...new Set(alwaysIncludeInstructions.map((id) => id.toLowerCase())),
     ];
 
     this.framework = new CopilotChatFramework(this, config);
+  }
+
+  /** Cancel only a conversation belonging to this runner. */
+  async cancel(sessionId: string): Promise<void> {
+    await this.framework.cancelSession(sessionId);
   }
 
   /** Revoke the bindings issued under the previous agent settings. */
@@ -62,7 +75,7 @@ export class Chat {
    * underlying conversation/session.
    */
   async cancelSession(sessionId: string): Promise<void> {
-    return this.framework.cancelSession(sessionId);
+    return this.cancel(sessionId);
   }
 
   /**
@@ -200,7 +213,7 @@ export class Chat {
     const tools: string[] = Object.values(MCP_TOOL_LOOKUP);
 
     // filter and return
-    return tools.filter(CreateAgentPolicy(this.config.agent.mcp).mcpTool);
+    return tools.filter(this.policy.mcpTool);
   }
 
   /**
@@ -217,7 +230,7 @@ export class Chat {
     selection: ChatInstructionType,
     toolset: string,
   ): string {
-    const policy = CreateAgentPolicy(this.config.agent.mcp);
+    const policy = this.policy;
     const options = MCP_INSTRUCTION_REGISTRY.getInstructionOptionsForUI(policy);
     if (options.length === 0 && selection === '') {
       return this.loadManyInstructions([]);
@@ -246,7 +259,7 @@ export class Chat {
    */
   async listChatInstructions(): Promise<ChatInstructionsResponse> {
     const options = await MCP_INSTRUCTION_REGISTRY.list({
-      policy: CreateAgentPolicy(this.config.agent.mcp),
+      policy: this.policy,
     });
     const configured = this.config.agent.defaultInstructions;
 
@@ -365,10 +378,39 @@ export class Chat {
       .join('\n\n---\n\n');
   }
 
+  /** Run without chat UI side effects, including title generation. */
+  run(
+    request: AgentRunRequest,
+    signal?: AbortSignal,
+  ): AsyncIterable<AgentEvent> {
+    return this.framework.streamChatCompletion(request, signal);
+  }
+
+  /** Generate a first-message title alongside the accepted turn, never on a raw run. */
   streamChatCompletion(
     request: ChatMessageRequest,
     connection?: AbortSignal,
   ): AsyncIterable<ChatStreamChunk> {
-    return this.framework.streamChatCompletion(request, connection);
+    if (request.conversationHistory.length !== 0) {
+      return this.run(request, connection);
+    }
+    return this.framework.streamChatCompletion<ChatStreamChunk_Title>(
+      request,
+      connection,
+      async (publish) => {
+        try {
+          const title = await this.generateTitle(
+            request.message,
+            request.model,
+            request.requestHeaders,
+          );
+          if (title) {
+            publish({ type: 'title', title });
+          }
+        } catch (error) {
+          console.error('[Chat] Error generating title:', error);
+        }
+      },
+    );
   }
 }

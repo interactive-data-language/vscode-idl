@@ -43,14 +43,11 @@ export class CopilotMCPToolsets {
     const requested = new Set<MCPToolsetName>();
     this.addDependencies(name, requested);
 
-    for (const group of requested) {
-      if (
-        !MCP_TOOLSETS[group].tools.some((tool) => this.allowedTools.has(tool))
-      ) {
-        throw new Error(
-          `Toolset "${group}" has no tools enabled by the server's MCP tool policy.`,
-        );
-      }
+    const disabled = this.disabledGroup(requested);
+    if (disabled !== undefined) {
+      throw new Error(
+        `Toolset "${disabled}" has no tools enabled by the server's MCP tool policy.`,
+      );
     }
 
     await this.loadQueue.add(async () => {
@@ -90,7 +87,14 @@ export class CopilotMCPToolsets {
         const name = pending.get(event.data.toolCallId);
         pending.delete(event.data.toolCallId);
         if (event.data.success && name !== undefined) {
-          this.addDependencies(name, this.loadedToolsets);
+          // Journal success reflects the old policy, not a grant for this revision.
+          const requested = new Set<MCPToolsetName>();
+          this.addDependencies(name, requested);
+          if (this.disabledGroup(requested) === undefined) {
+            for (const group of requested) {
+              this.loadedToolsets.add(group);
+            }
+          }
         }
       }
     }
@@ -124,5 +128,13 @@ export class CopilotMCPToolsets {
         .filter((tool) => this.allowedTools.has(tool))
         .map((tool) => `mcp:${IDL_MCP_NAME}-${tool}`),
     ];
+  }
+
+  /** A load requires at least one permitted tool in each dependency. */
+  private disabledGroup(groups: ReadonlySet<MCPToolsetName>) {
+    return [...groups].find(
+      (group) =>
+        !MCP_TOOLSETS[group].tools.some((tool) => this.allowedTools.has(tool)),
+    );
   }
 }

@@ -29,6 +29,39 @@ lookup and execution. They do not filter `search-for-routine` or
 `get-routine-docs`: when those MCP tools are enabled, users can research
 and write code for tasks that the agent cannot run.
 
+## Session ownership
+
+`AgentManager.resolve()` selects the default agent. Internally, callers can
+also resolve a stable agent ID. An unknown ID fails rather than falling back.
+The current HTTP routes still use the single configured agent.
+
+A conversation belongs to **(agent ID, client session ID)**. For example,
+two agents can both run conversation `42`. Each has its own history, loaded
+toolsets, to-do updates and cancellation. Changing the default changes which
+agent an omitted selection resolves to; it does not transfer history.
+
+The original agent has the stable ID `default` and retains its existing SDK
+session IDs. Other agents use encoded IDs in a separate SDK directory.
+The `idl-agent-` prefix is reserved; clients should send their own conversation
+IDs, never SDK IDs. After idle eviction or restart, successful toolset loads
+are replayed only if their dependencies remain available under current policy.
+
+Each agent starts its own Copilot client on first use. Replacing or removing
+an agent revokes its turns and retires its client without stopping other agents.
+All agents still share the MCP server, serialized execution queue and IDL/ENVI
+state. Separate chat histories do not isolate files, variables or datasets.
+
+### Transport adapters
+
+Resolve an [IAgentRunner](src/lib/chat/agent-runner.interface.ts) once, consume
+`run(request, signal)` as an async event stream and use `cancel(sessionId)` on
+that same runner. Chat adds first-message titles and formats events as SSE.
+
+A future A2A adapter could map task and context IDs to conversations and
+translate these events into task updates. It would need its own caller
+authorization and unattended approval rules, not a second MCP server.
+There is no A2A endpoint.
+
 ## Copilot turn routing
 
 Copilot uses the [scoped MCP endpoint](../server/README.md#http-routing).

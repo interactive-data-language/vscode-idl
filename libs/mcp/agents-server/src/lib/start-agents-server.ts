@@ -6,7 +6,7 @@ import cors from 'cors';
 import express from 'express';
 import type { Server } from 'http';
 
-import { Chat } from './chat/chat.class';
+import { AgentManager } from './chat/agent-manager.class';
 import { API_DOCS_ROUTE } from './docs/api-routes-config';
 import { AssertPortAvailable } from './helpers/assert-port-available';
 import { LoadConfigFromEnv } from './helpers/load-config-from-env';
@@ -79,18 +79,19 @@ export async function StartAgentsServer(
   // apply whitelist/blacklist filters to our registries now that we are booted up
   UpdateServerConfig(config);
 
-  // Initialize chat class
-  const chat = new Chat(config, alwaysIncludeInstructions);
+  const agents = new AgentManager(config, alwaysIncludeInstructions);
 
   // Routes
   app.get('/', (_req, res) => {
     res.send({ message: 'Agents API Server' });
   });
 
-  app.use('/api/chat', CreateChatRoutes(chat));
+  app.use('/api/chat', CreateChatRoutes(agents));
   app.use(
     '/api/config',
-    CreateConfigRoutes(config, configFile, () => chat.cancelActiveTurns()),
+    CreateConfigRoutes(config, configFile, (agent) =>
+      agents.update({ default: agent }, 'default'),
+    ),
   );
   app.use(API_DOCS_ROUTE, CreateDocsRoutes());
 
@@ -146,7 +147,7 @@ export async function StartAgentsServer(
   const stop = async (): Promise<void> => {
     try {
       await websocketBridge.close();
-      await chat.disconnect();
+      await agents.disconnect();
     } catch (err) {
       LOG_MANAGER.log({
         log: IDL_AGENT_SERVER,
