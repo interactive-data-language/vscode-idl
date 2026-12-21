@@ -13,6 +13,7 @@ import type {
 import { NodeStreamableHTTPServerTransport } from '@modelcontextprotocol/node';
 import { McpServer } from '@modelcontextprotocol/server';
 import express from 'express';
+import { nanoid } from 'nanoid';
 import type { ZodRawShape } from 'zod';
 
 import { LOCAL_IPS } from './local-ips.interface';
@@ -20,6 +21,9 @@ import {
   type IMCPConnection,
   type IMCPServerOptions,
   type IMCPToolListItem,
+  type IMCPToolScope,
+  MCP_CONTEXT_HEADER,
+  MCP_SCOPED_PATH,
   MCP_SERVER_CONFIG,
   MCP_SERVER_SUPPORTED_PROTOCOL_VERSIONS,
   type MCPRegistryToolInfo,
@@ -75,6 +79,9 @@ export class MCPServer {
 
   /** Express app that is listening */
   private appInstance?: ReturnType<express.Application['listen']>;
+
+  /** Issued by the host, never populated from HTTP parameters. */
+  private readonly bindings = new Map<string, IMCPToolScope>();
 
   /** Shared queue and active progress routes */
   private readonly executor: MCPToolExecutor;
@@ -135,6 +142,21 @@ export class MCPServer {
       MCPServer._instance.shutdown();
       MCPServer._instance = undefined;
     }
+  }
+
+  /** Bind one immutable policy snapshot to a turn until its owner aborts it. */
+  bindTurn(
+    session: NonNullable<IMCPToolScope['session']>,
+    policy: IAgentPolicy,
+    turnSignal: AbortSignal,
+  ): string {
+    turnSignal.throwIfAborted();
+    const key = nanoid();
+    this.bindings.set(key, { session, policy, turnSignal });
+    turnSignal.addEventListener('abort', () => this.bindings.delete(key), {
+      once: true,
+    });
+    return key;
   }
 
   /**
@@ -204,9 +226,11 @@ export class MCPServer {
 
   /**
    * Create a new McpServer + transport pair for a single request and
-   * register all known tools. Stateless: no session ID, nothing cached.
+   * register permitted tools. Stateless: no session ID, nothing cached.
    */
-  private async createMCPInstanceAndConnection(): Promise<IMCPConnection> {
+  private async createMCPInstanceAndConnection(
+    resolve: () => IMCPToolScope,
+  ): Promise<IMCPConnection> {
     // Create a new SDK McpServer instance
     const mcpServer = new McpServer(
       {
@@ -223,7 +247,7 @@ export class MCPServer {
       },
     );
 
-    this.registry.attach(mcpServer, () => ({ policy: this.getPolicy() }));
+    this.registry.attach(mcpServer, resolve);
 
     // Stateless transport - no session ID tracking across requests
     const transport = new NodeStreamableHTTPServerTransport({
@@ -249,6 +273,7 @@ export class MCPServer {
    * Shut down the server
    */
   private shutdown() {
+    this.bindings.clear();
     // Close express
     if (this.appInstance) {
       this.appInstance.close();
@@ -275,11 +300,10 @@ export class MCPServer {
           'Incoming MCP request',
           {
             method: req.method,
-            endpoint: req.originalUrl,
+            endpoint: req.path,
             protocolMethod: req.body?.method,
             requestId: req.body?.id,
             toolName: req.body?.params?.name,
-            headers: req.headers,
           },
         ],
       });
@@ -322,9 +346,13 @@ export class MCPServer {
      *
      * Creates a new MCP instance and connection for each request
      */
-    router.post('/mcp', async (req: express.Request, res: express.Response) => {
+    const handleRequest = async (
+      req: express.Request,
+      res: express.Response,
+      resolve: () => IMCPToolScope,
+    ) => {
       /** MCP connection, scoped to this request only */
-      const conn = await this.createMCPInstanceAndConnection();
+      const conn = await this.createMCPInstanceAndConnection(resolve);
 
       // Create interval to keep connection alive during long-running tool executions
       // Sends SSE-style heartbeat messages to prevent timeouts
@@ -365,7 +393,28 @@ export class MCPServer {
           });
         }
       }
+    };
+
+    router.post('/mcp', (req, res) => {
+      // A misrouted scoped request must never inherit standalone permissions.
+      if (req.get(MCP_CONTEXT_HEADER) !== undefined) {
+        res.sendStatus(403);
+        return;
+      }
+      return handleRequest(req, res, () => ({ policy: this.getPolicy() }));
     });
+
+    router.post(MCP_SCOPED_PATH, (req, res) => {
+      const scope = this.bindings.get(req.get(MCP_CONTEXT_HEADER) ?? '');
+      if (!scope || scope.turnSignal?.aborted) {
+        res.sendStatus(403);
+        return;
+      }
+      return handleRequest(req, res, () => scope);
+    });
+
+    router.get(MCP_SCOPED_PATH, (_req, res) => res.sendStatus(405));
+    router.delete(MCP_SCOPED_PATH, (_req, res) => res.sendStatus(405));
 
     // GET /mcp — method not allowed, stateless servers don't support the SSE stream
     router.get('/mcp', async (req: express.Request, res: express.Response) => {

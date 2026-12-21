@@ -43,10 +43,11 @@ export class MCPToolExecutor {
     params: z.infer<z.ZodObject<Args>>,
     handler: MCPToolCallback<Args, Tool>,
     resolve: () => IMCPToolScope,
-    signal: AbortSignal,
+    requestSignal: AbortSignal,
     send: IMCPToolExecutionContext['notify'],
   ): Promise<MCPToolHTTPResponse<MCPTools>> {
     const executionId = nanoid();
+    let signal = requestSignal;
     const cleanup = () => this.sinks.delete(executionId);
 
     // The queue signals completion but does not return the handler's result.
@@ -54,8 +55,11 @@ export class MCPToolExecutor {
     try {
       await this.queue.add(async () => {
         // The caller may have cancelled or lost access while waiting.
-        signal.throwIfAborted();
         const scope = resolve();
+        if (scope.turnSignal) {
+          signal = AbortSignal.any([requestSignal, scope.turnSignal]);
+        }
+        signal.throwIfAborted();
         if (!scope.policy.mcpTool(name)) {
           result = {
             isError: true,

@@ -24,6 +24,48 @@ If nothing is selectable, chat returns an empty options array and an empty
 default string. No custom instruction text is added except instructions
 explicitly required by the host.
 
+ENVI task lists control task discovery through `list-envi-tools`, parameter
+lookup and execution. They do not filter `search-for-routine` or
+`get-routine-docs`: when those MCP tools are enabled, users can research
+and write code for tasks that the agent cannot run.
+
+## Copilot turn routing
+
+Copilot uses the [scoped MCP endpoint](../server/README.md#http-routing).
+Each turn gets a fresh binding, even when resuming the same SDK session.
+Only one turn can run per conversation. A second request receives an error
+without replacing or cancelling the first turn.
+
+Completion, cancellation, setup failure, client disconnect, agent settings
+changes and shutdown revoke the binding. A tool waiting in the queue cannot
+start after its turn ends.
+
+To verify header replacement with the installed Copilot runtime, run this
+from the repository root with Node 24.4 or later. The fixture uses a temporary
+session directory and local MCP server, without sending a model prompt.
+
+```sh
+node --test libs/mcp/agents-server/test/copilot-mcp-headers.test.mjs
+```
+
+Visual of turn routing:
+
+```
+Conversation A
+│
+├── User: "Open this raster"
+│   ├── Create binding #1
+│   ├── Agent calls MCP tools
+│   ├── Agent finishes responding
+│   └── Revoke binding #1
+│
+├── User: "Calculate NDVI"
+│   ├── Create binding #2
+│   ├── Agent calls MCP tools
+│   ├── Agent finishes responding
+│   └── Revoke binding #2
+```
+
 ## Deferred MCP toolsets
 
 Agent-server conversations initially expose only the `core` MCP tools and a

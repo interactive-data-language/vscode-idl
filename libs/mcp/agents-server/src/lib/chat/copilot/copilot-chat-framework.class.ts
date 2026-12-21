@@ -8,6 +8,12 @@ import {
   type SessionEvent,
 } from '@github/copilot-sdk';
 import { USER_AGENTS_FOLDER } from '@idl/idl/files';
+import {
+  MCP_CONTEXT_HEADER,
+  MCP_SCOPED_PATH,
+  MCPServer,
+} from '@idl/mcp/server';
+import { CreateAgentPolicy } from '@idl/mcp/shared';
 import type { IAgentServerConfig } from '@idl/types/agents';
 import type {
   ChatMessageRequest,
@@ -53,9 +59,14 @@ const TIMEOUT = 60 * 60 * 1000; // 1 hour
  * state.
  */
 export class CopilotChatFramework {
+  /** Reserve the conversation before the first await, including session setup. */
+  private readonly activeTurns = new Map<string, AbortController>();
   private readonly client: CopilotClient;
   private clientStarted: Promise<void> | undefined;
   private readonly config: IAgentServerConfig;
+  private disconnected = false;
+  /** A settings edit can change the configured port before the host restarts. */
+  private readonly mcpUrl: string;
   private parent: Chat;
   /** Live sessions keyed by frontend `sessionId`, reused across turns instead of being disconnected after every message. */
   private readonly sessionCache = new Map<string, ISessionCacheEntry>();
@@ -64,6 +75,7 @@ export class CopilotChatFramework {
   constructor(parent: Chat, config: IAgentServerConfig) {
     this.parent = parent;
     this.config = config;
+    this.mcpUrl = `http://localhost:${config.server.port}${MCP_SCOPED_PATH}`;
 
     // create client
     this.client = new CopilotClient({
@@ -108,11 +120,23 @@ export class CopilotChatFramework {
     this.cleanupUnusedSessions();
   }
 
+  /** Invalidate the current policy revision without waiting for SDK interrupts. */
+  cancelActiveTurns(): void {
+    for (const id of this.activeTurns.keys()) {
+      void this.cancelSession(id);
+    }
+  }
+
   /**
    * Interrupts the in-flight turn for a cached session, if any, without
    * disconnecting the session — a follow-up message can still resume it.
    */
   async cancelSession(sessionId: string): Promise<void> {
+    const turn = this.activeTurns.get(sessionId);
+    if (!turn || turn.signal.aborted) {
+      return;
+    }
+    turn.abort();
     const entry = this.sessionCache.get(sessionId);
     if (entry === undefined) {
       return;
@@ -128,6 +152,10 @@ export class CopilotChatFramework {
    * Stop the underlying Copilot SDK client. Idempotent.
    */
   async disconnect(): Promise<void> {
+    this.disconnected = true;
+    for (const turn of this.activeTurns.values()) {
+      turn.abort();
+    }
     if (this.clientStarted === undefined) {
       return;
     }
@@ -161,21 +189,56 @@ export class CopilotChatFramework {
    */
   async *streamChatCompletion(
     request: ChatMessageRequest,
+    connection?: AbortSignal,
   ): AsyncIterable<ChatStreamChunk> {
+    const { sessionId } = request;
+    if (this.disconnected || this.activeTurns.has(sessionId)) {
+      yield {
+        type: 'error',
+        error: this.disconnected
+          ? 'Chat is disconnected.'
+          : 'A turn is already active for this conversation.',
+      };
+      return;
+    }
+    const turn = new AbortController();
+    this.activeTurns.set(sessionId, turn);
+    let binding: string | undefined;
+    const redact = (message: string) =>
+      binding ? message.split(binding).join('[redacted]') : message;
+    const onClose = () => void this.cancelSession(sessionId);
+    connection?.addEventListener('abort', onClose, { once: true });
+
     /** Active session for this request, reused across turns via the cache. */
     let session: CopilotSession | undefined;
     /** Unsubscribes the event handler registered below, called in finally. */
     let unsubscribe: (() => void) | undefined;
 
     try {
+      if (connection?.aborted) {
+        turn.abort();
+      }
+      turn.signal.throwIfAborted();
       await this.ensureClientStarted();
+      turn.signal.throwIfAborted();
 
       // Per-request to-do list, mutated in place by the todo tools.
       const todos: TodoItem[] = request.currentTodos
         ? [...request.currentTodos]
         : [];
 
-      session = await this.getOrCreateSession(request, todos);
+      binding = MCPServer.instance.bindTurn(
+        { agentId: 'default', sessionId },
+        CreateAgentPolicy(this.config.agent.mcp),
+        turn.signal,
+      );
+      session = await this.getOrCreateSession(
+        request,
+        todos,
+        turn.signal,
+        binding,
+      );
+      turn.signal.throwIfAborted();
 
       /** Buffered event queue feeding the async iterator. */
       const queue: (ChatStreamChunk | null)[] = [];
@@ -256,6 +319,14 @@ export class CopilotChatFramework {
         return display === stripped && toolTitle ? toolTitle : display;
       };
 
+      // An interrupt can finish without an SDK abort event, e.g. on shutdown.
+      const cancelled = () => enqueue({ type: 'cancelled' });
+      turn.signal.addEventListener('abort', cancelled, { once: true });
+      const finish = () => {
+        turn.signal.removeEventListener('abort', cancelled);
+        turn.abort();
+        enqueue(null);
+      };
       unsubscribe = session.on((event: SessionEvent) => {
         // TraceCopilotEvent(event);
         const timestamp = Date.parse(event.timestamp);
@@ -267,8 +338,7 @@ export class CopilotChatFramework {
             // User-requested interruption via interruptMainTurn(); keep the
             // session alive, just end this turn's stream.
             closeReasoning();
-            enqueue({ type: 'cancelled' });
-            enqueue(null);
+            turn.abort();
             break;
           }
 
@@ -419,11 +489,10 @@ export class CopilotChatFramework {
            * for our turn
            */
           case 'session.error': {
-            // don't reuse a session that reported an error
-            this.disconnectSession(request.sessionId);
             closeReasoning();
-            enqueue({ type: 'error', error: event.data.message });
-            enqueue(null);
+            enqueue({ type: 'error', error: redact(event.data.message) });
+            finish();
+            void this.disconnectSession(request.sessionId);
             break;
           }
 
@@ -431,7 +500,7 @@ export class CopilotChatFramework {
            * We are ready for user input
            */
           case 'session.idle': {
-            enqueue(null);
+            finish();
             break;
           }
 
@@ -555,14 +624,15 @@ export class CopilotChatFramework {
         .catch((err: unknown) => {
           enqueue({
             error:
-              err instanceof Error ? err.message : 'Failed to send message',
+              err instanceof Error
+                ? redact(err.message)
+                : 'Failed to send message',
             type: 'error',
           });
-          enqueue(null);
+          finish();
         });
 
       // Drain the queue until a terminator (null) is encountered.
-      let terminatedEarly = false;
       drain: while (true) {
         if (queue.length === 0) {
           await new Promise<void>((resolve) => {
@@ -584,23 +654,28 @@ export class CopilotChatFramework {
 
         // check for exit
         if (next.type === 'error' || next.type === 'cancelled') {
-          terminatedEarly = true;
-          break drain;
+          return;
         }
       }
 
       await sendPromise;
-      if (!terminatedEarly) {
-        yield { type: 'done' };
-      }
+      yield { type: 'done' };
     } catch (error) {
-      console.error('[CopilotChatService] Chat completion error:', error);
-      yield {
-        error:
-          error instanceof Error ? error.message : 'Unknown error occurred',
-        type: 'error',
-      };
+      if (turn.signal.aborted) {
+        yield { type: 'cancelled' };
+        return;
+      }
+      turn.abort();
+      const message =
+        error instanceof Error
+          ? redact(error.message)
+          : 'Unknown error occurred';
+      console.error('[CopilotChatService] Chat completion error:', message);
+      yield { error: message, type: 'error' };
     } finally {
+      connection?.removeEventListener('abort', onClose);
+      turn.abort();
+      this.activeTurns.delete(sessionId);
       unsubscribe?.();
     }
   }
@@ -613,10 +688,13 @@ export class CopilotChatFramework {
     request: ChatMessageRequest,
     todos: TodoItem[],
     toolsets: CopilotMCPToolsets,
+    signal: AbortSignal,
+    binding: string,
   ): ResumeSessionConfig {
     const tools = [
       ...RegisterMCPToolsForToDos(todos),
       RegisterMCPTool_LoadToolset(toolsets, async (availableTools) => {
+        signal.throwIfAborted();
         const entry = this.sessionCache.get(request.sessionId);
         if (entry === undefined) {
           throw new Error('The chat session is no longer connected.');
@@ -624,7 +702,6 @@ export class CopilotChatFramework {
         await entry.session.rpc.options.update({ availableTools });
       }),
     ];
-    const port = this.config.server.port;
 
     const sessionConfig: ResumeSessionConfig = {
       availableTools: toolsets.getAvailableTools(),
@@ -637,7 +714,8 @@ export class CopilotChatFramework {
       mcpServers: {
         [IDL_MCP_NAME]: {
           type: 'http',
-          url: `http://localhost:${port}/mcp`,
+          url: this.mcpUrl,
+          headers: { [MCP_CONTEXT_HEADER]: binding },
           tools: this.parent.getAllowedTools(),
           timeout: TIMEOUT,
         },
@@ -683,7 +761,10 @@ export class CopilotChatFramework {
       const now = Date.now();
       for (const [sessionId, entry] of this.sessionCache.entries()) {
         const idle = now - entry.lastActivity;
-        if (idle >= COPILOT_SESSION_CACHE_CONFIG.SESSION_IDLE_TIMEOUT) {
+        if (
+          !this.activeTurns.has(sessionId) &&
+          idle >= COPILOT_SESSION_CACHE_CONFIG.SESSION_IDLE_TIMEOUT
+        ) {
           this.disconnectSession(sessionId);
         }
       }
@@ -728,11 +809,19 @@ export class CopilotChatFramework {
   private async getOrCreateSession(
     request: ChatMessageRequest,
     todos: TodoItem[],
+    signal: AbortSignal,
+    binding: string,
   ): Promise<CopilotSession> {
     const cached = this.sessionCache.get(request.sessionId);
     const toolsets =
       cached?.toolsets ?? new CopilotMCPToolsets(this.parent.getAllowedTools());
-    const baseConfig = this.buildSessionConfig(request, todos, toolsets);
+    const baseConfig = this.buildSessionConfig(
+      request,
+      todos,
+      toolsets,
+      signal,
+      binding,
+    );
 
     let session: CopilotSession;
     let resumed = false;
@@ -741,11 +830,18 @@ export class CopilotChatFramework {
       resumed = true;
     } catch {
       // Session does not exist yet — create it with the same id.
+      signal.throwIfAborted();
       const createConfig: SessionConfig = {
         sessionId: request.sessionId,
         ...baseConfig,
       };
       session = await this.client.createSession(createConfig);
+    }
+
+    if (signal.aborted) {
+      this.sessionCache.delete(request.sessionId);
+      await session.disconnect();
+      signal.throwIfAborted();
     }
 
     // save to recent cache

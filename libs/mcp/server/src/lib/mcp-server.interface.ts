@@ -35,7 +35,13 @@ export interface IMCPToolScope {
     readonly agentId: string;
     readonly sessionId: string;
   };
+  /** Revoked when the owning turn ends, including while a call is queued. */
+  readonly turnSignal?: AbortSignal;
 }
+
+/** Internal HTTP transport for chat turns, separate from standalone MCP. */
+export const MCP_SCOPED_PATH = '/mcp/scoped';
+export const MCP_CONTEXT_HEADER = 'X-Agent-Context';
 
 /** Application context for a single tool call. */
 export interface IMCPToolExecutionContext extends IMCPToolScope {

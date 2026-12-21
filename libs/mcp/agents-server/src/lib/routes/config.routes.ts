@@ -1,3 +1,5 @@
+import { isDeepStrictEqual } from 'node:util';
+
 import { FindMatchingIDLInstalls } from '@idl/idl/files';
 import { MCP_TASK_REGISTRY } from '@idl/mcp/language-server-tools';
 import { MCPServer } from '@idl/mcp/server';
@@ -37,6 +39,7 @@ import { MCP_INSTRUCTION_REGISTRY } from '../mcp/create-standalone-mcp-server';
 export function CreateConfigRoutes(
   config: IAgentServerConfig,
   configFile?: string,
+  onAgentChange?: () => void,
 ): Router {
   /**
    * Snapshot of what the running server was started with, used to figure out
@@ -107,6 +110,10 @@ export function CreateConfigRoutes(
           error: err instanceof Error ? err.message : 'Failed to save config',
         });
         return;
+      }
+
+      if (!isDeepStrictEqual(config.agent, next.agent)) {
+        onAgentChange?.();
       }
 
       // update in place so everything holding the reference sees the change

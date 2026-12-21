@@ -16,10 +16,10 @@
 
 ## 3. Connect Copilot to scoped MCP
 
-- [ ] 3.1 Verify SDK header forwarding with a local HTTP fixture covering discovery, execution and resumed sessions with a replacement binding.
-- [ ] 3.2 Add a localhost-only scoped endpoint and binding lookup. Test missing, unknown and revoked bindings, unchanged standalone access and absence of binding values in logs.
-- [ ] 3.3 Issue turn bindings in Copilot session configuration and revoke on all exit paths. Test overlapping turns, failed setup, disconnect and revocation while queued.
-- [ ] 3.4 Document standalone versus scoped routing and confirm examples do not expose binding values.
+- [x] 3.1 Verify SDK header forwarding with a local HTTP fixture covering discovery, execution and resumed sessions with a replacement binding.
+- [x] 3.2 Add a localhost-only scoped endpoint and binding lookup. Test missing, unknown and revoked bindings, unchanged standalone access and absence of binding values in logs.
+- [x] 3.3 Issue turn bindings in Copilot session configuration and revoke on all exit paths. Test overlapping turns, failed setup, disconnect and revocation while queued.
+- [x] 3.4 Document standalone versus scoped routing and confirm examples do not expose binding values.
 
 ## 4. Isolate agent runtimes
 

@@ -57,11 +57,20 @@ describe('MCP tool registry', () => {
   it('rechecks permissions and cancellation after waiting in the queue', async () => {
     const executor = Executor();
     const controller = new AbortController();
+    const turn = new AbortController();
     const send = jest.fn();
     const handler = jest.fn().mockReturnValue(OK);
     const signal = new AbortController().signal;
     let scope = Scope();
     const first = executor.execute(NAME, {}, () => OK, Scope, signal, send);
+    const revoked = executor.execute(
+      NAME,
+      {},
+      handler,
+      () => ({ ...Scope(), turnSignal: turn.signal }),
+      signal,
+      send,
+    );
     const denied = executor.execute(
       NAME,
       {},
@@ -80,7 +89,9 @@ describe('MCP tool registry', () => {
     );
     scope = { policy: CreateAgentPolicy({ mcpToolBlackList: [NAME] }) };
     controller.abort();
+    turn.abort();
     expect((await first).isError).toBe(false);
+    expect((await revoked).isError).toBe(true);
     expect((await denied).isError).toBe(true);
     expect((await cancelled).isError).toBe(true);
     expect(handler).not.toHaveBeenCalled();

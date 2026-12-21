@@ -52,6 +52,11 @@ export class Chat {
     this.framework = new CopilotChatFramework(this, config);
   }
 
+  /** Revoke the bindings issued under the previous agent settings. */
+  cancelActiveTurns(): void {
+    this.framework.cancelActiveTurns();
+  }
+
   /**
    * Interrupts the in-flight turn for a session, if any, without ending the
    * underlying conversation/session.
@@ -362,7 +367,8 @@ export class Chat {
 
   streamChatCompletion(
     request: ChatMessageRequest,
+    connection?: AbortSignal,
   ): AsyncIterable<ChatStreamChunk> {
-    return this.framework.streamChatCompletion(request);
+    return this.framework.streamChatCompletion(request, connection);
   }
 }

@@ -151,21 +151,25 @@ export function CreateChatRoutes(chat: Chat): Router {
         }
       }, KEEPALIVE_INTERVAL_MS);
 
-      // Fallback for clients that abort the fetch/connection directly instead
-      // of calling the explicit cancel endpoint (e.g. tab closed mid-stream).
-      // `cancelSession` is idempotent, so a race with the explicit call is safe.
-      req.on('close', () => {
+      // Only this response owns the turn. A rejected overlapping request
+      // must not interrupt the conversation that was already running.
+      const connection = new AbortController();
+      res.once('close', () => {
         if (!res.writableEnded) {
-          chat.cancelSession(request.sessionId).catch((err) => {
-            console.error('Error cancelling session on close:', err);
-          });
+          connection.abort();
         }
       });
 
       try {
         // Stream the response — let the generator run to exhaustion so the
         // optional 'title' chunk (emitted after 'done') is also sent.
-        for await (const chunk of chat.streamChatCompletion(request)) {
+        for await (const chunk of chat.streamChatCompletion(
+          request,
+          connection.signal,
+        )) {
+          if (connection.signal.aborted) {
+            return;
+          }
           // Format as SSE
           const sseData = `data: ${JSON.stringify(chunk)}\n\n`;
           res.write(sseData);

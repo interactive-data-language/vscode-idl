@@ -88,7 +88,10 @@ export async function StartAgentsServer(
   });
 
   app.use('/api/chat', CreateChatRoutes(chat));
-  app.use('/api/config', CreateConfigRoutes(config, configFile));
+  app.use(
+    '/api/config',
+    CreateConfigRoutes(config, configFile, () => chat.cancelActiveTurns()),
+  );
   app.use(API_DOCS_ROUTE, CreateDocsRoutes());
 
   // Error handling middleware

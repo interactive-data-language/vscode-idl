@@ -28,7 +28,11 @@ describe('Configuration inventory', () => {
   it('keeps disabled items visible and updates enabled flags after a PUT', async () => {
     const config = copy(DEFAULT_AGENT_SERVER_CONFIG);
     const app = express();
-    app.use(express.json(), CreateConfigRoutes(config));
+    const onAgentChange = jest.fn();
+    app.use(
+      express.json(),
+      CreateConfigRoutes(config, undefined, onAgentChange),
+    );
     const server = app.listen(0, '127.0.0.1');
     try {
       await once(server, 'listening');
@@ -54,6 +58,7 @@ describe('Configuration inventory', () => {
           body: JSON.stringify({ agent: { mcp } }),
         });
         expect(update.status).toBe(200);
+        expect(onAgentChange).toHaveBeenCalledTimes(enabled ? 2 : 1);
         for (const list of [
           'mcp-tools',
           'agent-instructions',

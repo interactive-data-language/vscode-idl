@@ -2,6 +2,20 @@
 
 Helper lib with startup info for the MCP server that is included with the extension for VSCode
 
+## HTTP routing
+
+Both routes accept stateless MCP POST requests from localhost:
+
+- `/mcp` is for standalone clients. It uses the current host policy and does
+  not require a chat session.
+- `/mcp/scoped` is internal to the agents server. The server resolves the
+  `X-Agent-Context` header to a turn's policy and conversation. Missing,
+  unknown and revoked bindings return HTTP 403 without invoking a tool.
+
+The standalone route rejects requests carrying the scoped header rather
+than substituting host permissions. Keep binding values out of URLs, logs
+and client configuration files. The host supplies them to the SDK in memory.
+
 ## Tool callbacks
 
 Register a definition once with `server.registerTool(name, info, handler)`.
