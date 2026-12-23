@@ -91,7 +91,7 @@ describe('loading modular global documentation', () => {
     rmSync(outDir, { recursive: true, force: true });
   });
 
-  it('loads manifest order, accepts empty modules, and ignores unlisted files', () => {
+  it('sorts tokens, accepts empty modules, and ignores unlisted files', () => {
     const manifest = WriteFixture();
     manifest.modules.reverse();
     WriteManifest(manifest);
@@ -101,11 +101,11 @@ describe('loading modular global documentation', () => {
     LoadGlobal();
 
     expect(IDL_GLOBAL_TOKENS.map((token) => token.name)).toEqual([
-      'machineLearning',
       'deepLearning',
       'envi',
-      'native',
       'library',
+      'machineLearning',
+      'native',
     ]);
     expect(PopulateReserved).toHaveBeenCalledWith(IDL_GLOBAL_TOKENS);
     expect(
@@ -122,8 +122,8 @@ describe('loading modular global documentation', () => {
     LoadGlobal({ internal: true, 'envi-dl': true });
 
     expect(IDL_GLOBAL_TOKENS.map((token) => token.name)).toEqual([
-      'native',
       'deepLearning',
+      'native',
     ]);
     LoadGlobal({ idl: true });
     expect(IDL_GLOBAL_TOKENS.map((token) => token.name)).toEqual(['library']);
@@ -141,7 +141,13 @@ describe('loading modular global documentation', () => {
   it('loads all modules once in tests despite source preferences', () => {
     IDL_INDEX_OPTIONS.IS_TEST = true;
     LoadGlobal({});
-    expect(IDL_GLOBAL_TOKENS).toEqual(tokens);
+    expect(IDL_GLOBAL_TOKENS).toEqual([
+      tokens[3],
+      tokens[2],
+      tokens[1],
+      tokens[4],
+      tokens[0],
+    ]);
     const loaded = IDL_GLOBAL_TOKENS;
     WriteFixture([]);
     LoadGlobal({ internal: true });
