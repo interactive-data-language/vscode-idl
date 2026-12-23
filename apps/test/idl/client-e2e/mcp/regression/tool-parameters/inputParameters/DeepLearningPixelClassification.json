@@ -75,7 +75,6 @@
     "output_class_activation_raster_uri": {
       "description": [
         "Specify fully-qualified path for 'output_class_activation_raster'.",
-        "",
         "The file extension should match '.dat'"
       ],
       "default": "!",
@@ -84,7 +83,6 @@
     "output_classification_raster_uri": {
       "description": [
         "Specify fully-qualified path for 'output_classification_raster'.",
-        "",
         "The file extension should match '.dat'"
       ],
       "default": "!",

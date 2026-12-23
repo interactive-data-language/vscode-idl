@@ -53,8 +53,7 @@
     "output_raster_uri": {
       "description": [
         "Specify fully-qualified path for 'output_raster'.",
-        "",
-        "The file extension should match '.dat'"
+        "The file extension should match '.tif'"
       ],
       "default": "!",
       "type": "string"

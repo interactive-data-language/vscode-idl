@@ -62,7 +62,6 @@
     "output_vector_uri": {
       "description": [
         "Specify fully-qualified path for 'output_vector'.",
-        "",
         "The file extension should match '.shp'"
       ],
       "default": "!",

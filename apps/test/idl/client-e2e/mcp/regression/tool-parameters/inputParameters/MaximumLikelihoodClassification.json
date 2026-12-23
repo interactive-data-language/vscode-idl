@@ -82,7 +82,6 @@
     "output_raster_uri": {
       "description": [
         "Specify fully-qualified path for 'output_raster'.",
-        "",
         "The file extension should match '.dat'"
       ],
       "default": "!",
@@ -91,7 +90,6 @@
     "output_rule_raster_uri": {
       "description": [
         "Specify fully-qualified path for 'output_rule_raster'.",
-        "",
         "The file extension should match '.dat'"
       ],
       "default": "!",
