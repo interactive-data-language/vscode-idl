@@ -72,7 +72,7 @@ pro vscode_createManifest, packageDir, debug = debug, $
         ; Check for skills
         ;-
         strcmp(key, 'agent_skills', /fold_case): begin
-          vscode_createManifest_manageSkills, dir, metadata, value
+          vscode_createManifest_manageSkills, dir, metadata, value, manifest['tags']
           vscode_createManifest_addTag, manifest['tags'], 'Agent Skill'
         end
 
@@ -116,27 +116,11 @@ pro vscode_createManifest, packageDir, debug = debug, $
         end
 
         ;+
-        ; Check for ENVI Tool Workflows
-        ;-
-        strcmp(key, 'envi_tool_workflows', /fold_case): begin
-          vscode_createManifest_manageToolWorkflows, 'envi_tool_workflows', dir, metadata, value
-          vscode_createManifest_addTag, manifest['tags'], 'ENVI Tool Workflow'
-        end
-
-        ;+
         ; Check for IDL tasks
         ;-
         strcmp(key, 'idl_tasks', /fold_case): begin
           vscode_createManifest_manageTasks, 'idl_tasks', dir, metadata, vscode_createManifest_expandGlobs(dir, value)
           vscode_createManifest_addTag, manifest['tags'], 'IDL Task'
-        end
-
-        ;+
-        ; Check for IDL tool workflows
-        ;-
-        strcmp(key, 'idl_tool_workflows', /fold_case): begin
-          vscode_createManifest_manageToolWorkflows, 'idl_tool_workflows', dir, metadata, value
-          vscode_createManifest_addTag, manifest['tags'], 'IDL Tool Workflow'
         end
 
         else: begin

@@ -98,7 +98,7 @@ pro IDLTestFramework::generateTestSummary
 
   ; get our test summary which will grab the number
   ; of tests that we ran
-  summary = self._getTestSummary()
+  !null = self._getTestSummary()
 
   ; get the test analysis
   analysis = self._getTestAnalysis(self.dir)
@@ -232,13 +232,8 @@ end
 ;
 ; :Returns: String | Array<String>
 ;
-; :Keywords:
-;   fancy: in, optional, Boolean
-;     Forces the generation of "fancy" strings which have a
-;     check mark or an x if there is an error.
-;
 ;-
-function IDLTestFramework::_getTestSummary, fancy = fancy
+function IDLTestFramework::_getTestSummary
   compile_opt idl2, hidden
   if ~self.debug then on_error, 2
 
@@ -255,7 +250,7 @@ function IDLTestFramework::_getTestSummary, fancy = fancy
   endif else begin
     ; process each test suite and get our strings
     foreach suite, self.suites do begin
-      foreach sub, suite._generateSummary(fancy = fancy, ntests = nTestsChild, nfailed = nFailedChild) do strings.add, sub
+      foreach sub, suite._generateSummary(ntests = nTestsChild, nfailed = nFailedChild) do strings.add, sub
       self.nTests += nTestsChild
       self.nFailed += nFailedChild
     endforeach
@@ -287,13 +282,8 @@ end
 ;     the test that it represents. A value of `true` represents
 ;     that we passed.
 ;
-; :Keywords:
-;   fancy: in, optional, Boolean
-;     Forces the generation of "fancy" strings which have a
-;     check mark or an x if there is an error.
-;
 ;-
-function IDLTestFramework::_generateFancyString, str, passed, fancy = fancy
+function IDLTestFramework::_generateFancyString, str, passed
   compile_opt idl2, hidden
   if ~self.debug then on_error, 2
 
@@ -344,7 +334,7 @@ pro IDLTestFramework::_init, profile = profile
   self.failureMessages = list()
 
   ; get platform and if we are in an IDE or not
-  case !version.OS_FAMILY of
+  case !version.os_family of
     'Windows': self.platform = 'windows'
     'Unix': self.platform = (strpos(strlowcase(!version.os_name), 'mac') ne -1) ? 'osx' : 'linux'
     else:
@@ -458,6 +448,10 @@ end
 ;   no_routines: in, optional, Boolean
 ;     When set, this keyword indicates that there are no routines
 ;     to check for syntax errors.
+;   os_filter: in, optional, String | Array<String>
+;     Skip this spec if any entry matches `!version.os` or `!version.os + ':' + !version.arch`
+;     (case insensitive). For example, `os_filter = ['darwin:arm64', 'linux']`.
+;     Specify on the first framework object in the file.
 ;   profile: in, optional, Boolean
 ;     If set, then all routines will be watched by the profiler
 ;     to determine performance information about them.
@@ -496,6 +490,7 @@ function IDLTestFramework::init, routines, $
   log_file = log_file, $
   no_log = no_log, $
   no_routines = no_routines, $
+  os_filter = os_filter, $
   profile = profile, $
   _ref_extra = extra
   compile_opt idl2, hidden
@@ -505,9 +500,23 @@ function IDLTestFramework::init, routines, $
   if ~keyword_set(extra) then extra = ['']
   if ~self.debug then on_error, 2
 
+  if (n_elements(os_filter) gt 0) then begin
+    idltest_validate, hash('os_filter', ['string']), called_from = '$MAIN$'
+    filters = strlowcase(strtrim(os_filter, 2))
+    if ~min(stregex(filters, '^[^:[:space:]]+(:[^:[:space:]]+)?$', /boolean)) then $
+      message, 'OS_FILTER entries must be OS or OS:ARCH', level = -1
+    os = strlowcase(!version.os)
+    if max((filters eq os) or (filters eq (os + ':' + strlowcase(!version.arch)))) then begin
+      ; Stop the main program before it can execute platform-specific setup.
+      reason = 'Skipped test based on OS filter'
+      !null = IDLTestRegistry('skip', reason)
+      message, reason, /noname
+    endif
+  endif
+
   ; get the traceback for where we were called from
   trace = scope_traceback(/structure)
-  sourcefile = trace[-2].FILENAME
+  sourcefile = trace[-2].filename
   sourcedir = file_dirname(sourcefile)
 
   ; get the routine name
@@ -593,10 +602,10 @@ function IDLTestFramework::init, routines, $
       parent = (scope_traceback(/structure))[-2]
 
       ; get the base filename
-      file = file_basename(parent.FILENAME)
+      file = file_basename(parent.filename)
 
       ; check if we are a test or not
-      sourceFiles = parent.FILENAME
+      sourceFiles = parent.filename
       if file.endsWith('.spec.pro') then begin
         routines = file_basename(file, '.spec.pro')
       endif else begin
@@ -609,7 +618,7 @@ function IDLTestFramework::init, routines, $
   endif
 
   ; save the file we come from
-  self.file = trace[-2].FILENAME
+  self.file = trace[-2].filename
 
   ; check if we need to log or not
   self.logTarget = ''
@@ -624,6 +633,7 @@ function IDLTestFramework::init, routines, $
 
     ; log to a temporary file until we know if the log is needed
     self.logFile = filepath('idltestlog.' + strtrim(long64(systime(/seconds) * 1000) mod 100000000ll, 2) + $
+      ; idl-disable-next-line unused-var
       '.' + strtrim(long(randomu(seed) * 1e6), 2) + '.log', /tmp)
   endif else begin
     self.logFile = ''
@@ -735,11 +745,13 @@ pro IDLTestFramework::_validateRoutines, routines, files
           strComp = strlowcase(strings)
 
           ; find all routine defs
-          idxDefs = where((strpos(strComp, 'pro ') eq 0) or (strpos(strComp, 'function ') eq 0), countDef, $
-            complement = idxNoDef, ncomplement = countNoDef)
+          !null = where((strpos(strComp, 'pro ') eq 0) or (strpos(strComp, 'function ') eq 0), countDef)
 
-          ; if routines, but cant resolve/compile issue error
-          if (countDef gt 0) then begin
+          ; if routines, but cant resolve/compile issue error. a spec file is not the source
+          ; of the routine we guessed from its name, so its own helper routines don't count
+          sourceFile = strlowcase(files[idx])
+          isSpec = sourceFile.endsWith('.spec.pro')
+          if (countDef gt 0) and ~isSpec then begin
             message, /reissue_last
           endif
         endelse
@@ -764,32 +776,29 @@ pro IDLTestFramework::_validateRoutines, routines, files
   endif
 
   ; process our data
-  foreach routineInfo, allRoutines, type do begin
-    ; check if we are a function or procedure
-    add = type eq 'procedures' ? '' : '()'
-
+  foreach routineInfo, allRoutines do begin
     ; check if we have content - we get null string if not
     if isa(routineInfo, /string) then continue
 
     ; check which routines we need to get code coverage for
     foreach routine, routineInfo, idx do begin
       ; skip main level program
-      if (routine.NAME eq '$MAIN$') then continue
-      if (routine.PATH eq '') then continue
+      if (routine.name eq '$MAIN$') then continue
+      if (routine.path eq '') then continue
 
       ; check if we have a routine in one of our files
-      idxMatch = where(strlowcase(routine.PATH) eq filenames, countMatch)
+      !null = where(strlowcase(routine.path) eq filenames, countMatch)
       if (countMatch gt 0) then begin
         ; check if we have a key already
-        if ~self.coverage.hasKey(routine.PATH) then begin
-          self.coverage[routine.PATH] = orderedhash()
+        if ~self.coverage.hasKey(routine.path) then begin
+          self.coverage[routine.path] = orderedhash()
         endif
 
         ; turn on profiling of our routine
-        if (self.profile) then profiler, routine.NAME
+        if (self.profile) then profiler, routine.name
 
         ; init data structure
-        self.coverage[routine.PATH, strlowcase(routine.NAME)] = orderedhash('coverage', 0.0, 'executed', list(), 'not-executed', list())
+        self.coverage[routine.path, strlowcase(routine.name)] = orderedhash('coverage', 0.0, 'executed', list(), 'not-executed', list())
       endif
     endforeach
   endforeach
@@ -846,6 +855,7 @@ end
 ;-
 pro IDLTestFramework__define
   compile_opt idl2, hidden
+  ; idl-disable-next-line unused-var
   struct = {IDLTestFramework, $
     inherits IDLTestBase, $
     dir: '', $ ; directory of the idltest.json we are running tests in

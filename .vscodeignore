@@ -53,6 +53,7 @@ resources/language/syntaxes/idl.tmLanguage.json
 libs/**
 node_modules/**
 parse-test/**
+tests/**
 tools/**
 tmp/**
 .all-contributorsrc

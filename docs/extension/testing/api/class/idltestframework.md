@@ -19,6 +19,7 @@ result = IDLTestFramework(routines, $
   log_file = value, $
   /no_log, $
   /no_routines, $
+  os_filter = value, $
   /profile)
 ```
 

@@ -263,6 +263,26 @@ export const OPENAPI_SCHEMAS: OpenAPIObject = {
       ],
     },
   },
+  ListAgentSkillsResponse: {
+    type: 'array',
+    items: {
+      allOf: [
+        Ref('ListItem'),
+        Obj(
+          {
+            enabled: { type: 'boolean' },
+            tags: {
+              type: 'array',
+              description:
+                'Tags like "ENVI" and "SAR", compare case-insensitively',
+              items: STRING,
+            },
+          },
+          ['enabled', 'tags'],
+        ),
+      ],
+    },
+  },
   ListAgentInstructionsResponse: {
     type: 'array',
     items: {

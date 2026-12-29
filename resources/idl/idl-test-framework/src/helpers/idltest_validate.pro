@@ -74,7 +74,7 @@ pro idltest_validate, requirements, $
     endif
 
     ; return if nothing else to do
-    if (n_elements(requriements) eq 0) then begin
+    if (n_elements(requirements) eq 0) then begin
       return
     endif
   endif

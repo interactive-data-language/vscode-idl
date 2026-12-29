@@ -36,6 +36,7 @@ export async function RegisterMCPTaskTools(
   const registry = new MCPTaskRegistry({
     repository: ANALYTICS_REPOSITORY_REGISTRY,
     logger: server.logManager,
+    slim: server.slimENVIParameters,
     strict: false,
   });
 

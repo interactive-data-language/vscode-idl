@@ -78,6 +78,9 @@ export class MCPServer {
   /** Log manager */
   logManager: LogManager;
 
+  /** Whether ENVI tool schemas and results omit auxiliary details */
+  readonly slimENVIParameters: boolean;
+
   /** Callback when a tool is invoked */
   toolInvokedCallback: MCPToolInvokedCallback<MCPTools>;
 
@@ -116,6 +119,7 @@ export class MCPServer {
 
   private constructor(options: IMCPServerOptions) {
     this.logManager = options.logManager;
+    this.slimENVIParameters = options.slimENVIParameters ?? true;
     this.idlExecutionCallback = options.idlExecutionCallback;
     this.idlIndex = options.idlIndex;
     this.toolInvokedCallback = options.toolInvokedCallback;

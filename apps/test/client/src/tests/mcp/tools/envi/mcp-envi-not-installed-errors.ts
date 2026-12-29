@@ -35,20 +35,6 @@ export const RunMCPENVINotInstalledErrors: RunnerFunction = async (init) => {
     ).isError,
   ).toBeTruthy();
 
-  // list ENVI Tool workflows
-  expect(
-    (await CallMCPTool(MCP_TOOL_LOOKUP.LIST_ENVI_TOOL_WORKFLOWS, {})).isError,
-  ).toBeTruthy();
-
-  // get ENVI Tool workflow
-  expect(
-    (
-      await CallMCPTool(MCP_TOOL_LOOKUP.GET_ENVI_TOOL_WORKFLOW, {
-        workflowName: 'ISODATAClassification',
-      })
-    ).isError,
-  ).toBeTruthy();
-
   // query dataset
   expect(
     (

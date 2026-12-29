@@ -1,0 +1,10 @@
+{
+  "name": "MyAgentSkillsPackage",
+  "version": "1.0.0",
+  "description": "Example package with agent skills",
+  "declarations": {
+    "agent_skills": [
+      "src/envi-image-analysis"
+    ]
+  }
+}

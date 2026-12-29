@@ -1,3 +1,4 @@
+import { IDL_DISPLAY_NAMES } from '@idl/parsing/routines';
 import { IDLTypeHelper } from '@idl/parsing/type-parser';
 import {
   CUSTOM_TYPE_DISPLAY_NAMES,
@@ -52,4 +53,3 @@ describe('registering global display names', () => {
     }
   });
 });
-import { IDL_DISPLAY_NAMES } from '@idl/parsing/routines';

@@ -10,7 +10,7 @@ export const MCP_TOOLSET_NAMES = [
   'envi-display',
   'envi-processing',
   'modeler',
-  'workflow-recipes',
+  'skill-authoring',
   'idl-dev',
 ] as const;
 
@@ -79,14 +79,11 @@ export const MCP_TOOLSETS: Record<MCPToolsetName, IMCPToolsetDefinition> = {
       'Create ENVI Modeler graphs. Also loads envi-processing for task discovery and parameters.',
     tools: [MCP_TOOL_LOOKUP.CREATE_ENVI_MODELER_WORKFLOW],
   },
-  'workflow-recipes': {
+  'skill-authoring': {
     dependencies: [],
-    description: 'Find, retrieve, and save reusable workflow instructions.',
-    tools: [
-      MCP_TOOL_LOOKUP.LIST_ENVI_TOOL_WORKFLOWS,
-      MCP_TOOL_LOOKUP.GET_ENVI_TOOL_WORKFLOW,
-      MCP_TOOL_LOOKUP.SAVE_ENVI_TOOL_WORKFLOW,
-    ],
+    description:
+      'Save reusable skills, like workflows that chain ENVI tools together, for future conversations. Listing and reading skills is always available.',
+    tools: [MCP_TOOL_LOOKUP.SAVE_SKILL],
   },
   'idl-dev': {
     dependencies: [],

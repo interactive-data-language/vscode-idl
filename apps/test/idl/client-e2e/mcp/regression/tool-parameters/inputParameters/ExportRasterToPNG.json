@@ -32,8 +32,7 @@
     "output_uri": {
       "description": [
         "Specify fully-qualified path for 'output_raster'.",
-        "",
-        "The file extension should match '.dat'"
+        "The file extension should match '.png'"
       ],
       "default": "!",
       "type": "string"

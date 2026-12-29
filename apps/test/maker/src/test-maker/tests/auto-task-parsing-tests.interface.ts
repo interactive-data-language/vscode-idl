@@ -55,6 +55,16 @@ export const AUTO_TASK_PARSING_TESTS: ITaskParsingTests[] = [
     ],
   },
   {
+    suiteName: `Correctly parse task file`,
+    fileName: `envi6.spec.ts`,
+    tests: [
+      {
+        name: `envi`,
+        file: `apps/test/idl/task-parsing/foo.task`,
+      },
+    ],
+  },
+  {
     suiteName: `Correctly parse URI parameters and set defaults`,
     fileName: `envi-defaults.spec.ts`,
     tests: [

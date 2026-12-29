@@ -10,6 +10,7 @@ import { z } from 'zod';
 
 import { IS_ENVI_INSTALLED } from '../../register-all-mcp-tools';
 import { ENVI_INSTALL_MESSAGE } from './envi-install-message.interface';
+import { LoadENVIToolNotes } from './load-envi-tool-notes';
 
 /**
  * Track if we have loaded notes or not
@@ -39,7 +40,7 @@ export function RegisterMCPTool_GetENVIToolParameters(
           ),
       },
     },
-    async (id, { toolName }) => {
+    async (_id, { toolName }) => {
       // make sure ENVI is installed
       if (!IS_ENVI_INSTALLED) {
         return {
@@ -66,21 +67,10 @@ export function RegisterMCPTool_GetENVIToolParameters(
         };
       }
 
-      // load notes if we havent yet
+      // load notes if we havent yet, even if there is a problem
       if (!LOADED_NOTES) {
-        const resp = await server.sendIDLRequest(
-          id,
-          MCP_TOOL_LOOKUP.RETURN_NOTES,
-          {},
-        );
-
-        // mark as loaded, even if we have an error
         LOADED_NOTES = true;
-
-        // try to load based on the response
-        if (resp.success) {
-          registry.addNotesForManyTasks(resp.result?.envi || {});
-        }
+        LoadENVIToolNotes(registry, server.logManager);
       }
 
       /** Get detail for our task */

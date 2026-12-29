@@ -81,9 +81,6 @@ end
 ; :Returns: List<String>
 ;
 ; :Keywords:
-;   fancy: in, optional, Boolean
-;     Set this to generate fancy output for the log file or
-;     IDL Console in the workbench.
 ;   nfailed: out, optional, Number
 ;     Contains the number of tests that failed in our
 ;     children.
@@ -92,12 +89,12 @@ end
 ;     children.
 ;
 ;-
-function IDLTest::_generateSummary, fancy = fancy, ntests = nTests, nfailed = nfailed
+function IDLTest::_generateSummary, ntests = nTests, nfailed = nfailed
   compile_opt idl2, hidden
 
   ; init list to hold our strings
   strings = list()
-  strings.add, self.parent_suite.framework._generateFancyString(self.description, self.passed, fancy = fancy)
+  strings.add, self.parent_suite.framework._generateFancyString(self.description, self.passed)
 
   ; each test counts once, and fails if any expectation failed
   nTests = 1
@@ -105,7 +102,7 @@ function IDLTest::_generateSummary, fancy = fancy, ntests = nTests, nfailed = nf
 
   ; process each child and get our strings
   foreach expectation, self.expectations do begin
-    strings.add, expectation._generateSummary(fancy = fancy), /extract
+    strings.add, expectation._generateSummary(), /extract
   endforeach
 
   ; return the strings
@@ -271,6 +268,7 @@ end
 ;-
 pro IDLTest__define
   compile_opt idl2, hidden
+  ; idl-disable-next-line unused-var
   struct = {IDLTest, $
     inherits IDLTestBase, $
     is_workbench: 0l, $ ; are we in the workbench

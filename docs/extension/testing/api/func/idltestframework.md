@@ -20,6 +20,7 @@ result = IDLTestFramework(routines, $
   log_file = value, $
   /no_log, $
   /no_routines, $
+  os_filter = value, $
   /profile)
 ```
 
@@ -146,6 +147,15 @@ If set, then no log file will be generated.
 
 When set, this keyword indicates that there are no routines
 to check for syntax errors.
+
+
+### os_filter {#kw-os_filter}
+
+<Badge type="info" text="optional" /><Badge type="info" text="input" /><Badge type="warning" text="type=String | Array<String>" />
+
+Skip this spec if any entry matches `!version.os` or `!version.os + ':' + !version.arch`
+(case insensitive). For example, `os_filter = ['darwin:arm64', 'linux']`.
+Specify on the first framework object in the file.
 
 
 ### profile {#kw-profile}

@@ -1,0 +1,8 @@
+{
+  "name": "MyIDLTaskPackage",
+  "version": "1.0.0",
+  "description": "Example package with IDL tasks",
+  "declarations": {
+    "idl_tasks": ["src/QueryAllTasks.task"]
+  }
+}

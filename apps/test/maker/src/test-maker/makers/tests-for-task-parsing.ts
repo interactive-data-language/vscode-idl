@@ -4,21 +4,19 @@ import { TaskToGlobalToken } from '@idl/parsing/tasks';
 import { LoadTask } from '@idl/schemas/tasks';
 import type { IGlobalsToTrack } from '@idl/types/tasks';
 import { writeFileSync } from 'fs';
+import { readFile } from 'fs/promises';
 import { join } from 'path';
 
 import type { ITaskParsingTest } from '../tests.interface';
 
 /**
- * Generates automated tests verifying our local, global, and compile options are set.
- *
- * As part of this, we export our local items (i.e. variables) which contains
- * type information.
+ * Generates task token tests with independent checks for explicit file extensions.
  */
 export async function TestsForTaskParsing(
   name: string,
   tests: ITaskParsingTest[],
   uri = join(process.cwd(), 'tokens.ts'),
-) {
+): Promise<void> {
   // track our strings
   const strings: string[] = [];
 
@@ -52,7 +50,8 @@ export async function TestsForTaskParsing(
     ResetGlobalDisplayNames();
 
     // load our task
-    const task = await LoadTask(filepath);
+    const content = await readFile(filepath, 'utf-8');
+    const task = await LoadTask(filepath, content);
 
     // convert to global tokens
     const global: IGlobalsToTrack = TaskToGlobalToken(task);
@@ -65,8 +64,34 @@ export async function TestsForTaskParsing(
     strings.push(`    const task = await LoadTask(filepath);`);
     strings.push(``);
 
-    // add the start to  our tokens
-    strings.push(`    // define expected local variables`);
+    strings.push(`    const actual = TaskToGlobalToken(task);`);
+    strings.push('');
+
+    // Read expectations from the file so regeneration cannot hide lost extensions.
+    const source: { parameters?: Record<string, unknown>[] } =
+      JSON.parse(content);
+    for (const parameter of source.parameters ?? []) {
+      const param = Object.fromEntries(
+        Object.entries(parameter).map(([key, value]) => [
+          key.toLowerCase(),
+          value,
+        ]),
+      );
+      if (typeof param.auto_extension !== 'string') {
+        continue;
+      }
+
+      const path = [String(param.name).toLowerCase(), 'type', 0];
+      if (/array$|\[.*\]$/i.test(String(param.type))) {
+        path.push('args', 0, 0);
+      }
+      path.push('meta', 'autoExtension');
+      strings.push(
+        `    expect(actual.structure.meta.props).toHaveProperty(${JSON.stringify(path)}, ${JSON.stringify(param.auto_extension)});`,
+      );
+    }
+
+    strings.push(`    // define expected global tokens`);
     strings.push(
       `    const expected: IGlobalsToTrack = ${JSON.stringify(global)}`,
     );
@@ -74,7 +99,7 @@ export async function TestsForTaskParsing(
 
     // verify results
     strings.push('    // verify results');
-    strings.push('    expect(expected).toEqual(TaskToGlobalToken(task))');
+    strings.push('    expect(actual).toEqual(expected);');
     strings.push('');
 
     strings.push('  })');

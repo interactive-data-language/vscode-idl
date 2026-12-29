@@ -5,17 +5,18 @@ import {
   CURRENT_AGENT_SERVER_CONFIG_VERSION,
   type IAgentServerConfig,
 } from '../agents-server-config.interface';
-import {
-  AgentServerConfigSchema_1_0_0,
-  DEFAULT_AGENT_SERVER_CONFIG_1_0_0,
-} from './1.0.0/agent-server-config.1.0.0.schema';
 import { MIGRATE_LEGACY_TO_1_0_0 } from './1.0.0/migrate-to-1.0.0';
+import {
+  AgentServerConfigSchema_2_0_0,
+  DEFAULT_AGENT_SERVER_CONFIG_2_0_0,
+} from './2.0.0/agent-server-config.2.0.0.schema';
+import { MIGRATE_1_0_0_TO_2_0_0 } from './2.0.0/migrate-to-2.0.0';
 import type { IMigrateAgentServerConfigResult } from './migrate-agent-server-config.interface';
 
 /**
  * Registered migration steps in sequential order
  */
-const MIGRATION_STEPS = [MIGRATE_LEGACY_TO_1_0_0];
+const MIGRATION_STEPS = [MIGRATE_LEGACY_TO_1_0_0, MIGRATE_1_0_0_TO_2_0_0];
 
 /**
  * Auto-migrates an agent server configuration from older formats to the current
@@ -36,7 +37,7 @@ export function MigrateAgentServerConfig(
     rawConfig === null
   ) {
     return {
-      config: copy(DEFAULT_AGENT_SERVER_CONFIG_1_0_0),
+      config: copy(DEFAULT_AGENT_SERVER_CONFIG_2_0_0),
       hasChanges: true,
     };
   }
@@ -54,7 +55,7 @@ export function MigrateAgentServerConfig(
   }
 
   // Validate and fill defaults, always targeting the current version
-  const parsed = AgentServerConfigSchema_1_0_0.safeParse({
+  const parsed = AgentServerConfigSchema_2_0_0.safeParse({
     ...working,
     version: CURRENT_AGENT_SERVER_CONFIG_VERSION,
   });

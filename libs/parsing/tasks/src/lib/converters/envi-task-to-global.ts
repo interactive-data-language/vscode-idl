@@ -134,7 +134,10 @@ export function ENVITaskToGlobal(
       )[0].name.toLowerCase();
 
       // check if we know what the file extension should be
-      if (checkTypeString in ENVI_FILE_EXTENSION_LOOKUP) {
+      if (
+        !meta.autoExtension &&
+        checkTypeString in ENVI_FILE_EXTENSION_LOOKUP
+      ) {
         meta.autoExtension = ENVI_FILE_EXTENSION_LOOKUP[checkTypeString];
       }
     }

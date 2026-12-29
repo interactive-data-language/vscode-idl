@@ -100,6 +100,7 @@ end
 ;-
 pro IDLTestExpectationNot__define
   compile_opt idl2, hidden
+  ; idl-disable-next-line unused-var
   struct = {IDLTestExpectationNot, $
     inherits IDLTestExpectation, $
     expectation: obj_new() $ ; save our ref

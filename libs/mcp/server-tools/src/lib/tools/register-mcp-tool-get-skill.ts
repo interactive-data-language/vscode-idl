@@ -15,7 +15,7 @@ export function RegisterMCPTool_GetSkill(
     MCP_TOOL_LOOKUP.GET_SKILL,
     {
       title: IDL_TRANSLATION.mcp.tools.displayNames[MCP_TOOL_LOOKUP.GET_SKILL],
-      description: `Returns the content of a skill based on the name. The name should come from "${MCP_TOOL_LOOKUP.LIST_SKILLS}".`,
+      description: `Returns the content of a skill based on the name. The name should come from "${MCP_TOOL_LOOKUP.LIST_SKILLS}", which includes skills with the "ENVI" tag when you request them.`,
       inputSchema: {
         skillName: z.string().describe('The name of the skill to fetch'),
       },

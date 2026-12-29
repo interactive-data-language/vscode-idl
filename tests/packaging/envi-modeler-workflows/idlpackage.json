@@ -1,0 +1,9 @@
+{
+  "name": "MyENVIModelerPackage",
+  "version": "1.0.0",
+  "description": "Example package with ENVI Modeler Workflows",
+  "declarations": {
+    "envi_tasks": ["src/foo.task"],
+    "envi_modeler_workflows": ["src/foo.model"]
+  }
+}

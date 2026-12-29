@@ -14,6 +14,8 @@
 ;
 ;   - `add`: registers an `IDLTestFramework` object. Called by `idltestframework::Init`.
 ;   - `reset`: forgets all registered objects.
+;   - `skip`: records why the file was skipped.
+;   - `skipReason`: returns the skip reason, or an empty string.
 ;   - `count`: returns the number of registered objects.
 ;   - `results`: generates the test summary of any object that has not
 ;     generated one and returns the results of all objects as a JSON string.
@@ -24,7 +26,7 @@
 ;
 ; :Arguments:
 ;   action: in, required, String
-;     One of `add`, `reset`, `count`, `results`, or `summarize`.
+;     One of `add`, `reset`, `skip`, `skipReason`, `count`, `results`, or `summarize`.
 ;   obj: in, optional, any
 ;     The object to register when the action is `add`, or the error message
 ;     when the action is `summarize`.
@@ -32,7 +34,7 @@
 ;-
 function IDLTestRegistry, action, obj
   compile_opt idl2, hidden
-  common idltestregistry_block, registry
+  common idltestregistry_block, registry, skipReason
 
   if ~isa(registry, 'list') then registry = list()
 
@@ -44,8 +46,17 @@ function IDLTestRegistry, action, obj
 
     'reset': begin
       registry.remove, /all
+      skipReason = ''
       return, 0l
     end
+
+    'skip': begin
+      if (registry.length gt 0) then message, 'OS_FILTER must be applied before any tests run'
+      skipReason = obj
+      return, 0l
+    end
+
+    'skipreason': return, n_elements(skipReason) ? skipReason : ''
 
     'count': return, n_elements(registry)
 

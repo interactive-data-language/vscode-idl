@@ -48,6 +48,8 @@ export const RunMCPTestQueryDatasetWithENVI_SpectralLibrary: RunnerFunction =
       return;
     }
 
+    expect(JSON.stringify(results.result)).not.toContain('"auxiliary_url":');
+
     // remove dehydrated dataset
     for (let i = 0; i < results.result.length; i++) {
       delete results.result[i]['dataset'];

@@ -22,6 +22,7 @@ import { join } from 'path';
 import type { ExtensionContext } from 'vscode';
 
 import { ON_CONFIG_CHANGES_CLIENT } from './helpers/on-config-changes-client';
+import { RegisterCSpellDictionary } from './helpers/register-cspell-dictionary';
 import type { IInitializeClientResult } from './initialize-client.interface';
 import { RegisterClientNodeCommands } from './register-client-node-commands';
 import { RegisterCodeCommands } from './register-code-commands';
@@ -104,6 +105,9 @@ export async function InitializeClient(
 
   // update logger configuration and log information about our workspace config
   IDL_LOGGER.setDebug(IDL_EXTENSION_CONFIG.debugMode);
+
+  // register our dictionary for cspell
+  RegisterCSpellDictionary(ctx);
 
   /**
    * Log basic information about IDL and the preferences

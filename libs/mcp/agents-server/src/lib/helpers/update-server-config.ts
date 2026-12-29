@@ -1,10 +1,7 @@
 import { ANALYTICS_REPOSITORY_REGISTRY } from '@idl/mcp/analytics-repository';
 import { MCP_TASK_REGISTRY } from '@idl/mcp/language-server-tools';
 import { MCPServer } from '@idl/mcp/server';
-import {
-  ENVI_TOOL_WORKFLOW_REGISTRY,
-  MCP_SKILL_REGISTRY,
-} from '@idl/mcp/server-tools';
+import { MCP_SKILL_REGISTRY } from '@idl/mcp/server-tools';
 import type { IAgentServerConfig } from '@idl/types/agents';
 
 import { MCP_INSTRUCTION_REGISTRY } from '../mcp/create-standalone-mcp-server';
@@ -32,11 +29,6 @@ export function UpdateServerConfig(config: IAgentServerConfig) {
   MCP_SKILL_REGISTRY.filters.updateFilters({
     whitelist: config.agent.mcp.skillWhitelist,
     blacklist: config.agent.mcp.skillBlacklist,
-  });
-
-  ENVI_TOOL_WORKFLOW_REGISTRY.filters.updateFilters({
-    whitelist: config.agent.mcp.enviToolWorkflowWhitelist,
-    blacklist: config.agent.mcp.enviToolWorkflowBlacklist,
   });
 
   if (MCPServer.isStarted) {

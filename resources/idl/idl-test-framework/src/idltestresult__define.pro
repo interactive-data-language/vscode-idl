@@ -63,20 +63,21 @@ end
 ;   location: String
 ;     File and line number (`file:line`) where a runtime error happened, if known.
 ;   message: String
-;     Description of the problem when the status is `error`.
+;     Error message or reason the file was skipped.
 ;   nFailed: Long
 ;     Number of tests that failed.
 ;   nTests: Long
 ;     Number of tests that were run.
 ;   passed: Byte
-;     1 if the status is `passed`, otherwise 0.
+;     1 if the status is `passed` or `skipped`, otherwise 0.
 ;   status: String
-;     `passed` if all tests passed, `failed` if a test failed, or `error` if the
+;     `skipped` if filtered out, `passed` if all tests passed, `failed` if a test failed, or `error` if the
 ;     file could not be compiled or run to completion.
 ;
 ;-
 pro IDLTestResult__define
   compile_opt idl2, hidden
+  ; idl-disable-next-line unused-var
   struct = {IDLTestResult, $
     inherits IDLTestBase, $
     file: '', $

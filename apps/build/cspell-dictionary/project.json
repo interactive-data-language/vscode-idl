@@ -1,0 +1,7 @@
+{
+  "name": "build-cspell-dictionary",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/build/cspell-dictionary/src",
+  "projectType": "application",
+  "targets": {}
+}

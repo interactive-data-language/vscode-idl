@@ -1,17 +1,33 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
+import {
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 
 import { LogCopilotToolCall } from './log-copilot-tool-call';
 
+let mockUserAgentsFolder: string;
+
+jest.mock('@idl/idl/files', () => ({
+  get USER_AGENTS_FOLDER() {
+    return mockUserAgentsFolder;
+  },
+}));
+
 describe('Copilot tool-call log', () => {
   let directory: string;
   beforeEach(() => {
     directory = mkdtempSync(join(tmpdir(), 'idl-tool-log-'));
+    mockUserAgentsFolder = join(directory, 'agents');
     jest.replaceProperty(process, 'env', {
       ...process.env,
       APPDATA: directory,
       IDL_AGENT_TOOL_LOG: join(directory, 'logs', 'tool-calls.jsonl'),
+      IDL_AGENT_TOOL_LOG_ENABLED: 'true',
     });
   });
 
@@ -20,10 +36,29 @@ describe('Copilot tool-call log', () => {
     rmSync(directory, { recursive: true, force: true });
   });
 
-  it('writes directly in the roaming desktop app folder by default', () => {
+  it('creates nothing by default, even when the host supplies a log path', () => {
+    delete process.env.IDL_AGENT_TOOL_LOG_ENABLED;
+    LogCopilotToolCall('view');
+    delete process.env.IDL_AGENT_TOOL_LOG;
+    LogCopilotToolCall('view');
+    expect(readdirSync(directory)).toEqual([]);
+  });
+
+  it('leaves an existing log untouched when explicitly disabled', () => {
+    const file = join(directory, 'existing.jsonl');
+    process.env.IDL_AGENT_TOOL_LOG = file;
+    LogCopilotToolCall('view');
+    const previous = readFileSync(file, 'utf8');
+
+    process.env.IDL_AGENT_TOOL_LOG_ENABLED = 'false';
+    LogCopilotToolCall('load-toolset');
+    expect(readFileSync(file, 'utf8')).toBe(previous);
+  });
+
+  it('uses the user agents folder when enabled without a log path', () => {
     delete process.env.IDL_AGENT_TOOL_LOG;
     LogCopilotToolCall('load-toolset');
-    const file = join(directory, 'envi-desktop-agent-dev', 'tool-calls.jsonl');
+    const file = join(mockUserAgentsFolder, 'tool-calls.jsonl');
     expect(JSON.parse(readFileSync(file, 'utf8')).tool).toBe('load-toolset');
   });
 

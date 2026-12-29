@@ -319,7 +319,7 @@ pro vscode_buildWorkspace, workspace, $
   if (nProcess eq 0) then message, 'No PRO code found after cleaning up excess files'
 
   ; get current path
-  currentPath = !path
+  ; currentPath = !path
 
   ; update path to include just this folder
   newPath = strjoin(['+' + workspace, !path, '<IDL_DEFAULT>'], path_sep(/search_path))
@@ -464,7 +464,7 @@ pro vscode_buildWorkspace, workspace, $
 
   ; check if we need to clean up the dependency folder
   !null = file_search(depDir, '*.sav', count = nSave)
-  if (nSave eq 0) then file_delete, depDir
+  if (nSave eq 0) then file_delete, depDir, /recursive, /allow_nonexistent
 
   ; check for common files that we need to copy/move
   checkFiles = [ $
@@ -478,4 +478,7 @@ pro vscode_buildWorkspace, workspace, $
 
   ; try to create the package manifest
   vscode_createManifest, outDir, /silent
+
+  ; errors from unresolved routines are handled, so don't leave them behind
+  message, /reset
 end

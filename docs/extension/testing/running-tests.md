@@ -46,7 +46,9 @@ r.writeReport, 'results.xml'                      ; JUnit XML, or use .json
 - An error in one file, like a syntax error, is recorded as `%ERROR%` and doesn't stop the others
 - `no_restart` on `runTests` reuses one IDL process
 
-Each result has `file`, `status` (`passed`, `failed`, or `error`), `passed`, `nTests`, `nFailed`, `duration`, and `message`.
+Each result has `file`, `status` (`passed`, `skipped`, `failed`, or `error`), `passed`, `nTests`, `nFailed`, `duration`, and `message`.
+
+Use `f = IDLTestFramework(os_filter = 'darwin:arm64')` at the start of a spec to skip it on ARM64 macOS. The runner prints `Skipped test based on OS filter`, counts the file separately, and records zero tests without failing the run. Use an OS alone for all architectures or an array to skip multiple platforms.
 
 ## Run Tests with an Agent
 

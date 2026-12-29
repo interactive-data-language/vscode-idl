@@ -43,16 +43,12 @@ export interface IAnalyticsRepository_PackageMetadata {
   [key: string]: any;
   /** System instructions */
   agent_instructions?: { [key: string]: string };
-  /** Skills by name/value of prompt */
+  /** Skills by name/value of prompt, which includes frontmatter with `metadata.tags` */
   agent_skills?: { [key: string]: string };
   /** Nested object: first key is filepath in package with task JSON as the value */
   envi_tasks?: { [key: string]: { [key: string]: any } };
-  /** Name and workflow content */
-  envi_tool_workflows?: { [key: string]: string };
   /** Nested object: first key is filepath in package with task JSON as the value */
   idl_tasks?: { [key: string]: { [key: string]: any } };
-  /** Name and workflow content */
-  idl_tool_workflows?: { [key: string]: string };
 }
 
 /**

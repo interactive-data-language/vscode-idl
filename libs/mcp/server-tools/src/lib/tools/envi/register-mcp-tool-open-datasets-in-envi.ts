@@ -2,6 +2,8 @@ import {
   MCP_ENVIRaster,
   MCP_ENVIRasterSeries,
   MCP_ENVIVector,
+  SlimENVIResult,
+  SlimENVIZodSchema,
 } from '@idl/mcp/envi-to-mcp';
 import type { MCPServer } from '@idl/mcp/server';
 import { IDL_TRANSLATION } from '@idl/translation';
@@ -41,7 +43,14 @@ export function RegisterMCPTool_OpenDatasetsInENVI(server: MCPServer) {
         'Open one or more raster, raster series, or vector datasets in ENVI and display them. After loading, the view zooms according to "automaticZoom" (default is the last layer). Provide datasets via the typed arrays (rasters, rasterSeries, vectors). Use the "order" field on each item to control stacking — lower numbers are rendered at the bottom.',
       inputSchema: {
         rasters: z
-          .array(MCP_ENVIRaster().extend({ order: ORDER_FIELD }))
+          .array(
+            SlimENVIZodSchema(
+              MCP_ENVIRaster(),
+              server.slimENVIParameters,
+            ).extend({
+              order: ORDER_FIELD,
+            }),
+          )
           .optional()
           .describe('Rasters to open'),
         rasterSeries: z
@@ -49,7 +58,14 @@ export function RegisterMCPTool_OpenDatasetsInENVI(server: MCPServer) {
           .optional()
           .describe('ENVI Raster Series files to open'),
         vectors: z
-          .array(MCP_ENVIVector().extend({ order: ORDER_FIELD }))
+          .array(
+            SlimENVIZodSchema(
+              MCP_ENVIVector(),
+              server.slimENVIParameters,
+            ).extend({
+              order: ORDER_FIELD,
+            }),
+          )
           .optional()
           .describe('Vector files to open.'),
         automaticZoom: z
@@ -133,6 +149,10 @@ export function RegisterMCPTool_OpenDatasetsInENVI(server: MCPServer) {
           automaticZoom,
         },
       );
+
+      if (server.slimENVIParameters) {
+        SlimENVIResult(resp.result);
+      }
 
       return {
         isError: !resp.success,
