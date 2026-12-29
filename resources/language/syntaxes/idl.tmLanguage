@@ -2425,7 +2425,7 @@
         <key>name</key>
         <string>constant.character.escape.idl</string>
         <key>match</key>
-        <string>(?i)\\(?:[\\bfnrtv$`]|x[a-f0-9]{2})?</string>
+        <string>(?i)\\(?:[\\bfnrtv$`]|x[a-f0-9]{2}|u(?:[a-f0-9]{4}|\{[a-f0-9]{1,6}\}))?</string>
       </dict>
       <key>string_template_literal</key>
       <dict>

@@ -18,6 +18,8 @@ Tests and Skills for IDL Agent! IDL Agent can now create and run tests for IDL c
 
 ## Unreleased
 
+Added support for the `\uXXXX` and `\u{X...}` Unicode escapes in IDL template literals.
+
 New settings for ENVI's MCP Tools:
 
 - Fine-tune which ENVI Tools can be invoked by ENVI Agent with a new whitelist and blacklist option

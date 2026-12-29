@@ -1109,7 +1109,7 @@ export const EN: ITranslation = {
       '68': 'Expected IDL statement or expression after, but none was found',
       '69': 'Unfinished statement or invalid syntax for properties, methods, or numbers',
       '70': 'Illegal formatting for hex escape character. Should be of the form "\\xXX" and must start with "\\x"',
-      '71': 'Illegal/unknown template escape. Supported escape characters are "\\", "\\b", "\\f", "\\n", "\\r", "\\t", "\\v", "\\$", "\\`", and "\\xXX" for hex characters',
+      '71': 'Illegal template escape. Supported escape characters are "\\", "\\b", "\\f", "\\n", "\\r", "\\t", "\\v", "\\$", "\\`", "\\xXX", "\\uXXXX", and "\\u{X...}"',
       '72': 'More than one argument or keyword variable has the same name',
       '73': 'More than one keyword has the same name',
       '74': 'Property specified more than one time',

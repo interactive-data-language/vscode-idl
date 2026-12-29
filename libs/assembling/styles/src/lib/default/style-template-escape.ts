@@ -8,15 +8,16 @@ ASSEMBLER_DEFAULT_STYLING.onBasicToken(
   (token, parsed, current, meta) => {
     const compare = token.match[0].toLowerCase();
 
-    // hex, so lets format like all the other hexes
-    if (compare.startsWith('\\x')) {
+    // hex and unicode, so lets format like all the other hexes
+    if (compare.startsWith('\\x') || compare.startsWith('\\u')) {
+      // the prefix must be lower case, its a syntax error if it isnt
+      const prefix = compare.substring(0, 2);
       switch (meta.style.hex) {
         case STYLE_FLAG_LOOKUP.NONE:
-          // make sure we always have lower case, its a syntax error if we dont
-          token.match[0] = `\\x${token.match[0].substring(2)}`;
+          token.match[0] = `${prefix}${token.match[0].substring(2)}`;
           break;
         default:
-          token.match[0] = `\\x${AdjustCase(
+          token.match[0] = `${prefix}${AdjustCase(
             compare.substring(2),
             meta.style.hex,
           )}`;

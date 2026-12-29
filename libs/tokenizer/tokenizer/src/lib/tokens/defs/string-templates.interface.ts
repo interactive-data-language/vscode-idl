@@ -47,5 +47,5 @@ export type StringTemplateEscapeTokenDef = ITokenDef<StringTemplateEscape>;
  */
 export const STRING_TEMPLATE_ESCAPE: StringTemplateEscapeTokenDef = {
   name: TOKEN_NAMES.STRING_TEMPLATE_ESCAPE,
-  match: /\\(?:[\\bfnrtv$`]|x[a-f0-9]{2})?/im,
+  match: /\\(?:[\\bfnrtv$`]|x[a-f0-9]{2}|u(?:[a-f0-9]{4}|\{[a-f0-9]{1,6}\}))?/im,
 };

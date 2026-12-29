@@ -9,7 +9,9 @@ IDL_SYNTAX_TREE_VALIDATOR.onBasicToken(
     switch (true) {
       // just a single backspace character is the start of escape, but nothing
       // else because we didnt match known tokens
+      // unicode escapes must use a lower case "u"
       case token.match[0] === '\\':
+      case token.match[0].startsWith('\\U'):
         token.parseProblems.push(
           IDL_PROBLEM_CODES.UNKNOWN_TEMPLATE_LITERAL_ESCAPE,
         );
